@@ -2,7 +2,7 @@
 
 This is the English source copy. Nepali (`ne`) versions are needed for every block before launch and must be reviewed by a native speaker. English stays the default language. Keep the current visual design. `[Screenshot: …]` marks where an image goes. No em dashes anywhere in the copy, in either language.
 
-**Status and pricing (founder, 2026-09-26).** Say **Nepal**, never Kathmandu or Janakpur (the 22% figure is described as "the capital's screening", source kept). **The Diabetes App is in closed pilot**, free forever, with optional paid services from third parties in its peer-to-peer marketplace, coming soon: lab tests, home sample collection, clinic and physiotherapy appointments, dietitians, gym coaches' at-home exercise video packages, CGM and glucometer plugins, and telemedicine and online appointments as third-party offerings. **The clinic app is CoSys Care** (renamed from the Clinic App on 2026-12-13; the URL stays `/clinic-app`). Its page describes it as built, with no status line and no prices; the earlier pricing (free for up to 10 active patients, then Rs 5,000–10,000 a month) is off the site pending the founder. The live site at cosys.work is the current copy; sections below that still say otherwise are superseded by these lines.
+**Status and pricing (founder, 2026-09-26).** Say **Nepal**, never Kathmandu or Janakpur (the 22% figure is described as "the capital's screening", source kept). **The Diabetes App is in closed pilot**, free forever, with optional paid services from third parties in its peer-to-peer marketplace, coming soon: lab tests, home sample collection, clinic and physiotherapy appointments, dietitians, gym coaches' at-home exercise video packages, CGM and glucometer plugins, and telemedicine and online appointments as third-party offerings. **The clinic app is CoSys Care** (renamed from the Clinic App on 2026-12-13; the URL stays `/clinic-app`). Its page describes it as built. **Pricing is to be decided (founder, 2026-12-13): CoSys Care is free until release for early adopters and testers**, and the site says pricing after release will be announced. The earlier figures (free for up to 10 active patients, then Rs 5,000–10,000 a month) are retired. The live site at cosys.work is the current copy; sections below that still say otherwise are superseded by these lines.
 
 **Positioning.** cosys.work is collaborative systems for the care people do themselves between clinic visits, across chronic and comorbid conditions (diabetes, blood pressure, menopause, arthritis and more), with a specialised app for each, starting with diabetes. Peer-to-peer, private and sovereign.
 
@@ -335,12 +335,13 @@ The patient can end a share at any time, and can ask for their record to be eras
 ### Built for clinics with patchy internet
 
 - **On your own network.** A clinic's desks find each other and sync among themselves, with no server and no internet needed.
-- **Free on your own computers.** The desk costs nothing on the clinic's own computers and network, and local backups and exports come with every clinic.
+- **Free until release.** Early adopters and testers use CoSys Care free until its release. We will announce pricing for after that.
 - **Reading never stops over a bill.** A patient's shared record always opens at the desk, whatever the clinic pays.
 
 ### Frequently asked questions
 
 - **What does a clinic need?** A Windows computer at the desk, and a printer if you want paper. Patients use The Diabetes App or Care on their own phones.
+- **What does it cost?** Nothing for early adopters and testers until release. We will announce pricing for after that, and a patient's shared record always opens at the desk, whatever the clinic pays.
 - **Where is patient data stored?** On the patient's phone, and on your clinic's computers once they have shared it with you. Your records are written only by your clinic's own desks. Where anything is held on a server on the way, it is sealed with a key your clinic holds, so we cannot read it.
 - **Does it replace our existing records system?** It can sit beside what you use today. It covers the visit from check-in to the signed plan, prints what you need on paper and keeps the month's register rows, and your existing system stays as it is.
 - **What if the clinic's connection is down?** The patient's phone and your desk connect directly when they are in the same room, and your desks sync over the clinic's own network. Anything that needs the wider internet waits and is sent when a connection returns.
