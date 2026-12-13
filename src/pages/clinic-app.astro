@@ -8,95 +8,260 @@ import CTA from '@/components/CTA.astro';
 import { SITE, PRODUCTS, FORMS } from '@/data/site';
 
 const product = PRODUCTS.find((p) => p.slug === '/clinic-app')!;
+
 const accent = 'text-primary';
 const chip = 'border-primary/30 bg-primary-tint text-ink';
+const shot = 'border-line bg-surface h-auto w-full rounded-2xl border shadow-sm';
 
-const beforeAfter = {
-  before: [
-    'An assistant retypes months of handwritten logs while the patient waits',
-    'History arrives as a carrier bag of printouts, in no particular order',
-    'After a long wait, the consultation itself is short',
-    'Follow-up instructions leave on paper and are never seen again',
-    'There is no record of whether the plan was followed',
-  ],
-  after: [
-    'The history the patient chose to share is on screen before they sit down',
-    'Readings, labs and medicines taken arrive already charted and ordered',
-    'The appointment starts with the conversation',
-    'The plan you set appears on the patient’s phone, signed by you',
-    'The next visit opens with what happened in between',
-  ],
-};
-
-const capabilities = [
+// The doctor's day, in the order a doctor lives it. Each row's right-hand cell is a screen of
+// the desk app as built. needs_review: Nepali version, reviewed by a native speaker.
+const day = [
   {
-    emoji: '⚡',
-    title: 'Sync before the visit',
-    body: 'The patient scans your clinic’s QR code, and an encrypted connection brings the history they choose to share to a tablet at your front desk. Each clinic is listed in a signed directory, so the patient knows the clinic they pair with is yours.',
+    when: 'Before the OPD opens',
+    now: 'No view of how patients have been since their last visit.',
+    with: 'Needs attention opens on any close-watch alerts, and the recall list shows who is due back.',
   },
   {
-    emoji: '📄',
-    title: 'A one-page summary',
-    body: 'Readings in range, readings under the low lines, medicines taken, latest labs, blood pressure and weight, and the patient’s own questions. It’s laid out to read in under a minute.',
+    when: 'The queue',
+    now: 'A paper token and a register at the front desk.',
+    with: 'The front desk checks a patient in from their QR code, and the queue shows who is waiting.',
   },
   {
-    emoji: '🎯',
-    title: 'Set the plan',
-    body: 'Set glucose targets for each patient, starting from WHO values. Record medicines and doses as prescribed. The plan card on the patient’s phone shows it as set by your clinic, signed by the clinician, with every earlier version kept.',
+    when: 'Vitals',
+    now: 'Blood pressure on a slip that may not reach the doctor.',
+    with: 'The nurse enters blood pressure and pulse on This visit, and they reach the patient’s phone as well.',
   },
   {
-    emoji: '📝',
-    title: 'Make-a-note',
-    body: 'Attach observations to specific readings, and build a record that stays with the patient.',
+    when: 'The consultation',
+    now: 'A few minutes and whatever the patient remembers.',
+    with: 'The front sheet, on screen or printed, starts with the patient’s own questions and a month of readings.',
   },
   {
-    emoji: '✅',
-    title: 'Action checklists',
-    body: 'Tests and follow-ups appear as items on the patient’s phone, with a printable version. Each item can link to a lab or pharmacy your clinic chooses. The patient approves every step.',
+    when: 'The prescription',
+    now: 'Handwritten, and the patient’s copy can go missing.',
+    with: 'Signed with the doctor’s PIN. The pharmacy gets a printed copy with the doctor’s name and NMC number, and the plan goes to the patient’s phone.',
   },
   {
-    emoji: '👁️',
-    title: 'Close-watch patients',
-    body: 'Ask a patient to add your clinic to their alerts. Only the patient can turn it on. Their alerts then appear on your “needs attention” list.',
+    when: 'After the OPD',
+    now: 'Follow-up calls when there is time for them.',
+    with: 'Replies to patients’ messages, a checklist of tests, or an education piece the doctor writes and signs for the patients who share.',
   },
   {
-    emoji: '📨',
-    title: 'Visit summaries without paper',
-    body: 'The patient’s summary PDF arrives in your records with the rest of their shared history.',
-  },
-  {
-    emoji: '💬',
-    title: 'Messages, if both sides want them',
-    body: 'A thread for non-urgent questions between visits. Your clinic turns it on first, and then each patient chooses whether to join. It is not for emergencies.',
+    when: 'End of the month',
+    now: 'HMIS forms counted by hand from the register.',
+    with: 'The month’s HMIS forms open from the visits already recorded at the desk.',
   },
 ];
 
-const pricing = [
-  { title: 'Free', body: 'During the preview.' },
-  { title: 'Free', body: 'For up to 10 active patients.' },
-  { title: 'Rs 5,000–10,000 a month', body: 'After that, depending on clinic size.' },
+// One day at the clinic, screen by screen. Every person on these screens is invented.
+const steps = [
+  {
+    moment: 'Before the OPD opens',
+    title: 'Dr Gita signs in at the desk',
+    body: 'Each person picks their name and types their own PIN: the nurse, the front desk and the clinicians. Only a clinician signs a clinical record, with their name and NMC number, and every record anyone opens goes into the clinic’s audit log.',
+    img: {
+      src: '/clinic/roles.webp',
+      w: 598,
+      h: 310,
+      phone: false,
+      alt: 'Who is at the desk: four staff cards, a nurse or coordinator, a front desk member and two clinicians, each to choose before typing a PIN',
+    },
+  },
+  {
+    moment: 'Before the OPD opens',
+    title: 'Who needs a look this week',
+    body: 'Needs attention counts readings past published lines, each named with its source and editable by the clinic. Kamala logged three readings under 70 mg/dL this week. Days not sharing, unread messages and checklist replies sit in the same row, and the list carries no risk score.',
+    img: {
+      src: '/clinic/attention.webp',
+      w: 1192,
+      h: 1210,
+      phone: false,
+      alt: 'The Needs attention screen: totals for the last 7 days, a close-watch alerts panel, and a table of patients with counts of low and high readings, days not sharing, checklist replies, messages and alerts',
+    },
+  },
+  {
+    moment: 'Before the OPD opens',
+    title: 'Hari asked this clinic to keep a close watch',
+    body: 'Close-watch is turned on from the patient’s phone, for each clinic separately. Alerts land on Needs attention, and opening one tells the phone the clinic has seen it. Alerts travel when the phone can share. They are not real time, and not an emergency service.',
+    img: {
+      src: '/clinic/close-watch.webp',
+      w: 1192,
+      h: 470,
+      phone: false,
+      alt: 'A patient record header with Sharing and Close-watch on badges, and a line saying when close-watch was turned on and that alerts appear on Needs attention',
+    },
+  },
+  {
+    moment: 'The queue',
+    title: 'Pramila pairs at the front desk while waiting',
+    body: 'The patient scans the clinic’s code with their phone, and the desk scans the patient’s code back. The phone shows the clinic’s name and DoHS facility registration from a directory entry we verify and sign, and both screens show the same short code before anything is shared.',
+    img: {
+      src: '/clinic/pairing.webp',
+      w: 776,
+      h: 235,
+      phone: false,
+      alt: 'The desk’s Pair a patient screen with a note that the patient is paired, above the three pairing steps',
+    },
+  },
+  {
+    moment: 'Vitals',
+    title: 'Ram’s blood pressure goes on This visit',
+    body: 'The nurse records blood pressure, weight or a fingerstick glucose, with the pulse if taken, and it reaches the patient’s phone at the next sync. Answers to the checklist sent before the visit wait on the same screen.',
+    img: {
+      src: '/clinic/vitals.webp',
+      w: 776,
+      h: 690,
+      phone: false,
+      alt: 'The This visit tab: a Record a measurement panel for blood pressure, weight or fingerstick glucose with pulse, and a Checklists panel with the patient’s answers',
+    },
+  },
+  {
+    moment: 'The consultation',
+    title: 'Ram’s question is the first thing on the sheet',
+    body: '“My feet tingle at night. Ask about it.” Below it is a month of readings by time of day against the patient’s own plan, with blood pressure, weight and HbA1c. Each range says whether it came from the plan or a published default, WHO PEN first and ADA where WHO PEN has none.',
+    img: {
+      src: '/clinic/front-site.webp',
+      w: 1192,
+      h: 1205,
+      phone: false,
+      alt: 'A patient’s front sheet: the patient’s question, counts of readings, blood pressure, weight, HbA1c and a 30-day glucose chart with the fasting and after-meal ranges from their plan',
+    },
+  },
+  {
+    moment: 'The consultation',
+    title: 'Sita’s HbA1c is filed from the lab report',
+    body: 'The doctor types each test as printed and signs it. If the patient already logged the same result from a photo, the desk links the two, so the chart shows it once and the photo stays in the patient’s record.',
+    img: {
+      src: '/clinic/lab-filing.webp',
+      w: 776,
+      h: 840,
+      phone: false,
+      alt: 'The File a lab result form: test, result, unit, sample and report dates, lab, a ticked box linking the patient’s own copy of the result, and a PIN field to sign',
+    },
+  },
+  {
+    moment: 'The prescription',
+    title: 'Dr Gita signs a new plan for Sita',
+    body: 'Medicines go in as text, as the doctor writes them, and nothing in the app works out or checks a dose. A summary of what is being signed comes before the PIN, and the paper prescription stays the prescription.',
+    img: {
+      src: '/clinic/plan-override.webp',
+      w: 776,
+      h: 860,
+      phone: false,
+      alt: 'The Change the plan form: a note that the paper prescription is the prescription, the date it takes effect, glucose targets, and medicines with dose as written and times',
+    },
+  },
+  {
+    moment: 'The prescription',
+    title: 'On the way home, the plan is on the phone',
+    body: 'The phone shows the plan in the doctor’s name and adds nothing of its own, and earlier versions stay readable. In Care, our app for every other clinic a person visits, plans from several doctors sit side by side.',
+    img: {
+      src: '/clinic/phone-plan.webp',
+      w: 1080,
+      h: 1270,
+      phone: true,
+      alt: 'The Doctor’s plan screen on a phone: Metformin 500 mg, an If I feel low card in the doctor’s words, and a line saying the app does not change or add to the plan',
+    },
+  },
+  {
+    moment: 'After the OPD',
+    title: 'Dr Gita answers Sita’s question',
+    body: 'Patients can write to the clinic, and each reply carries the name of the person who answered. Checklists of tests and follow-ups go out the same way, and the replies come back to Needs attention.',
+    img: {
+      src: '/clinic/messages.webp',
+      w: 776,
+      h: 620,
+      phone: false,
+      alt: 'A message thread at the desk: the patient asks whether to come in earlier, the doctor asks them to come on Sunday morning with their meter, and the patient confirms',
+    },
+  },
+  {
+    moment: 'End of the month',
+    title: 'The register rows are already at the desk',
+    body: 'Each visit fills a row of the NCD register for HMIS 5.9 from what the desk holds. Checks due shows how many sharing patients have no record of each routine check within its interval, each interval with its published source.',
+    img: {
+      src: '/clinic/ncd.webp',
+      w: 776,
+      h: 416,
+      phone: false,
+      alt: 'An NCD register row for HMIS 5.9 with the date, OPD registration, name, blood pressure, blood glucose and HbA1c',
+    },
+  },
+];
+
+// Clinical decisions are licence-backed acts. The apps leave each one to the clinician, who
+// makes it on CoSys Care and signs it.
+const decisions = [
+  {
+    app: 'Calculate, suggest or check an insulin dose, a carbohydrate ratio or a calorie count',
+    clinician:
+      'Writes the medicines and doses as prescribed and signs them with their PIN. The plan reaches the patient’s phone exactly as written.',
+  },
+  {
+    app: 'Call a reading good or bad',
+    clinician:
+      'Reads the month on the front sheet, where readings outside the range sit on a shaded band with no alarm colour, and records what they decided in a signed plan or a reply.',
+  },
+  {
+    app: 'Choose a patient’s targets',
+    clinician:
+      'Sets each patient’s targets in the plan. Until then, the published defaults show with their source.',
+  },
+  {
+    app: 'Write health advice of its own',
+    clinician:
+      'Writes and signs education pieces for their patients, shown under the clinician’s name.',
+  },
+  {
+    app: 'Diagnose or rank patients',
+    clinician:
+      'Decides who needs a visit. Needs attention lists counts against published lines, with no score.',
+  },
+];
+
+const runs = [
+  {
+    emoji: '🏠',
+    title: 'On your own network',
+    body: 'A clinic’s desks find each other and sync among themselves, with no server and no internet needed.',
+  },
+  {
+    emoji: '🖥️',
+    title: 'Free for ten years',
+    body: 'Clinics that join now, as early adopters and testers, keep CoSys Care free for ten years.',
+  },
+  {
+    emoji: '📖',
+    title: 'Reading never stops over a bill',
+    body: 'A patient’s shared record always opens at the desk, whatever the clinic pays.',
+  },
 ];
 
 const faqs = [
   {
-    question: 'When can we use it?',
+    question: 'What does a clinic need?',
     answer:
-      'The Clinic App is in development, and a preview is available on request. The patient side of its protocol is already built into The Diabetes App, so the clinic side is being built against something fixed.',
+      'A Windows computer at the desk, and a printer if you want paper. Patients use The Diabetes App or Care on their own phones.',
+  },
+  {
+    question: 'What does it cost?',
+    answer:
+      'Nothing for ten years if your clinic joins now, as an early adopter or tester. We will announce pricing for clinics that join later, and a patient’s shared record always opens at the desk, whatever the clinic pays.',
   },
   {
     question: 'Where is patient data stored?',
     answer:
-      'On the patient’s phone, and in your clinic’s records once they have shared it with you. Your records are written only by your clinic’s own device. Where they are stored on a server, each patient’s record is sealed with a key your clinic holds, so we cannot read it.',
+      'On the patient’s phone, and on your clinic’s computers once they have shared it with you. Your records are written only by your clinic’s own desks. Where anything is held on a server on the way, it is sealed with a key your clinic holds, so we cannot read it.',
   },
   {
     question: 'Does it replace our existing records system?',
     answer:
-      'No. It sits alongside what you already use. It handles intake, getting a patient’s structured history in front of you at the start of a consultation, and leaves your system of record as it is.',
+      'It can sit beside what you use today. It covers the visit from check-in to the signed plan, prints what you need on paper and keeps the month’s register rows, and your existing system stays as it is.',
   },
   {
     question: 'What if the clinic’s connection is down?',
     answer:
-      'The patient’s phone and your clinic’s device connect directly when they are in the same room, so a visit does not depend on either side having good internet at that moment. Anything that needs the wider network waits and is sent when a connection returns.',
+      'The patient’s phone and your desk connect directly when they are in the same room, and your desks sync over the clinic’s own network. Anything that needs the wider internet waits and is sent when a connection returns.',
   },
   {
     question: 'Can we see whether patients followed the plan?',
@@ -106,7 +271,7 @@ const faqs = [
   {
     question: 'Does the app make clinical recommendations?',
     answer:
-      'No. It does not calculate doses, propose diagnoses or rank patients. It structures and summarises what was recorded. Every clinical judgement remains yours.',
+      'No. It does not calculate doses, propose diagnoses or rank patients. It structures and summarises what was recorded, and every clinical judgement stays with the clinician.',
   },
 ];
 
@@ -115,10 +280,17 @@ const structuredData = {
   '@type': 'SoftwareApplication',
   name: product.name,
   applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Windows',
   description: product.summary,
   url: `${SITE.url}${product.slug}`,
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
 };
+
+const primary =
+  'bg-primary text-on-fill hover:bg-primary-pressed inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold shadow-sm transition';
+const secondary =
+  'border-line-strong bg-surface text-ink hover:bg-surface-muted inline-flex items-center gap-2 rounded-lg border px-6 py-3 text-sm font-semibold shadow-sm transition';
+const th = 'text-primary px-5 py-4 text-xs font-semibold tracking-wider uppercase';
 ---
 
 <Base
@@ -140,15 +312,13 @@ const structuredData = {
         <span class={accent}>on the patient</span>
       </h1>
       <p class="text-ink-muted mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty">
-        The consultation is short because everything before it is slow. With the Clinic App, a
-        patient&rsquo;s last month will be on your screen before they sit down.
+        {product.name} is your clinic&rsquo;s desk app. Your patient&rsquo;s phone and your desk share
+        one record, which the patient holds. Their last month is on your screen before they sit down,
+        and a plan you sign goes home on their phone and on paper.
       </p>
       <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
-        <a
-          href={FORMS.clinic}
-          class="bg-primary text-on-fill hover:bg-primary-pressed inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold shadow-sm transition"
-        >
-          Request a preview
+        <a href={FORMS.clinic} class={primary}>
+          Bring your clinic
           <svg
             class="h-4 w-4"
             viewBox="0 0 24 24"
@@ -162,191 +332,239 @@ const structuredData = {
             <path d="M5 12h14M12 5l7 7-7 7"></path>
           </svg>
         </a>
-        <a
-          href="#capabilities"
-          class="border-line-strong bg-surface text-ink hover:bg-surface-muted inline-flex items-center gap-2 rounded-lg border px-6 py-3 text-sm font-semibold shadow-sm transition"
-        >
-          What it will do
-        </a>
+        <a href="#follow" class={secondary}>Follow a day at the clinic</a>
       </div>
       <p class="text-ink-muted mt-5 text-sm">
-        In development. Preview available on request. Our target: halve intake time.{' '}
-        <em>(A target, not yet a result.)</em>
+        Runs on Windows computers at the clinic, and works over the clinic&rsquo;s own network.
       </p>
     </div>
   </Section>
 
-  <!-- Before / after -->
-  <Section>
+  <!-- The day -->
+  <Section id="day" class="scroll-mt-20">
     <SectionHeading
-      eyebrow="The intake problem"
-      title="The consultation is short because"
-      accentTitle="everything before it is slow"
+      eyebrow="A day at the clinic"
+      title="A doctor’s day,"
+      accentTitle={`with ${product.name}`}
       accentClass={accent}
       chipClass={chip}
-      lede="Almost none of the waiting is clinical. It is paperwork being moved from one format into another, by hand, while someone sits outside."
+      lede="The day in the order a doctor lives it, with what often happens today beside what the desk does."
     />
-
-    <div class="mt-12 grid gap-5 md:grid-cols-2">
-      <div class="border-line bg-surface-muted rounded-2xl border p-8">
-        <p class="text-ink-muted mb-5 text-xs font-semibold tracking-wider uppercase">
-          A typical visit today
-        </p>
-        <ul class="space-y-3.5">
+    <div class="border-line bg-surface mt-12 overflow-x-auto rounded-2xl border">
+      <table class="w-full min-w-[640px] text-left text-sm">
+        <thead>
+          <tr class="border-line border-b">
+            <th scope="col" class={th}>In the day</th>
+            <th scope="col" class={th}>Often today</th>
+            <th scope="col" class={th}>With {product.name}</th>
+          </tr>
+        </thead>
+        <tbody>
           {
-            beforeAfter.before.map((item) => (
-              <li class="text-ink-muted flex items-start gap-3 text-sm">
-                <svg
-                  class="text-danger mt-0.5 h-4.5 w-4.5 flex-shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <>
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="m15 9-6 6M9 9l6 6" />
-                  </>
-                </svg>
-                <span>{item}</span>
-              </li>
+            day.map((row) => (
+              <tr class="border-line border-b last:border-b-0">
+                <th scope="row" class="text-ink px-5 py-4 align-top font-semibold">
+                  {row.when}
+                </th>
+                <td class="text-ink-muted px-5 py-4 align-top leading-relaxed">{row.now}</td>
+                <td class="text-ink px-5 py-4 align-top leading-relaxed">{row.with}</td>
+              </tr>
             ))
           }
-        </ul>
-      </div>
-
-      <div class="border-primary/30 bg-primary-tint rounded-2xl border p-8">
-        <p class="text-primary mb-5 text-xs font-semibold tracking-wider uppercase">
-          With the Clinic App
-        </p>
-        <ul class="space-y-3.5">
-          {
-            beforeAfter.after.map((item) => (
-              <li class="text-ink flex items-start gap-3 text-sm">
-                <svg
-                  class="text-primary mt-0.5 h-4.5 w-4.5 flex-shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>{item}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+        </tbody>
+      </table>
     </div>
   </Section>
 
-  <!-- Capabilities -->
-  <Section id="capabilities" class="!py-0">
+  <!-- Follow the day -->
+  <Section id="follow" class="scroll-mt-20 !py-0">
     <div class="bg-surface-muted rounded-3xl px-6 py-14 sm:px-10 lg:px-16 lg:py-20">
       <SectionHeading
-        eyebrow="What it will do"
-        title="A companion for the consultation"
-        accentTitle="that sits beside your records"
+        eyebrow="One day at the clinic"
+        title="Follow Dr Gita"
+        accentTitle="through a day at the clinic"
         accentClass={accent}
         chipClass={chip}
+        lede="The screens below are the desk app and the patient’s phone, in the day’s order. Every patient and member of staff on them is invented."
       />
-      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {capabilities.map((item) => <Card {...item} />)}
-      </div>
+      <ol class="mt-14 space-y-16 lg:space-y-20">
+        {
+          steps.map((step, i) => (
+            <li class="reveal grid items-center gap-8 lg:grid-cols-5 lg:gap-12">
+              <div class:list={['lg:col-span-2', i % 2 === 1 && 'lg:order-2']}>
+                <p class="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
+                  {step.moment}
+                </p>
+                <h3 class="text-ink mt-3 text-2xl font-bold text-balance">{step.title}</h3>
+                <p class="text-ink-muted mt-4 leading-relaxed text-pretty">{step.body}</p>
+              </div>
+              <figure class:list={['lg:col-span-3', i % 2 === 1 && 'lg:order-1']}>
+                <img
+                  src={step.img.src}
+                  width={step.img.w}
+                  height={step.img.h}
+                  alt={step.img.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class:list={[shot, step.img.phone && 'mx-auto max-w-xs rounded-[2rem]']}
+                />
+              </figure>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </Section>
 
-  <!-- Liability -->
-  <Section>
-    <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-16">
+  <!-- Paper -->
+  <Section id="paper" class="scroll-mt-20">
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <div>
         <SectionHeading
-          eyebrow="Governance"
-          title="We are not in your"
-          accentTitle="chain of custody"
+          eyebrow="On paper"
+          title="A desk with no laptop"
+          accentTitle="still has room for paper"
           accentClass={accent}
           chipClass={chip}
           align="left"
         />
         <div class="text-ink-muted mt-5 space-y-4 leading-relaxed text-pretty">
           <p>
-            Your clinic&rsquo;s records are written only by your clinic&rsquo;s own device. Where
-            they&rsquo;re stored on a server, each patient&rsquo;s record is sealed with a key held
-            by your clinic, so we can&rsquo;t read it. Patients hold their own record on their own
-            phone.
+            A consultation often happens at a desk with only a pen and a prescription pad, so the
+            nurse or the front desk prints the brief. {product.name} prints the patient&rsquo;s front
+            sheet, their copy of the plan, a prescription for the pharmacy, a checklist, a bill and the
+            day&rsquo;s HMIS rows.
           </p>
           <p>
-            The patient can end the share at any time, and can ask for their record to be erased,
-            with a receipt.
+            Each printout names the clinic, who printed it and when, and each print goes into the
+            audit log. A prescription carries the doctor&rsquo;s name, NMC number and a line for the
+            pen signature, and the signed record behind it is in the patient&rsquo;s app.
           </p>
-          <p class="text-ink font-medium">
-            The Clinic App is designed to support the Nepal Medical Council&rsquo;s telemedicine
-            guidelines: consent, audit trail and encrypted records.
+          <p>
+            Patients can bring their own brief too: The Diabetes App makes a visit summary PDF of
+            readings, plan and notes that any doctor can read.
           </p>
         </div>
       </div>
-
-      <div class="grid gap-4 sm:grid-cols-2">
-        {
-          [
-            {
-              emoji: '🔐',
-              title: 'A key of its own',
-              body: 'Your clinic’s identity is a key made on your clinic’s device, listed in a signed directory patients can check.',
-            },
-            {
-              emoji: '📦',
-              title: 'Sealed per patient',
-              body: 'Each patient’s record is sealed under its own key, wrapped by your clinic’s key.',
-            },
-            {
-              emoji: '🚫',
-              title: 'Nothing we can read',
-              body: 'We do not pool clinical records, and what a server holds for you is sealed with your key.',
-            },
-            {
-              emoji: '↔️',
-              title: 'Explicit grants',
-              body: 'Every connection is opened by the patient and can be revoked by them at any time.',
-            },
-          ].map((item) => <Card {...item} />)
-        }
-      </div>
+      <figure>
+        <img
+          src="/clinic/printout.webp"
+          width="1478"
+          height="1048"
+          alt="A printed front sheet: the clinic, who printed it and when, the patient’s question for the doctor, counts of readings, blood pressure, weight, HbA1c and a 30-day glucose chart against the ranges in the patient’s plan"
+          loading="lazy"
+          decoding="async"
+          class={shot}
+        />
+      </figure>
     </div>
   </Section>
 
-  <!-- Pricing -->
+  <!-- Signed records and family -->
+  <Section class="!pt-0">
+    <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-16">
+      <div>
+        <SectionHeading
+          eyebrow="What the clinic writes"
+          title="The patient’s log stays theirs."
+          accentTitle="What the clinic sends is signed."
+          accentClass={accent}
+          chipClass={chip}
+          align="left"
+        />
+        <div class="text-ink-muted mt-5 space-y-4 leading-relaxed text-pretty">
+          <p>
+            The clinic never types into the patient&rsquo;s own record. A plan, a prescription or a
+            lab result from the desk arrives as its own entry with the clinician&rsquo;s name and
+            role and the clinic&rsquo;s signature, and the phone refuses an entry signed with any
+            other key.
+          </p>
+          <p>
+            Family follow along only when the patient chooses. A son or daughter can read a
+            parent&rsquo;s record on their own phone and cannot change it, and a reading past a
+            default line notifies only the caregivers the patient marked as emergency contacts. A
+            clinic hears of it only under close-watch.
+          </p>
+          <p>
+            The patient can end a share at any time, and can ask for their record to be erased, with
+            a receipt. The clinic keeps its own signed record, as the rules on medical records ask,
+            and the patient is told so before pairing.
+          </p>
+        </div>
+      </div>
+      <figure>
+        <img
+          src="/clinic/phone-consent.webp"
+          width="540"
+          height="1060"
+          alt="Before you follow someone’s record: it stays on this phone, you cannot change their record, they decide and they can stop, and the app will not tell you what to do"
+          loading="lazy"
+          decoding="async"
+          class:list={[shot, 'mx-auto max-w-xs rounded-[2rem]']}
+        />
+      </figure>
+    </div>
+  </Section>
+
+  <!-- Clinical decisions -->
   <Section class="!pt-0">
     <SectionHeading
-      eyebrow="Pricing"
-      title="Free to start,"
-      accentTitle="and free for small clinics"
+      eyebrow="Clinical decisions"
+      title="The apps record and carry."
+      accentTitle="The clinician decides and signs."
+      accentClass={accent}
+      chipClass={chip}
+      lede="A dose, a target or a diagnosis is a clinical decision, and the licence behind it is the clinician’s. The apps leave each one to the clinician, who makes it on CoSys Care and signs it with their name and NMC number."
+    />
+    <div class="border-line bg-surface mt-12 overflow-x-auto rounded-2xl border">
+      <table class="w-full min-w-[640px] text-left text-sm">
+        <thead>
+          <tr class="border-line border-b">
+            <th scope="col" class={th}>The apps never</th>
+            <th scope="col" class={th}>The clinician, on {product.name}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            decisions.map(({ app, clinician }) => (
+              <tr class="border-line border-b last:border-b-0">
+                <th scope="row" class="text-ink w-2/5 px-5 py-4 align-top font-semibold">
+                  {app}
+                </th>
+                <td class="text-ink px-5 py-4 align-top leading-relaxed">{clinician}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <!-- Where it runs -->
+  <Section class="!pt-0">
+    <SectionHeading
+      eyebrow="Where it runs"
+      title="Built for clinics"
+      accentTitle="with patchy internet"
       accentClass={accent}
       chipClass={chip}
     />
     <div class="mt-12 grid gap-5 md:grid-cols-3">
-      {pricing.map((item) => <Card {...item} />)}
+      {runs.map((item) => <Card {...item} />)}
     </div>
   </Section>
 
   <!-- FAQ -->
   <Section>
-    <FAQ faqs={faqs} lede="Questions about fit, governance or onboarding? Ask us directly." />
+    <FAQ faqs={faqs} lede="Questions about fit, governance or setting up? Ask us directly." />
   </Section>
 
   <!-- CTA -->
   <Section>
     <CTA
       title="Bring your clinic"
-      body="Early practices shape how this works. If you run a chronic care clinic and want the intake problem gone, request a preview and we will build the workflow around how you actually operate."
-      ctaLabel="Request a preview"
+      body="Start at your own desk, with the patients you already see. Tell us about your clinic and we will set up a desk with you."
+      ctaLabel="Bring your clinic"
       href={FORMS.clinic}
       secondaryLabel="See the patient side"
       secondaryHref="/diabetes-app"

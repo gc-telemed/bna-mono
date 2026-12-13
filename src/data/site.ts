@@ -9,7 +9,7 @@ export const SITE = {
   url: 'https://cosys.work',
   tagline: 'Collaborative systems with no centre to fail.',
   description:
-    'CoSys Work builds collaborative software that runs on the devices people already own. It works offline, syncs directly between the people who share it, and keeps every record with the people it belongs to. We started with chronic care in Nepal, where patients, families and clinics share one record without a central server.',
+    'cosys.work builds collaborative systems for people who work together across distance: families, clinics, offices and communities. Each keeps its own signed copy of what concerns it, works offline, and syncs directly with the people it chose. Health care is our first field and public posts the next, and the distributed systems underneath are open source.',
 } as const;
 
 export const CONTACT = {
@@ -311,13 +311,13 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: '/clinic-app',
-    name: 'The Clinic App',
-    shortName: 'Clinic App',
+    name: 'CoSys Care',
+    shortName: 'CoSys Care',
     audience: 'For clinicians and care teams',
     blurb:
-      "In development, with a preview on request. A patient's last month on your screen before they sit down, and a plan you set that appears on their phone.",
+      'The desk app for your clinic. A patient’s last month is on your screen before they sit down, and the plan you sign goes home on their phone and on paper.',
     summary:
-      'In development, preview on request: a companion app for clinics. The history a patient chooses to share arrives over an encrypted connection before the consultation starts.',
+      'CoSys Care, the desk app for clinics: the history a patient chooses to share is on screen before the consultation, and plans, prescriptions and lab results the clinician signs reach the patient’s phone and print for the desk.',
     emoji: '🩺',
   },
   {
@@ -346,7 +346,7 @@ export const PRODUCTS: Product[] = [
 
 export const NAV = [
   { label: 'Diabetes App', href: '/diabetes-app' },
-  { label: 'Clinic App', href: '/clinic-app' },
+  { label: 'CoSys Care', href: '/clinic-app' },
   { label: 'SoMA', href: '/soma' },
   { label: 'Platform', href: '/platform' },
   { label: 'About us', href: '/company' },
