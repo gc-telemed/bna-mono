@@ -55,7 +55,7 @@ const hero = {
 
 const whoWeAreLabel = 'Who we are';
 const whoWeAre =
-  'CoSys Work Pvt. Ltd. is a software company in Nepal. CoSys stands for collaborative systems: software for families, clinics, teams and communities that need to work together without handing their records to a platform. We build our own products, starting with apps for people living with diabetes and the clinics that care for them. We also help companies, organisations and ministries move their systems onto machines they own. Our framework is open source, and the network it runs on, nep.work, has no centre to fail.';
+  'cosys.work is a software company in Nepal. CoSys stands for collaborative systems: software for people who work together across distance, in any field, without handing their records to a platform. Each family, clinic, office or community keeps its own signed copy and syncs directly with the others, and the work carries on when the line drops. We build our own products on it, starting with health care for patients, their families and their clinics, and public posts after that. We also help companies, organisations and ministries move their systems onto machines they own. The framework is open source, and the network it runs on, nep.work, has no centre to fail.';
 
 const ideas = {
   collaborative: {
@@ -143,11 +143,12 @@ const diabetesApp = PRODUCTS.find((p) => p.slug === '/diabetes-app')!;
 const clinicApp = PRODUCTS.find((p) => p.slug === '/clinic-app')!;
 const soma = PRODUCTS.find((p) => p.slug === '/soma')!;
 
+const care = { name: 'Care', note: 'the patient’s app for every other clinic they visit' };
 const build = [
   {
-    title: 'The Diabetes App and the Clinic App',
-    audience: 'For patients and clinics',
-    body: 'Apps for people living with diabetes and the clinics that care for them. The record stays on the patient’s phone and at the clinic, and family see only what the patient chooses. The Diabetes App is in closed pilot, and the Clinic App is in development.',
+    title: 'Care between visits',
+    audience: 'Health care',
+    body: `For patients, their families and their clinics. The patient holds the record on their phone in ${diabetesApp.name} or ${care.name}, family see what the patient chooses, and the clinic signs what it sends from ${clinicApp.name}, its desk app.`,
     links: [
       { label: diabetesApp.name, href: diabetesApp.slug },
       { label: clinicApp.name, href: clinicApp.slug },
@@ -155,15 +156,18 @@ const build = [
   },
   {
     title: soma.name,
-    audience: soma.audience,
+    audience: 'Public posts',
     body: soma.blurb,
     links: [{ label: `About ${soma.name}`, href: soma.slug }],
   },
   {
-    title: 'The open @cosys framework',
-    audience: 'For developers',
-    body: 'The libraries our products run on, free under Apache-2.0: @cosys packages on npm and JSR, and cosys- crates on crates.io.',
-    links: [{ label: 'See it on GitHub', href: LINKS.framework }],
+    title: 'The distributed systems underneath',
+    audience: 'For developers and researchers',
+    body: 'The libraries our products run on, free under Apache-2.0: @cosys packages on npm and JSR, and cosys- crates on crates.io. The papers prove their main results in Lean 4.',
+    links: [
+      { label: 'See it on GitHub', href: LINKS.framework },
+      { label: 'Read the papers', href: '/papers' },
+    ],
   },
 ];
 
@@ -180,10 +184,27 @@ const workWithUs = {
 };
 
 const health = {
-  eyebrow: 'Health in Nepal',
-  title: 'Specialised apps for each condition.',
-  accentTitle: 'Starting with diabetes.',
-  lede: 'Each condition gets an app built for it, and they share one record on your phone, because many people live with more than one.',
+  eyebrow: 'Health care',
+  title: 'Care between visits,',
+  accentTitle: 'shared by patient, family and clinic.',
+  lede: 'A person with diabetes sees a doctor every few months and lives with it every day. The record of those days stays on their phone, and they choose who shares it.',
+  roles: [
+    {
+      title: 'The patient holds the record',
+      body: 'Readings from a photo of the meter, medicines taken and lab reports, on their own phone, with no signal needed. They decide which clinic and which family members see it, and can stop at any time.',
+    },
+    {
+      title: 'Family follow along',
+      body: 'A son or daughter can read a parent’s record on their own phone and cannot change it. A reading past a published line notifies only the caregivers the patient marked as emergency contacts.',
+    },
+    {
+      title: 'The clinic signs what it sends',
+      body: 'The patient’s last month is on the doctor’s screen before the visit. Plans, prescriptions and lab results come back signed by the clinician, on the phone and on paper.',
+      href: '/clinic-app#day',
+      link: 'Follow a day at the clinic',
+    },
+  ],
+  conditionsTitle: 'A specialised app for each condition, one record on the phone',
   factsTitle: 'Why Nepal, why now',
 };
 
@@ -211,7 +232,7 @@ const conditions = [
   },
   {
     title: 'And more',
-    body: 'Conditions rarely come alone. The apps share one record, so they work together.',
+    body: 'Conditions rarely come alone. The apps share one record, and Care brings it to every other clinic.',
     status: 'Coming soon',
   },
 ];
@@ -525,8 +546,8 @@ const arrow = 'M5 12h14M12 5l7 7-7 7';
   <Section id="what-we-build" class="scroll-mt-20 !pt-0">
     <SectionHeading
       eyebrow="What we build"
-      title="Our own products,"
-      accentTitle="and the framework under them"
+      title="One way of working together,"
+      accentTitle="in more than one field"
     />
     <div class="mt-12 grid gap-5 lg:grid-cols-3">
       {
@@ -658,7 +679,24 @@ const arrow = 'M5 12h14M12 5l7 7-7 7';
           accentTitle={health.accentTitle}
           lede={health.lede}
         />
-        <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-12 lg:grid-cols-5 lg:gap-5">
+        <div class="mt-10 grid gap-5 md:grid-cols-3 lg:mt-12">
+          {
+            health.roles.map(({ title, body, href, link }) => (
+              <div class="reveal border-line bg-surface flex flex-col rounded-2xl border p-6">
+                <h3 class="text-ink text-lg font-bold">{title}</h3>
+                <p class="text-ink-muted mt-2 flex-1 text-sm leading-relaxed">{body}</p>
+                {href && (
+                  <a href={href} class={`${textLink} mt-4 text-sm`}>
+                    {link}
+                  </a>
+                )}
+              </div>
+            ))
+          }
+        </div>
+
+        <h3 class="text-ink mt-14 text-center text-xl font-bold">{health.conditionsTitle}</h3>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
           {
             conditions.map(({ title, body, href, status }) => {
               const Tag = href ? 'a' : 'div';
@@ -719,7 +757,7 @@ const arrow = 'M5 12h14M12 5l7 7-7 7';
         <div class="mt-10">
           <CTA
             title="Built in Nepal"
-            body="Patients: the Diabetes App is in closed pilot, so join the waitlist and we'll tell you when it is ready for you. Clinics: the Clinic App is in development, and a preview is available on request."
+            body="Patients: the Diabetes App is in closed pilot, so join the waitlist and we'll tell you when it is ready for you. Clinics: tell us about your clinic and we will set up CoSys Care at your desk with you."
             ctaLabel="Join the patient waitlist"
             href={FORMS.waitlist}
             secondaryLabel="Bring your clinic"

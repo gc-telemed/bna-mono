@@ -1,8 +1,8 @@
-# cosys.work site content (v5.1, 2026-11-01)
+# cosys.work site content (v5.2, 2026-12-13)
 
 This is the English source copy. Nepali (`ne`) versions are needed for every block before launch and must be reviewed by a native speaker. English stays the default language. Keep the current visual design. `[Screenshot: …]` marks where an image goes. No em dashes anywhere in the copy, in either language.
 
-**Status and pricing (founder, 2026-09-26).** Say **Nepal**, never Kathmandu or Janakpur (the 22% figure is described as "the capital's screening", source kept). **The Diabetes App is in closed pilot**, free forever, with optional paid services from third parties in its peer-to-peer marketplace, coming soon: lab tests, home sample collection, clinic and physiotherapy appointments, dietitians, gym coaches' at-home exercise video packages, CGM and glucometer plugins, and telemedicine and online appointments as third-party offerings. **The Clinic App is in development, preview available on request**, free during the preview and for up to 10 active patients, then Rs 5,000–10,000 a month. The live site at cosys.work is the current copy; sections below that still say otherwise are superseded by these lines.
+**Status and pricing (founder, 2026-09-26).** Say **Nepal**, never Kathmandu or Janakpur (the 22% figure is described as "the capital's screening", source kept). **The Diabetes App is in closed pilot**, free forever, with optional paid services from third parties in its peer-to-peer marketplace, coming soon: lab tests, home sample collection, clinic and physiotherapy appointments, dietitians, gym coaches' at-home exercise video packages, CGM and glucometer plugins, and telemedicine and online appointments as third-party offerings. **The clinic app is CoSys Care** (renamed from the Clinic App on 2026-12-13; the URL stays `/clinic-app`). Its page describes it as built, with no status line and no prices; the earlier pricing (free for up to 10 active patients, then Rs 5,000–10,000 a month) is off the site pending the founder. The live site at cosys.work is the current copy; sections below that still say otherwise are superseded by these lines.
 
 **Positioning.** cosys.work is collaborative systems for the care people do themselves between clinic visits, across chronic and comorbid conditions (diabetes, blood pressure, menopause, arthritis and more), with a specialised app for each, starting with diabetes. Peer-to-peer, private and sovereign.
 
@@ -10,13 +10,15 @@ This is the English source copy. Nepali (`ne`) versions are needed for every blo
 
 **Positioning (v5).** The homepage now introduces the company before the health apps: collaborative systems that people own, that work offline and sync peer to peer, with chronic care in Nepal as the first proof. The health positioning above still holds for the health apps and their pages.
 
+**What changed from v5.1 (2026-12-13, founder).** cosys.work is positioned as collaborative systems across fields and the distributed systems underneath, with health care the first field and public posts the next; the company is not described as a medical software company. The site description, the hero body and *Who we are* say so, and *Who we are* drops the legal name (the copyright line keeps it). *What we build* becomes three fields: care between visits, SoMA, and the distributed systems underneath with the papers. *Health in Nepal* becomes *Health care: care between visits*, with three cards for the patient, the family and the clinic above the condition apps. The Clinic App is renamed **CoSys Care** in the header, the products list and every page, and its page is rewritten from the doctors' deck: a doctor's day as a table, Dr Gita's day screen by screen with screenshots of the desk app and the phone (every person on them invented), printouts, what the clinic signs, and the clinical decisions the apps leave to the licensed clinician, who makes them on CoSys Care and signs them. The clinic form asks to set up a desk rather than a preview. Every new block needs its Nepali version, reviewed by a native speaker.
+
 **What changed from v5.** A humanizer pass ran over every page's copy: contrasts, clipped lists, closers and inflated words are rewritten, with the facts, figures, legal and safety notices unchanged; the copy below follows the site. The Company page is now called **About us** in the header and footer (the URL stays `/company`, and `/about` redirects there). Its hero lede is rewritten, and it gains *Technology in Nepal*: data at home, local AI first with large models abroad only through one guarded line, work through outages, business intelligence from an organisation's own record, and lower running costs, with a drawing of the guarded line. *Work with us* says everything in Technology in Nepal comes with both offers. The homepage gains a band, *What stays with you*, under the Work with us cards, linking to each thread. nep.work's introduction now ends "and anyone can run one". The homepage headline now rotates through five lines drawn from the About us threads, the drawings and Who we are. No savings figure and no prices anywhere. Every new block needs its Nepali version, reviewed by a native speaker.
 
 **What changed from v4.3.** The homepage leads with the company: a new hero and *Who we are*, a band explaining cosys.work, nep.work and coplanetary.work, three sections with drawings (collaborative systems, peer-to-peer DNA, beyond Earth), *What we build* with SoMA and the open `@cosys` framework, and *Work with us* with the two consulting offers. Health keeps its own band with the condition apps, the Nepal figures and both buttons; the Snap, Share, Follow steps and the comparison with typical diabetes apps moved to the Diabetes App page. SoMA gets its own page at `/soma` with an invitation form that asks for no name and no phone number. The header gains SoMA; the footer gains the three names, "Built in Nepal" and a link to the open libraries (the app repositories stay private). The Platform page names the network nep.work, and the Company page gains *Work with us* and the three names. The EGU and NASA ADS line, SoMA's price and status line, and the language switch all still wait (see the checks at the end). Every new block needs its Nepali version, reviewed by a native speaker, before launch.
 
 **What changed from v3.** Brought in line with the app as built through Milestone 11 and with the Clinic App as proposed (ADR-20). The patient app's features are stated as they work. Clinic features are marked as coming with the Clinic App, because none of it is built yet. The Platform section now describes the network the app actually uses. See *Check before publishing* at the end for four points that need a decision.
 
-Global header: **Diabetes App · Clinic App · SoMA · Platform · About us · Contact**. The language switch **English | नेपाली** waits until reviewed Nepali pages exist; don't ship a switch that leads nowhere.
+Global header: **Diabetes App · CoSys Care · SoMA · Platform · About us · Contact**. The language switch **English | नेपाली** waits until reviewed Nepali pages exist; don't ship a switch that leads nowhere.
 
 Global footer: "cosys.work · nep.work · coplanetary.work" (plain text until those domains serve pages) · "Built in Nepal" · **Open libraries on GitHub** (`github.com/cosys-work/cosys`; the libraries are open, the apps are not) · hello@cosys.work · Privacy
 
@@ -37,7 +39,7 @@ The homepage introduces the company first, then the ideas, then what we build, t
 
 *(v5 headline, retired in v5.1: "Systems you own, that keep working when the connection doesn't.")*
 
-CoSys Work builds collaborative software that runs on the devices people already own. It works offline, syncs directly between the people who share it, and keeps every record with the people it belongs to. We started with chronic care in Nepal, where patients, families and clinics share one record without a central server.
+cosys.work builds collaborative systems for people who work together across distance: families, clinics, offices and communities. Each keeps its own signed copy of what concerns it, works offline, and syncs directly with the people it chose. Health care is our first field and public posts the next, and the distributed systems underneath are open source.
 
 Buttons: **[See what we build]** **[Work with us]**
 
@@ -48,7 +50,7 @@ Small print: *Built in Nepal. Open-source libraries under Apache-2.0.*
 [Drawing: a phone, a laptop and a small clinic box joined by lines, with an empty dashed space where a central server would usually sit]
 
 ### Who we are
-CoSys Work Pvt. Ltd. is a software company in Nepal. CoSys stands for collaborative systems: software for families, clinics, teams and communities that need to work together without handing their records to a platform. We build our own products, starting with apps for people living with diabetes and the clinics that care for them. We also help companies, organisations and ministries move their systems onto machines they own. Our framework is open source, and the network it runs on, nep.work, has no centre to fail.
+cosys.work is a software company in Nepal. CoSys stands for collaborative systems: software for people who work together across distance, in any field, without handing their records to a platform. Each family, clinic, office or community keeps its own signed copy and syncs directly with the others, and the work carries on when the line drops. We build our own products on it, starting with health care for patients, their families and their clinics, and public posts after that. We also help companies, organisations and ministries move their systems onto machines they own. The framework is open source, and the network it runs on, nep.work, has no centre to fail.
 
 Under it, smaller (new 2026-11-07, the same line as under the About us introduction): We also publish the mathematics our systems rest on. ***Collaboration Is Composition*** (`/papers/collaboration-is-composition`) shows how people and software work together with no server in the middle, and we proved its main results in Lean 4. ***What Absence Costs*** (`/papers/what-absence-costs`, added 2026-11-27) asks which social facts need an authority, and who may hold it. **The SoMA white paper** (`/soma#white-paper`) sets out the ideas behind SoMA.
 
@@ -97,11 +99,11 @@ Space agencies solve this with delay-tolerant networking, which stores a message
 [Drawing: one-way delay, titled "A clinic offline for a day is further away than Mars". Same room: milliseconds · Across a country: a fraction of a second · Earth to Moon: about 1.3 seconds · Earth to Mars: 4 to 24 minutes · Clinic offline (highlighted): hours to days. Axis: "One-way delay, longer to the right (not to scale)". Bracket: "One rule for the whole range: sign every copy, let it wait, catch up later".]
 
 ### What we build
-**Our own products, and the framework under them**
+**One way of working together, in more than one field**
 
-- **The Diabetes App and the Clinic App.** Apps for people living with diabetes and the clinics that care for them. The record stays on the patient's phone and at the clinic, and family see only what the patient chooses. The Diabetes App is in closed pilot, and the Clinic App is in development. Links: **[The Diabetes App]** **[The Clinic App]**
-- **SoMA.** Write once on your phone, post to every network, and keep proof that the words are yours. Anonymous by default, and joined by invitation. Link: **[About SoMA]**
-- **The open @cosys framework.** The libraries our products run on, free under Apache-2.0: `@cosys` packages on npm and JSR, and `cosys-` crates on crates.io. Link: **[See it on GitHub]**
+- **Care between visits** *(Health care)*. For patients, their families and their clinics. The patient holds the record on their phone in The Diabetes App or Care, family see what the patient chooses, and the clinic signs what it sends from CoSys Care, its desk app. Links: **[The Diabetes App]** **[CoSys Care]**
+- **SoMA** *(Public posts)*. Write once on your phone, post to every network, and keep proof that the words are yours. Anonymous by default, and joined by invitation. Link: **[About SoMA]**
+- **The distributed systems underneath** *(For developers and researchers)*. The libraries our products run on, free under Apache-2.0: `@cosys` packages on npm and JSR, and `cosys-` crates on crates.io. The papers prove their main results in Lean 4. Links: **[See it on GitHub]** **[Read the papers]**
 
 ### Work with us
 **Your own systems, in production**
@@ -124,16 +126,22 @@ Lede: *Five things every system we build keeps under its owner's control.* (New 
 - **Your own intelligence:** reports and answers from your own record, each with its sources.
 - **Run it for less:** pay for what still needs a provider, and run the rest yourself.
 
-### Health in Nepal
-**Specialised apps for each condition. Starting with diabetes.**
+### Health care
+**Care between visits, shared by patient, family and clinic.**
 
-Each condition gets an app built for it, and they share one record on your phone, because many people live with more than one.
+A person with diabetes sees a doctor every few months and lives with it every day. The record of those days stays on their phone, and they choose who shares it.
+
+- **The patient holds the record.** Readings from a photo of the meter, medicines taken and lab reports, on their own phone, with no signal needed. They decide which clinic and which family members see it, and can stop at any time.
+- **Family follow along.** A son or daughter can read a parent's record on their own phone and cannot change it. A reading past a published line notifies only the caregivers the patient marked as emergency contacts.
+- **The clinic signs what it sends.** The patient's last month is on the doctor's screen before the visit. Plans, prescriptions and lab results come back signed by the clinician, on the phone and on paper. Link: **Follow a day at the clinic** (`/clinic-app#day`)
+
+**A specialised app for each condition, one record on the phone**
 
 - **Diabetes** *(in closed pilot)*: The Diabetes App, the first of them. Photo logging, your doctor's plan, and family who help.
 - **Blood pressure** *(coming soon)*: readings, medicines and your doctor's targets, over time.
 - **Menopause** *(coming soon)*: symptoms, cycles and treatments, noted in your own words.
 - **Arthritis** *(coming soon)*: pain, stiffness, medicines and what helps, day by day.
-- **And more** *(coming soon)*: conditions rarely come alone. The apps share one record, so they work together.
+- **And more** *(coming soon)*: conditions rarely come alone. The apps share one record, and Care brings it to every other clinic.
 
 Why Nepal, why now:
 
@@ -141,7 +149,7 @@ Why Nepal, why now:
 - Most people with diabetes see a doctor every **2–3 months**. Sugar levels change every day.
 - In the clinics we've spoken to, intake takes **1–2 hours** for a **5–15 minute** consultation. *(What we have seen, not a formal study.)*
 
-**Built in Nepal.** Patients: the Diabetes App is in closed pilot, so join the waitlist and we'll tell you when it is ready for you. Clinics: the Clinic App is in development, and a preview is available on request.
+**Built in Nepal.** Patients: the Diabetes App is in closed pilot, so join the waitlist and we'll tell you when it is ready for you. Clinics: tell us about your clinic and we will set up CoSys Care at your desk with you.
 
 Buttons: **[Join the patient waitlist]** **[Bring your clinic]**
 
@@ -169,8 +177,8 @@ Button: **[Join the patient waitlist]** · *Free for patients, always.*
 *Moved here from the homepage in v5.*
 
 1. **Snap.** Photograph your glucometer or a lab report. The number is read on your phone, and you check it before it's saved. This works in airplane mode.
-2. **Share.** Choose family members who help you, and choose what each one sees. Before a visit, make a one-page summary of your last month as a PDF to show or send your doctor. When your clinic joins through the Clinic App, you'll scan its QR code and the summary reaches your doctor directly.
-3. **Follow.** Your targets, medicines and your doctor's instructions sit on a plan card on your phone, with reminders for your medicines. Later, with the Clinic App, your clinic will be able to set the plan and send a checklist of next tests.
+2. **Share.** Choose family members who help you, and choose what each one sees. Before a visit, make a one-page summary of your last month as a PDF to show or send your doctor. When your clinic uses CoSys Care, you scan its QR code and choose what reaches your doctor directly.
+3. **Follow.** Your targets, medicines and your doctor's instructions sit on a plan card on your phone, with reminders for your medicines. When your clinic uses CoSys Care, your doctor can sign the plan and send a checklist of next tests.
 
 ### What makes it different
 *Moved here from the homepage in v5.*
@@ -205,7 +213,7 @@ A reading outside your range is shown as it is, without an alarm colour or a ver
 ### Your doctor's plan, in your pocket
 Your targets, medicines and your doctor's instructions for a low sit on a plan card. You copy them from your prescription, and a photo of the prescription can fill the card in for you to check. Where your doctor hasn't set a target, the app uses published values from the World Health Organization, with the American Diabetes Association's where WHO has none, and says so beside every figure they affect. Every earlier version of your plan is kept.
 
-When your clinic uses the Clinic App, your doctor will be able to set the plan directly. It will show who set it and when.
+When your clinic uses CoSys Care, your doctor can sign the plan directly. It shows who signed it and when.
 
 [Screenshot: plan card with its targets labelled "Default (WHO)"]
 
@@ -234,7 +242,7 @@ English and Nepali. Maithili is planned.
 ### The facts
 - **Price:** free, always, for patients.
 - **Phones:** Android phones, including low-cost ones. *(Minimum Android version: to confirm before launch.)*
-- **Internet:** not needed for daily use. Updates to your family travel when you're connected, sealed so that only their phones can read them. Syncing with your clinic arrives with the Clinic App.
+- **Internet:** not needed for daily use. Updates to your family travel when you're connected, sealed so that only their phones can read them. Your clinic's desk syncs with your phone directly when you are in the same room.
 - **The assistant:** *Ask about my log* answers questions about your own entries, on phones with about 6 GB of memory. It never answers medical questions and never suggests a dose. Everything else works on every supported phone.
 - **Your data:** stays on your phone and on the phones you choose. Export it or back it up at any time.
 
@@ -248,7 +256,7 @@ English and Nepali. Maithili is planned.
 - **Is an alert an emergency service?** No. An alert reaches your emergency contacts when your phone next has a signal, so it is not real time. In an emergency, call for help directly. The If I feel low card puts your contact's call button first after a reading under 54 mg/dL.
 - **What if I lose my phone?** Make an encrypted backup from the app and keep it somewhere safe. Only your passphrase opens it, and restoring it on a new phone brings your record back. There is no cloud copy, so the backup is your only copy.
 - **What does the assistant do?** Ask about my log answers questions about your own entries, such as your last reading or whether you took your medicine today, on phones with about 6 GB of memory. It runs on the phone, never answers medical questions, and never suggests a dose.
-- **How does this work with my doctor?** Today, show or send them the one-page summary as a PDF. When your clinic uses the Clinic App, which is coming soon, you will be able to scan its QR code and share your history directly, and your doctor will be able to set your plan.
+- **How does this work with my doctor?** Show or send them the one-page summary as a PDF. When your clinic uses CoSys Care, you can scan its QR code and share your history directly, and your doctor can sign your plan.
 - **How much does it cost?** Nothing. The Diabetes App is free for patients, always.
 
 ### Important
@@ -258,48 +266,88 @@ Your doctor sets the plan, and the app helps you keep to it.
 
 ---
 
-## The Clinic App (`/clinic-app`)
+## CoSys Care (`/clinic-app`)
+
+Renamed from the Clinic App on 2026-12-13 and rewritten from the doctors' deck. Every person on the screenshots is invented. The screenshots are `public/clinic/*.webp`, taken from the desk app's design review and the phone app.
 
 ### Hero
 **Spend the appointment on the patient.**
 
-The consultation is short because everything before it is slow. With the Clinic App, a patient's last month will be on your screen before they sit down.
+CoSys Care is your clinic's desk app. Your patient's phone and your desk share one record, which the patient holds. Their last month is on your screen before they sit down, and a plan you sign goes home on their phone and on paper.
 
-The Clinic App is coming soon. The patient side of its protocol is already built into The Diabetes App. Our target: halve intake time. *(A target, not yet a result.)*
+Buttons: **[Bring your clinic]** **[Follow a day at the clinic]**
 
-Button: **[Request a walkthrough]**
+Small print: *Runs on Windows computers at the clinic, and works over the clinic's own network.*
 
-### What it will do
-- **Sync before the visit.** The patient scans your clinic's QR code, and an encrypted connection brings the history they choose to share to a tablet at your front desk. Each clinic is listed in a signed directory, so the patient knows the clinic they pair with is yours.
-- **A one-page summary.** Readings in range, readings under the low lines, medicines taken, latest labs, blood pressure and weight, and the patient's own questions. It's laid out to read in under a minute.
-- **Set the plan.** Set glucose targets for each patient, starting from WHO values. Record medicines and doses as prescribed. The plan card on the patient's phone shows it as set by your clinic, signed by the clinician, with every earlier version kept.
-- **Make-a-note.** Attach observations to specific readings, and build a record that stays with the patient.
-- **Action checklists.** Tests and follow-ups appear as items on the patient's phone, with a printable version. Each item can link to a lab or pharmacy your clinic chooses. The patient approves every step.
-- **Close-watch patients.** Ask a patient to add your clinic to their alerts. Only the patient can turn it on. Their alerts then appear on your "needs attention" list.
-- **Visit summaries without paper.** The patient's summary PDF arrives in your records with the rest of their shared history.
-- **Messages, if both sides want them.** A thread for non-urgent questions between visits. Your clinic turns it on first, and then each patient chooses whether to join. It is not for emergencies.
+### A doctor's day, with CoSys Care (`#day`)
+The day in the order a doctor lives it, with what often happens today beside what the desk does.
 
-Later: a **"needs attention" list** of patients with repeated readings under the low lines, gaps in logging, or labs due.
+| In the day | Often today | With CoSys Care |
+|---|---|---|
+| Before the OPD opens | No view of how patients have been since their last visit. | Needs attention opens on any close-watch alerts, and the recall list shows who is due back. |
+| The queue | A paper token and a register at the front desk. | The front desk checks a patient in from their QR code, and the queue shows who is waiting. |
+| Vitals | Blood pressure on a slip that may not reach the doctor. | The nurse enters blood pressure and pulse on This visit, and they reach the patient's phone as well. |
+| The consultation | A few minutes and whatever the patient remembers. | The front sheet, on screen or printed, starts with the patient's own questions and a month of readings. |
+| The prescription | Handwritten, and the patient's copy can go missing. | Signed with the doctor's PIN. The pharmacy gets a printed copy with the doctor's name and NMC number, and the plan goes to the patient's phone. |
+| After the OPD | Follow-up calls when there is time for them. | Replies to patients' messages, a checklist of tests, or an education piece the doctor writes and signs for the patients who share. |
+| End of the month | HMIS forms counted by hand from the register. | The month's HMIS forms open from the visits already recorded at the desk. |
 
-[Screenshot: one-page pre-visit summary]
+### Follow Dr Gita through a day at the clinic (`#follow`)
+The screens below are the desk app and the patient's phone, in the day's order. Every patient and member of staff on them is invented.
 
-### Pricing
-- **Free** during early access.
-- **Free** for up to 50 active patients.
-- **Rs 5,000–10,000 a month** after that, depending on clinic size.
+- *Before the OPD opens.* **Dr Gita signs in at the desk.** Each person picks their name and types their own PIN: the nurse, the front desk and the clinicians. Only a clinician signs a clinical record, with their name and NMC number, and every record anyone opens goes into the clinic's audit log. [Screenshot: `/clinic/roles.webp`]
+- *Before the OPD opens.* **Who needs a look this week.** Needs attention counts readings past published lines, each named with its source and editable by the clinic. Kamala logged three readings under 70 mg/dL this week. Days not sharing, unread messages and checklist replies sit in the same row, and the list carries no risk score. [Screenshot: `/clinic/attention.webp`]
+- *Before the OPD opens.* **Hari asked this clinic to keep a close watch.** Close-watch is turned on from the patient's phone, for each clinic separately. Alerts land on Needs attention, and opening one tells the phone the clinic has seen it. Alerts travel when the phone can share. They are not real time, and not an emergency service. [Screenshot: `/clinic/close-watch.webp`]
+- *The queue.* **Pramila pairs at the front desk while waiting.** The patient scans the clinic's code with their phone, and the desk scans the patient's code back. The phone shows the clinic's name and DoHS facility registration from a directory entry we verify and sign, and both screens show the same short code before anything is shared. [Screenshot: `/clinic/pairing.webp`]
+- *Vitals.* **Ram's blood pressure goes on This visit.** The nurse records blood pressure, weight or a fingerstick glucose, with the pulse if taken, and it reaches the patient's phone at the next sync. Answers to the checklist sent before the visit wait on the same screen. [Screenshot: `/clinic/vitals.webp`]
+- *The consultation.* **Ram's question is the first thing on the sheet.** "My feet tingle at night. Ask about it." Below it is a month of readings by time of day against the patient's own plan, with blood pressure, weight and HbA1c. Each range says whether it came from the plan or a published default, WHO PEN first and ADA where WHO PEN has none. [Screenshot: `/clinic/front-site.webp`]
+- *The consultation.* **Sita's HbA1c is filed from the lab report.** The doctor types each test as printed and signs it. If the patient already logged the same result from a photo, the desk links the two, so the chart shows it once and the photo stays in the patient's record. [Screenshot: `/clinic/lab-filing.webp`]
+- *The prescription.* **Dr Gita signs a new plan for Sita.** Medicines go in as text, as the doctor writes them, and nothing in the app works out or checks a dose. A summary of what is being signed comes before the PIN, and the paper prescription stays the prescription. [Screenshot: `/clinic/plan-override.webp`]
+- *The prescription.* **On the way home, the plan is on the phone.** The phone shows the plan in the doctor's name and adds nothing of its own, and earlier versions stay readable. In Care, our app for every other clinic a person visits, plans from several doctors sit side by side. [Screenshot: `/clinic/phone-plan.webp`]
+- *After the OPD.* **Dr Gita answers Sita's question.** Patients can write to the clinic, and each reply carries the name of the person who answered. Checklists of tests and follow-ups go out the same way, and the replies come back to Needs attention. [Screenshot: `/clinic/messages.webp`]
+- *End of the month.* **The register rows are already at the desk.** Each visit fills a row of the NCD register for HMIS 5.9 from what the desk holds. Checks due shows how many sharing patients have no record of each routine check within its interval, each interval with its published source. [Screenshot: `/clinic/ncd.webp`]
+
+### A desk with no laptop still has room for paper (`#paper`)
+A consultation often happens at a desk with only a pen and a prescription pad, so the nurse or the front desk prints the brief. CoSys Care prints the patient's front sheet, their copy of the plan, a prescription for the pharmacy, a checklist, a bill and the day's HMIS rows.
+
+Each printout names the clinic, who printed it and when, and each print goes into the audit log. A prescription carries the doctor's name, NMC number and a line for the pen signature, and the signed record behind it is in the patient's app.
+
+Patients can bring their own brief too: The Diabetes App makes a visit summary PDF of readings, plan and notes that any doctor can read. [Screenshot: `/clinic/printout.webp`]
+
+### The patient's log stays theirs. What the clinic sends is signed.
+The clinic never types into the patient's own record. A plan, a prescription or a lab result from the desk arrives as its own entry with the clinician's name and role and the clinic's signature, and the phone refuses an entry signed with any other key.
+
+Family follow along only when the patient chooses. A son or daughter can read a parent's record on their own phone and cannot change it, and a reading past a default line notifies only the caregivers the patient marked as emergency contacts. A clinic hears of it only under close-watch.
+
+The patient can end a share at any time, and can ask for their record to be erased, with a receipt. The clinic keeps its own signed record, as the rules on medical records ask, and the patient is told so before pairing. [Screenshot: `/clinic/phone-consent.webp`]
+
+### Clinical decisions: the apps record and carry, the clinician decides and signs
+*(Founder, 2026-12-13: these are clinical decisions and licence-backed acts, which clinics make on the platform.)* A dose, a target or a diagnosis is a clinical decision, and the licence behind it is the clinician's. The apps leave each one to the clinician, who makes it on CoSys Care and signs it with their name and NMC number.
+
+| The apps never | The clinician, on CoSys Care |
+|---|---|
+| Calculate, suggest or check an insulin dose, a carbohydrate ratio or a calorie count | Writes the medicines and doses as prescribed and signs them with their PIN. The plan reaches the patient's phone exactly as written. |
+| Call a reading good or bad | Reads the month on the front sheet, where readings outside the range sit on a shaded band with no alarm colour, and records what they decided in a signed plan or a reply. |
+| Choose a patient's targets | Sets each patient's targets in the plan. Until then, the published defaults show with their source. |
+| Write health advice of its own | Writes and signs education pieces for their patients, shown under the clinician's name. |
+| Diagnose or rank patients | Decides who needs a visit. Needs attention lists counts against published lines, with no score. |
+
+### Built for clinics with patchy internet
+
+- **On your own network.** A clinic's desks find each other and sync among themselves, with no server and no internet needed.
+- **Free on your own computers.** The desk costs nothing on the clinic's own computers and network, and local backups and exports come with every clinic.
+- **Reading never stops over a bill.** A patient's shared record always opens at the desk, whatever the clinic pays.
 
 ### Frequently asked questions
-- **When can we use it?** The Clinic App is coming soon. The patient side of its protocol is already built into The Diabetes App, so the clinic side is being designed against something fixed. Request a walkthrough and we will show you where it stands.
-- **Where is patient data stored?** On the patient's phone, and in your clinic's records once they have shared it with you. Your records are written only by your clinic's own device. Where they are stored on a server, each patient's record is sealed with a key your clinic holds, so we cannot read it.
-- **Does it replace our existing records system?** No. It sits alongside what you already use. It handles intake, getting a patient's structured history in front of you at the start of a consultation, and leaves your system of record as it is.
-- **What if the clinic's connection is down?** The patient's phone and your clinic's device connect directly when they are in the same room, so a visit does not depend on either side having good internet at that moment. Anything that needs the wider network waits and is sent when a connection returns.
+
+- **What does a clinic need?** A Windows computer at the desk, and a printer if you want paper. Patients use The Diabetes App or Care on their own phones.
+- **Where is patient data stored?** On the patient's phone, and on your clinic's computers once they have shared it with you. Your records are written only by your clinic's own desks. Where anything is held on a server on the way, it is sealed with a key your clinic holds, so we cannot read it.
+- **Does it replace our existing records system?** It can sit beside what you use today. It covers the visit from check-in to the signed plan, prints what you need on paper and keeps the month's register rows, and your existing system stays as it is.
+- **What if the clinic's connection is down?** The patient's phone and your desk connect directly when they are in the same room, and your desks sync over the clinic's own network. Anything that needs the wider internet waits and is sent when a connection returns.
 - **Can we see whether patients followed the plan?** You see what they logged and chose to share, including time-stamped medicine records, with the gaps left as gaps. It gives an accurate picture and does not produce a compliance score.
-- **Does the app make clinical recommendations?** No. It does not calculate doses, propose diagnoses or rank patients. It structures and summarises what was recorded. Every clinical judgement remains yours.
+- **Does the app make clinical recommendations?** No. It does not calculate doses, propose diagnoses or rank patients. It structures and summarises what was recorded, and every clinical judgement stays with the clinician.
 
-### Records and responsibility
-Your clinic's records are written only by your clinic's own device. Where they're stored on a server, each patient's record is sealed with a key held by your clinic, so we can't read it. The patient can end the share at any time, and can ask for their record to be erased, with a receipt. The Clinic App is designed to support the Nepal Medical Council's telemedicine guidelines: consent, audit trail and encrypted records.
-
-Buttons: **[Request a walkthrough]** · **[See the patient side]**
+Closing: **Bring your clinic.** Start at your own desk, with the patients you already see. Tell us about your clinic and we will set up a desk with you. Buttons: **[Bring your clinic]** · **[See the patient side]**
 
 ---
 
@@ -409,7 +457,7 @@ The paper's own page, `/papers/collaboration-is-composition`, holds the abstract
 *(Price: left out until the founder sets one. Never publish a placeholder.)*
 
 ### Separate from our health apps
-SoMA is a separate app with its own identity. It cannot see any health record, and nothing from the Diabetes App or the Clinic App can be posted here. If you use both, they are two accounts that nothing links.
+SoMA is a separate app with its own identity. It cannot see any health record, and nothing from the Diabetes App or CoSys Care can be posted here. If you use both, they are two accounts that nothing links.
 
 ### Closing call to action
 **Post under your own terms.** Ask for an invitation, or run an operator for your community.
@@ -436,7 +484,7 @@ What leaves a phone is decided on the phone. A family member on *Range only* rec
 ### Frequently asked questions
 - **What does peer-to-peer mean in practice here?** Records move directly between the devices that need them, over encrypted connections the owner has authorised, using iroh, an open-source peer-to-peer library. A relay helps two phones find each other when they cannot connect directly. It passes on sealed traffic and cannot read it.
 - **Is there a server at all?** Yes, three small ones, and none of them can read a record. A relay helps phones connect. A mailbox holds sealed envelopes for a phone that is offline, until it collects them. And a wake-up service tells a phone that something is waiting, with a message that leaves out the reading, any name and even who sent it.
-- **How will a clinic get my history?** With the Clinic App, which is coming soon: you scan your clinic's QR code and choose to share. Your history travels over the encrypted connection, and the clinic keeps what you shared, sealed under its own key.
+- **How will a clinic get my history?** With CoSys Care: you scan your clinic's QR code and choose to share. Your history travels over the encrypted connection, and the clinic keeps what you shared, sealed under its own key.
 - **What happens if I lose my phone?** Your record is on your phone and in any encrypted backup you made. A backup opens only with your passphrase, and restoring it on a new phone brings your record back. Keep the backup somewhere safe, because there is no cloud copy to fall back on.
 - **How do I know a clinic is really my clinic?** Each clinic will be listed in a signed directory with its name, registration and key, so the app can check that the clinic you pair with is the one you walked into. A person is checked differently, by a short code you read aloud to each other.
 - **Who decides what plugins are allowed?** Plugins are planned, not built. The intent is that they travel over the same network, straight to the people who want them. Get in touch if you would like to be an early builder.
@@ -618,7 +666,7 @@ The head carries the same Google Scholar tags and schema.org data as Paper 0's p
 Update it to match the site and the app:
 - The site now has forms. They ask only how to reach someone, are processed by our hosting provider and reach only us; we use them only to reply and delete them on request. (It used to say "No contact forms".)
 - Sharing is pairing with a verified device, and updates travel sealed, directly or through a mailbox that can't open them.
-- A clinic's copy (with the Clinic App, coming soon) is sealed with the clinic's key, and the patient can ask for erasure with a receipt.
+- A clinic's copy (with CoSys Care) is sealed with the clinic's key, and the patient can ask for erasure with a receipt.
 - A backup is an encrypted file only the passphrase opens, kept where the patient chooses.
 - "Research participation" becomes **usage counts**, off unless turned on, carrying no reading, note or name.
 
