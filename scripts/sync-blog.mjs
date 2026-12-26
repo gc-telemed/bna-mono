@@ -7,12 +7,12 @@
  * risav.dev (Hashnode) stays the place where posts are written, and Hashnode pushes every edit to
  * the backup. This script owns everything in src/content/blog and src/assets/blog, so edit a post
  * on risav.dev, not here. It leaves the text alone and changes five things around it: images are
- * downloaded, links between listed posts point at /blog, Hashnode's `align` marks are dropped, a
+ * downloaded (a cover with a model label is copied from the backup instead), links between listed posts point at /blog, Hashnode's `align` marks are dropped, a
  * formula written as `$$…$$` on one line is spread over three so it is set as a block, and a body
  * with first-level headings moves down a level, below the page title.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -55,6 +55,16 @@ async function image(url) {
   return name;
 }
 
+/** A cover with a model label, kept in the backup's images/labelled, stands in for Hashnode's. */
+async function coverImage(url) {
+  const name = basename(new URL(url).pathname);
+  if (!labelled.has(name)) return image(url);
+  await copyFile(join(source, 'images/labelled', name), join(imagesDir, name));
+  usedImages.add(name);
+  onDisk.add(name);
+  return name;
+}
+
 /** Runs `change` on the prose only, leaving fenced code blocks as they are. */
 const outsideCode = (body, change) =>
   body
@@ -84,7 +94,7 @@ async function convert({ fields, body }) {
     text = text.replaceAll(`](${url})`, `](../../assets/blog/${await image(url)})`);
   }
 
-  const cover = fields.cover ? await image(fields.cover) : undefined;
+  const cover = fields.cover ? await coverImage(fields.cover) : undefined;
   const head = {
     title: fields.title,
     date: fields.datePublished,
@@ -103,6 +113,8 @@ if (!source) {
   source = cloned;
 }
 
+const labelled = new Set(await readdir(join(source, 'images/labelled')).catch(() => []));
+
 await mkdir(postsDir, { recursive: true });
 await mkdir(imagesDir, { recursive: true });
 
@@ -112,7 +124,6 @@ for (const file of await readdir(source)) {
   const post = parse(await readFile(join(source, file), 'utf8'));
   if (post && listed.has(post.fields.slug)) found.set(post.fields.slug, post);
 }
-if (cloned) await rm(cloned, { recursive: true });
 
 // Stop before touching anything if a listed post has gone, so a bad backup never empties the blog.
 const missing = [...listed].filter((slug) => !found.has(slug));
@@ -127,4 +138,5 @@ for (const file of await readdir(postsDir)) {
 for (const file of onDisk) {
   if (!usedImages.has(file)) await rm(join(imagesDir, file));
 }
+if (cloned) await rm(cloned, { recursive: true });
 console.log(`${found.size} posts, ${usedImages.size} images`);
