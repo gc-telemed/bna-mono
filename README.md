@@ -95,6 +95,22 @@ or `slug` there updates the nav, the footer, the homepage cards and the page met
 Page copy lives in the frontmatter of each page in `src/pages/` as plain arrays of objects —
 edit those rather than the markup below them.
 
+## Blog
+
+`/blog` shows a picked set of posts from [risav.dev](https://risav.dev). `src/data/blog.json` is the
+whole configuration: one entry per post, with its slug on risav.dev and the summary shown here.
+
+- **To add or drop a post**, edit that list and run `npm run blog:sync`.
+- **To change a post's text or cover**, edit it on risav.dev. `.github/workflows/sync-blog.yml` runs
+  the same script every morning and commits what changed. It can also be started by hand from the
+  Actions tab.
+- `src/content/blog` and `src/assets/blog` are written by the script, so edits made there are lost.
+
+Each post names its risav.dev address as canonical, so search engines count the copies as one, and
+the sitemap lists `/blog` only. Formulas become MathML at build time (`src/plugins/mathml.mjs`), so
+a post ships no script. The one-column list and the single file that says what to show come from
+Risav's earlier [orgwasm blog](https://github.com/orgwasm-dev/blog).
+
 ## URLs
 
 `build.format` is `'file'`, so `src/pages/clinic-app.astro` builds to `dist/clinic-app.html` and

@@ -1,0 +1,116 @@
+/* The body of a blog post: Markdown output, so it is styled by element. Colours are the site's. */
+.essay {
+  color: var(--p-text);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.essay:lang(ne),
+[lang='ne'] {
+  font-family: 'Nunito Variable', 'Mukta', sans-serif;
+}
+.essay > * + * {
+  margin-top: 1.35em;
+}
+.essay h2,
+.essay h3,
+.essay h4 {
+  margin-top: 2em;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+  scroll-margin-top: 5rem;
+}
+.essay h2 {
+  font-size: 1.6rem;
+}
+.essay h3 {
+  font-size: 1.3rem;
+}
+.essay :is(h2, h3, h4) + * {
+  margin-top: 0.7em;
+}
+.essay a {
+  color: var(--p-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.essay a:hover {
+  color: var(--p-primary-pressed);
+}
+.essay ul {
+  list-style: disc;
+}
+.essay ol {
+  list-style: decimal;
+}
+.essay :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+.essay li + li {
+  margin-top: 0.5em;
+}
+.essay blockquote {
+  border-inline-start: 3px solid var(--p-primary);
+  color: var(--p-text-muted);
+  padding-inline-start: 1.25rem;
+}
+.essay blockquote > * + * {
+  margin-top: 0.8em;
+}
+.essay img {
+  height: auto;
+  width: 100%;
+  border: 1px solid var(--p-border);
+  border-radius: 0.75rem;
+}
+.essay hr {
+  border-color: var(--p-border);
+}
+.essay code {
+  background: var(--p-surface-muted);
+  border-radius: 0.3rem;
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+}
+.essay pre {
+  border: 1px solid var(--p-border);
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+}
+.essay pre code {
+  background: none;
+  font-size: inherit;
+  padding: 0;
+}
+html[data-scheme='dark'] .essay .astro-code,
+html[data-scheme='dark'] .essay .astro-code span {
+  background-color: var(--shiki-dark-bg) !important;
+  color: var(--shiki-dark) !important;
+}
+/* Wide tables and formulas scroll inside themselves, so the page never scrolls sideways. */
+.essay table {
+  border-collapse: collapse;
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.essay :is(th, td) {
+  border-bottom: 1px solid var(--p-border);
+  min-width: 8rem;
+  padding: 0.6rem 1rem 0.6rem 0;
+  text-align: start;
+  vertical-align: top;
+}
+.essay math[display='block'] {
+  display: block math;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.5rem;
+}
