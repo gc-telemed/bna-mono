@@ -71,6 +71,8 @@ async function convert({ fields, body }) {
     let next = prose
       .replace(/(!\[[^\]]*\]\([^\s)]+) align="[a-z]+"\)/g, '$1)')
       .replace(/^\$\$(.+)\$\$$/gm, (_, formula) => `$$\n${formula}\n$$`)
+      // Money, as in $9 an hour, is not the start of a formula.
+      .replace(/(^|[\s([£+])\$(?=\d)/gm, '$1\\$')
       .replace(/https:\/\/risav\.dev\/([a-z0-9-]+)(?=[)\s>#?]|$)/g, (link, slug) =>
         listed.has(slug) ? `/blog/${slug}` : link,
       );
