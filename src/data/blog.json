@@ -39,6 +39,14 @@
     {
       "slug": "specs-as-laws",
       "summary": "Given, When and Then written as laws a machine can check: a small property checker from scratch, a differential checker, and proofs."
+    },
+    {
+      "slug": "matrix",
+      "summary": "A research map drawn in 2014, twelve rows by three columns, and what it says today about people and machines working together without a platform in the middle."
+    },
+    {
+      "slug": "anarchitecture",
+      "summary": "Software teams that run without managers, and how their way of working shapes the architecture they build."
     }
   ]
 }

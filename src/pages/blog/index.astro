@@ -48,9 +48,13 @@ const page = {
                 class="group grid gap-5 py-8 sm:grid-cols-[1fr_13rem] sm:gap-8"
               >
                 <div>
-                  <time datetime={entry.data.date.toISOString()} class="text-ink-muted text-sm">
-                    {showDate(entry.data.date)}
-                  </time>
+                  <p class="text-ink-muted text-sm">
+                    <span class="text-ink font-semibold">{BLOG.author}</span>
+                    <span aria-hidden="true"> · </span>
+                    <time datetime={entry.data.date.toISOString()}>
+                      {showDate(entry.data.date)}
+                    </time>
+                  </p>
                   <h2
                     lang={lang}
                     class="text-ink group-hover:text-primary mt-1.5 text-xl font-bold text-balance transition sm:text-2xl"
