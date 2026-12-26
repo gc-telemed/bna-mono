@@ -1,0 +1,20 @@
+---
+/**
+ * Lets Chrome and Edge draw the next page before the click, once a reader points at its link or
+ * pauses beside it. Astro's prefetch sees these rules and only fetches the HTML itself, as it
+ * does in the other browsers.
+ */
+const rule = {
+  source: 'document',
+  where: {
+    and: [
+      { href_matches: '/*' },
+      { not: { href_matches: '/*.*' } },
+      { not: { selector_matches: '[data-astro-prefetch="false"]' } },
+    ],
+  },
+  eagerness: 'moderate',
+};
+---
+
+<script type="speculationrules" is:inline set:html={JSON.stringify({ prerender: [rule] })} />
