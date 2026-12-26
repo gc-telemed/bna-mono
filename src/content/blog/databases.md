@@ -34,7 +34,7 @@ I had just switched from Applied Computational Mathematics to the computer scien
 
 My thesis research presented at the EGU General Assembly in 2014, [Unified Access Architecture for Large-Scale Scientific Datasets](https://meetingorganizer.copernicus.org/EGU2014/EGU2014-16290.pdf), coupled Hadoop, Matlab, R and ScaLAPACK to rasdaman through user-defined functions that pass data back and forth with the query. Underneath it sat the step I remember best, flattening multidimensional tiles into one-dimensional tuples. Each tile became a record keyed by its position laid out along a single dimension, with its cells as a flat list that every one of those tools could read.
 
-That August I also drew a research grid with collaborators under the name Co-Planetary Systems, published here as [The Matrix, Then and Now](https://risav.dev/matrix). Its core reads like a specification for a record: nodes keep their own records, data is append-only, and collaboration runs peer to peer whatever the network underneath.
+That August I also drew a research grid with collaborators under the name Co-Planetary Systems, published here as [The Matrix, Then and Now](/blog/matrix). Its core reads like a specification for a record: nodes keep their own records, data is append-only, and collaboration runs peer to peer whatever the network underneath.
 
 The systems I was comparing each settle what a record is in their own way. In Optimystic it is a block. A collection is a tree of versioned blocks, each with a chain of revisions, and a Quereus table over it stores each row under its primary key as the tree key. Quereus's own sync layer replicates at the grain of rows and columns. SQLite's record is a single file, which travels whole, as changesets or as pages of its write-ahead log. CouchDB keeps a document with every revision in a revision tree, and PouchDB keeps the same tree in a browser.
 
@@ -117,7 +117,7 @@ I apply the same line to parties. They coordinate only where a step depends on s
 
 [Collaborative Systems in the Age of Codes and Weights](/blog/socioware), my socioware essay, starts from Husserl's sedimentation and technization: meaning settles in layers and drifts from where it began, and codes and model weights widen the drift. Its answer is distributed self-organization through monotone collaborations. Each party keeps a log of signed entries and an olog of its own terms, and the parties share an ontolog that grows only by addition.
 
-The matrix had already given language a whole column, and [*Anarchitecture*](https://risav.dev/anarchitecture) in 2020 asked how managerless teams reach consensus without coercion, with Conway's law in view.
+The matrix had already given language a whole column, and [*Anarchitecture*](/blog/anarchitecture) in 2020 asked how managerless teams reach consensus without coercion, with Conway's law in view.
 
 Quereus plans for peers that upgrade at different times. The tables peers share form a basis that never changes in place, each app version carries its own logical schema and lens, and a new representation arrives as a new table derived from the old one. The migration runs as expand, converge, flip and contract, so old and new versions keep reading and writing while the old table retires. Optimystic validators also check a schema hash before they re-run a statement, so peers that disagree on a declaration refuse each other's writes early. SQLite changes by migration, script after script on a file. CouchDB stores schemaless documents, so the application reads every version it has ever written and decides what each field means.
 
@@ -199,7 +199,7 @@ The table sets each system's answers beside mine.
 My own work:
 
 - [Unified Access Architecture for Large-Scale Scientific Datasets](https://meetingorganizer.copernicus.org/EGU2014/EGU2014-16290.pdf), EGU General Assembly 2014, EGU2014-16290
-- [The Matrix, Then and Now](https://risav.dev/matrix)
+- [The Matrix, Then and Now](/blog/matrix)
 - [Time II](https://risav.dev/time-ii)
 - [What We Keep and What We Seal](/blog/prelude)
 - [Collaborative Systems in the Age of Codes and Weights](/blog/socioware)

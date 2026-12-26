@@ -12,7 +12,7 @@ Now hand the same theorem to a model trained on every textbook anyone ever scann
 
 Husserl worried in 1936 about this gap between a meaning and the people who once had it. We live in an age of codes and weights, and both widen the gap on demand. Schemas decide what can be recorded, and model weights produce whatever can be recorded. Collaborative systems, where people, organizations and their software keep records together, have to work across that gap every day.
 
-This essay follows the gap through Husserl, Derrida, Baudrillard, Heidegger, Merleau-Ponty, Lyotard, Lacan and Žižek, and through the sociologists of records and classification who took up the same questions, alongside a diabetes app made up for the purpose. It also returns to older pieces of mine: the research matrix I wrote in 2014, [Anarchitecture](https://risav.dev/anarchitecture) from 2020, and the essays from the same year on the [semantic](https://risav.dev/time-i) and [existential](https://risav.dev/time-ii) crises of time.
+This essay follows the gap through Husserl, Derrida, Baudrillard, Heidegger, Merleau-Ponty, Lyotard, Lacan and Žižek, and through the sociologists of records and classification who took up the same questions, alongside a diabetes app made up for the purpose. It also returns to older pieces of mine: the research matrix I wrote in 2014, [Anarchitecture](/blog/anarchitecture) from 2020, and the essays from the same year on the [semantic](https://risav.dev/time-i) and [existential](https://risav.dev/time-ii) crises of time.
 
 The thread through all of it is *distributed self-organization via monotone collaborations*. In a monotone collaboration every step only adds to what the parties know, as a new record, a new relation or a new co-signature. Even a correction arrives as one more record that points at the one it corrects. In [Collaboration Is Composition](https://zenodo.org/records/24026645) I proved that parties who keep their own signed records can work together this way without an orchestrator. This essay keeps asking what such collaborations do to meaning.
 
@@ -184,7 +184,7 @@ Baudrillard's final phase arrives here too. A model can still write a record of 
 
 ## From Anarchitecture to Socioware
 
-In [Anarchitecture](https://risav.dev/anarchitecture) (2020) I went looking for a way to run post-agile, managerless teams. Fred George's "programmer anarchy" supplied the attitude, a functional core inside an imperative shell of plugins supplied the architecture, and Conway's law tied the two together, since an organization ends up designing systems shaped like its own communication. A reader suggested "goodwillchitecture" instead, and I answered with contractualism and with anarchism understood as non-coercive consensus.
+In [Anarchitecture](/blog/anarchitecture) (2020) I went looking for a way to run post-agile, managerless teams. Fred George's "programmer anarchy" supplied the attitude, a functional core inside an imperative shell of plugins supplied the architecture, and Conway's law tied the two together, since an organization ends up designing systems shaped like its own communication. A reader suggested "goodwillchitecture" instead, and I answered with contractualism and with anarchism understood as non-coercive consensus.
 
 Since then each piece of that essay has grown into a piece of the socioware described here. The functional core has grown into a core of discrete mathematics and signed records, with every box a monotone function of its log.
 
@@ -228,7 +228,7 @@ We could call it socioware.
 - Joseph Hellerstein and Peter Alvaro, "Keeping CALM: when distributed consistency is easy" (2020).
 - Patrick Lewis et al., "Retrieval-augmented generation for knowledge-intensive NLP tasks" (2020).
 - World Health Organization, [First-ever global coverage targets for diabetes adopted at the 75th World Health Assembly](https://www.who.int/news-room/feature-stories/detail/first-ever-global-coverage-targets-for-diabetes-adopted-at-the-75-th-world-health-assembly) (2022).
-- Risav Karna, [Anarchitecture](https://risav.dev/anarchitecture) (2020).
+- Risav Karna, [Anarchitecture](/blog/anarchitecture) (2020).
 - Risav Karna, [Amusing our Devs to Death - I](https://risav.dev/amusing-our-devs-to-death-i) (2020).
 - Risav Karna, [Time - I: A semantic crisis](https://risav.dev/time-i) (2020).
 - Risav Karna, [Time - II: An existential crisis](https://risav.dev/time-ii) (2020).
