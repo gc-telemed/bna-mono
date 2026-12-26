@@ -1,0 +1,80 @@
+---
+/** A hand-picked set of posts from risav.dev, in one column, newest first. */
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Section from '@/components/Section.astro';
+import { BLOG, getPosts, showDate } from '@/data/blog';
+import '@fontsource/mukta/devanagari-400.css';
+import '@fontsource/mukta/devanagari-700.css';
+
+const posts = await getPosts();
+
+// needs_review: Nepali version of this page, reviewed by a native speaker.
+const page = {
+  description:
+    'Essays on the ideas our systems rest on: signed records, data that converges, and when people need an authority.',
+  eyebrow: 'Blog',
+  title: 'Essays behind',
+  accentTitle: 'the systems we build',
+  source: 'Picked from the essays Risav Karna writes at',
+};
+---
+
+<Base title="Blog" description={page.description} path="/blog">
+  <Section class="!pt-14 lg:!pt-20">
+    <div class="mx-auto max-w-3xl">
+      <span class="text-ink-muted inline-block text-xs font-semibold tracking-[0.22em] uppercase">
+        {page.eyebrow}
+      </span>
+      <h1
+        class="text-ink mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:leading-tight"
+      >
+        {page.title}{' '}<br class="hidden sm:block" />
+        <span class="text-primary">{page.accentTitle}</span>
+      </h1>
+      <p class="mt-5">
+        {page.source}{' '}
+        <a href={BLOG.source} class="text-primary font-medium underline-offset-2 hover:underline"
+          >risav.dev</a
+        >.
+      </p>
+
+      <ol class="divide-line border-line mt-12 divide-y border-y">
+        {
+          posts.map(({ slug, summary, lang, entry }) => (
+            <li>
+              <a
+                href={`/blog/${slug}`}
+                class="group grid gap-5 py-8 sm:grid-cols-[1fr_13rem] sm:gap-8"
+              >
+                <div>
+                  <time datetime={entry.data.date.toISOString()} class="text-ink-muted text-sm">
+                    {showDate(entry.data.date)}
+                  </time>
+                  <h2
+                    lang={lang}
+                    class="text-ink group-hover:text-primary mt-1.5 text-xl font-bold text-balance transition sm:text-2xl"
+                  >
+                    {entry.data.title}
+                  </h2>
+                  <p lang={lang} class="mt-2 leading-relaxed text-pretty">
+                    {summary}
+                  </p>
+                </div>
+                {entry.data.cover && (
+                  <Image
+                    src={entry.data.cover}
+                    alt=""
+                    widths={[416, 768, 1200]}
+                    sizes="(min-width: 640px) 13rem, 100vw"
+                    class="border-line order-first h-auto w-full rounded-xl border sm:order-none sm:mt-1"
+                  />
+                )}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </Section>
+</Base>

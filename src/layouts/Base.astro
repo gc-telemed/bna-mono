@@ -13,20 +13,33 @@ interface Props {
   description: string;
   /** Page path, e.g. "/clinic-app". Used for the canonical URL. */
   path?: string;
+  /** For a page first published elsewhere: that address, in place of this site's own. */
+  canonical?: string;
+  /** The link preview's picture, in place of the site's own card. */
+  image?: { src: string; width: number; height: number; alt: string };
   structuredData?: Record<string, unknown>;
   /** `dark` puts the header on the night palette, for a page that opens on the dark band. */
   headerTone?: 'page' | 'dark';
 }
 
-const { title, description, path, structuredData, headerTone = 'page' } = Astro.props;
+const { title, description, path, structuredData, headerTone = 'page', image } = Astro.props;
 
-const canonical = new URL(path ?? Astro.url.pathname, Astro.site ?? SITE.url).href.replace(
+const pageUrl = new URL(path ?? Astro.url.pathname, Astro.site ?? SITE.url).href.replace(
   /(.)\/$/,
   '$1',
 );
+const canonical = Astro.props.canonical ?? pageUrl;
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
-// Link previews (WhatsApp, Slack, social) need an absolute image URL. One card for every page.
-const ogImage = new URL('/og.png', Astro.site ?? SITE.url).href;
+// Link previews (WhatsApp, Slack, social) need an absolute image URL. One card for every page
+// that brings no picture of its own. The alt describes public/og.png as it is, so change both
+// together when the new image lands.
+const card = image ?? {
+  src: '/og.png',
+  width: 1200,
+  height: 630,
+  alt: 'cosys.work: Health care that keeps going between visits',
+};
+const ogImage = new URL(card.src, Astro.site ?? SITE.url).href;
 const ogTitle = title === SITE.name ? `${SITE.name}: ${SITE.tagline}` : fullTitle;
 ---
 
@@ -51,18 +64,14 @@ const ogTitle = title === SITE.name ? `${SITE.name}: ${SITE.tagline}` : fullTitl
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:locale" content="en" />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:secure_url" content={ogImage} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    {/* The alt describes public/og.png as it is. Change both together when the new image lands. */}
-    <meta
-      property="og:image:alt"
-      content="cosys.work: Health care that keeps going between visits"
-    />
+    {!image && <meta property="og:image:type" content="image/png" />}
+    <meta property="og:image:width" content={String(card.width)} />
+    <meta property="og:image:height" content={String(card.height)} />
+    <meta property="og:image:alt" content={card.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />

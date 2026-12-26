@@ -1,0 +1,90 @@
+---
+/**
+ * One post copied from risav.dev. Its canonical address stays on risav.dev, so search engines
+ * count the two copies as one post.
+ */
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Section from '@/components/Section.astro';
+import { BLOG, getPosts, showDate } from '@/data/blog';
+import '@fontsource/mukta/devanagari-400.css';
+import '@fontsource/mukta/devanagari-700.css';
+import '@/styles/essay.css';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+interface Props {
+  post: Awaited<ReturnType<typeof getPosts>>[number];
+}
+
+const { slug, summary, lang, entry } = Astro.props.post;
+const { title, date, cover } = entry.data;
+const { Content } = await render(entry);
+const original = `${BLOG.source}/${slug}`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description: summary,
+  datePublished: date.toISOString(),
+  inLanguage: lang ?? 'en',
+  author: { '@type': 'Person', name: BLOG.author, url: BLOG.source },
+  mainEntityOfPage: original,
+};
+---
+
+<Base
+  title={title}
+  description={summary}
+  path={`/blog/${slug}`}
+  canonical={original}
+  image={cover && { src: cover.src, width: cover.width, height: cover.height, alt: title }}
+  structuredData={structuredData}
+>
+  <Section class="!pt-14 lg:!pt-20">
+    <article class="mx-auto max-w-3xl">
+      <p class="text-ink-muted text-xs font-semibold tracking-[0.22em] uppercase">
+        <a href="/blog" class="hover:text-primary transition">Blog</a>
+        <span aria-hidden="true"> / </span>
+        <time datetime={date.toISOString()}>{showDate(date)}</time>
+      </p>
+      <h1
+        lang={lang}
+        class="text-ink mt-5 text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl lg:leading-tight"
+      >
+        {title}
+      </h1>
+      <p class="mt-5 text-sm">
+        <span class="text-ink font-semibold">{BLOG.author}</span>. First published on{' '}
+        <a href={original} class="text-primary font-medium underline-offset-2 hover:underline"
+          >risav.dev</a
+        >.
+      </p>
+      {
+        cover && (
+          <Image
+            src={cover}
+            alt=""
+            widths={[480, 768, 1200, 1600]}
+            sizes="(min-width: 768px) 48rem, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="border-line mt-8 h-auto w-full rounded-2xl border"
+          />
+        )
+      }
+      <div class="essay mt-10" lang={lang}>
+        <Content />
+      </div>
+      <p class="border-line mt-14 border-t pt-6 text-sm">
+        <a href="/blog" class="text-primary font-semibold underline-offset-2 hover:underline">
+          <span aria-hidden="true">← </span>All posts
+        </a>
+      </p>
+    </article>
+  </Section>
+</Base>

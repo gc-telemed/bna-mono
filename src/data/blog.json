@@ -1,0 +1,44 @@
+{
+  "source": "https://risav.dev",
+  "repository": "https://github.com/risavkarna/blog",
+  "author": "Risav Karna",
+  "posts": [
+    {
+      "slug": "papers",
+      "summary": "A short introduction to our two papers, through a night nurse, an insulin dose and a prescription that may not have synced yet."
+    },
+    {
+      "slug": "prelude",
+      "summary": "Money, marriages and licences exist because people keep them. This essay asks which of these social facts need an authority, and which only need their records kept."
+    },
+    {
+      "slug": "socioware",
+      "summary": "Husserl, Derrida, Baudrillard and others, beside an imagined diabetes app: what signed records do to the meaning people make together."
+    },
+    {
+      "slug": "socioware-nep",
+      "lang": "ne",
+      "summary": "हुसर्ल, डेरिडा, बोद्रियार र अरूलाई एउटा कल्पना गरिएको मधुमेह एपसँगै पढ्दा।"
+    },
+    {
+      "slug": "feedback",
+      "summary": "The ambitions and limits of both papers, starting with power, custody and governance and ending with what the Lean 4 proofs cover."
+    },
+    {
+      "slug": "databases",
+      "summary": "Data architecture, part 1. How SQLite, Substrait and DataFusion carry tiles and array algebra from one node to the next."
+    },
+    {
+      "slug": "pens",
+      "summary": "Data architecture, part 2. What a ledger written in pen does to deletes, and which writes still need someone to sign for them."
+    },
+    {
+      "slug": "db",
+      "summary": "Data architecture, part 3. Append-only SQL tables converge wherever they are copied, and weighted relations carry the same result over to arrays."
+    },
+    {
+      "slug": "specs-as-laws",
+      "summary": "Given, When and Then written as laws a machine can check: a small property checker from scratch, a differential checker, and proofs."
+    }
+  ]
+}

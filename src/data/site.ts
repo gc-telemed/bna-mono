@@ -349,6 +349,7 @@ export const NAV = [
   { label: 'CoSys Care', href: '/clinic-app' },
   { label: 'SoMA', href: '/soma' },
   { label: 'Platform', href: '/platform' },
+  { label: 'Blog', href: '/blog' },
   { label: 'About us', href: '/company' },
   { label: 'Contact', href: '/contact' },
 ] as const;

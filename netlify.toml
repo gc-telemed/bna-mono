@@ -19,6 +19,13 @@
   status = 200
   force = true
 
+# /blog is blog.html beside a blog/ folder, the same case as /papers.
+[[redirects]]
+  from = "/blog"
+  to = "/blog.html"
+  status = 200
+  force = true
+
 # Astro emits content-hashed filenames under /_astro, so they can be cached forever.
 [[headers]]
   for = "/_astro/*"

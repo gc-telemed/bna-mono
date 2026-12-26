@@ -11,7 +11,8 @@ interface Props {
 const { tone = 'page' } = Astro.props;
 
 const here = Astro.url.pathname.replace(/(?:index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/';
-const isCurrent = (href: string) => here === href;
+// A blog post keeps Blog marked in the nav.
+const isCurrent = (href: string) => here === href || here.startsWith(`${href}/`);
 ---
 
 <header
