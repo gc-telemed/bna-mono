@@ -3,7 +3,7 @@
  * One post copied from risav.dev. Its canonical address stays on risav.dev, so search engines
  * count the two copies as one post.
  */
-import { Image } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import Section from '@/components/Section.astro';
@@ -23,6 +23,9 @@ interface Props {
 const { slug, summary, lang, entry } = Astro.props.post;
 const { title, date, cover } = entry.data;
 const { Content } = await render(entry);
+// Link previews want a small JPEG; some apps skip a picture over a few hundred kilobytes.
+const preview =
+  cover && (await getImage({ src: cover, width: Math.min(1200, cover.width), format: 'jpeg' }));
 const original = `${BLOG.source}/${slug}`;
 
 const structuredData = {
@@ -42,7 +45,12 @@ const structuredData = {
   description={summary}
   path={`/blog/${slug}`}
   canonical={original}
-  image={cover && { src: cover.src, width: cover.width, height: cover.height, alt: title }}
+  image={preview && {
+    src: preview.src,
+    width: Number(preview.attributes.width),
+    height: Number(preview.attributes.height),
+    alt: title,
+  }}
   structuredData={structuredData}
 >
   <Section class="!pt-14 lg:!pt-20">
@@ -66,13 +74,14 @@ const structuredData = {
       </p>
       {
         cover && (
-          <Image
+          <Picture
             src={cover}
+            formats={['avif']}
+            fallbackFormat="webp"
             alt=""
             widths={[480, 768, 1200, 1600]}
             sizes="(min-width: 768px) 48rem, 100vw"
-            loading="eager"
-            fetchpriority="high"
+            priority
             class="border-line mt-8 h-auto w-full rounded-2xl border"
           />
         )
