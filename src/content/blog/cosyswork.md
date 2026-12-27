@@ -203,7 +203,8 @@ An agent used to databases will reach for `UPDATE`, so the skills say plainly th
 - [`@cosys/crypto`](https://jsr.io/@cosys/crypto) does the hashing, signing, encryption, passphrase keys and ids, over the `@noble` libraries.
 - [`@cosys/qr`](https://jsr.io/@cosys/qr) makes the QR code for a pairing invite. It gives you a grid and leaves the drawing to you.
 - [`@cosys/posts`](https://jsr.io/@cosys/posts) adds posts, replies, reactions and votes that go to a circle of people.
-- [`piroh`](https://crates.io/crates/piroh) is the Rust crate that opens a direct connection between two devices, built on iroh. It talks to the one relay you name and the peers it finds there.
+- [`@cosys/piroh`](https://jsr.io/@cosys/piroh) opens a direct connection between two devices for `@cosys/peer`, in Node, Bun and Deno. They meet through one relay you name, and if they can't reach each other directly, the relay passes on their encrypted traffic.
+- [`piroh`](https://crates.io/crates/piroh) is the Rust crate underneath it, built on iroh. Use it from a Rust program, or to write a binding for a phone.
 - [`prelay`](https://crates.io/crates/prelay) is that relay. You run it yourself, and it admits only builds of your own app.
 
 ### Open the edges
@@ -217,7 +218,7 @@ An agent used to databases will reach for `UPDATE`, so the skills say plainly th
 - [`@cosys/parquet`](https://jsr.io/@cosys/parquet) runs SQL over local Parquet files.
 - [`@cosys/arrow-flight`](https://jsr.io/@cosys/arrow-flight) serves a folder of Parquet files to other programs on the same machine.
 
-These three load a native addon that you build once from its Rust crate. A single paper's review won't need them. A society looking back over ten years of reports might.
+npm installs the native part of these three for macOS, for Windows on x64, and for Linux on x64 or arm64 (with glibc). A single paper's review won't need them. A society looking back over ten years of reports might.
 
 ### Write the rest of the app
 
@@ -232,7 +233,7 @@ The libraries stop short of a finished app, and your plan should say who does th
 
 You write the screens. The starter's `live` runs a query again when its answer changes, so a screen has something to draw from. On a phone or in a browser you also write the storage behind `PeerStore`.
 
-You choose how devices reach each other. The starter's TCP connection works on one network, over a VPN or to a public address. To cross home routers you need `piroh` through a native binding, which you build. There is no browser transport yet, so a web app needs one written for it.
+You choose how devices reach each other. The starter's TCP connection works on one network, over a VPN or to a public address. To connect devices behind different routers, add `@cosys/piroh` and run a relay both can reach, such as `prelay`. So far I have tested it only between two devices on one machine. There is no browser transport yet, so a web app needs one written for it.
 
 If two devices are never on at the same time, somebody has to run the mailbox. The starter's is a small server that keeps letters on disk, which is enough for a group like this one. For a larger app there is `@cosys/mailbox`, with CouchDB behind it. It isn't a drop-in replacement: it speaks its own protocol, and your app reaches it through the mailbox clients in `@cosys/peer`. Neither one can read a letter, but both see who writes to whom, and either should sit behind HTTPS on the open internet.
 
@@ -250,4 +251,4 @@ The app, the `@cosys` packages and the Rust crates are all in [one public reposi
 
 [Pull requests](https://github.com/cosys-work/cosys/pulls) are welcome too, if you would like to do careful work with us. A good one fixes a single thing, comes with a test that fails without it, and says what you ran. For anything large, open an issue first so we can agree on the shape before you spend a weekend on it.
 
-If you want somewhere to start, the review app could use anonymous reports and a way to send the manuscript itself. Among the libraries, a browser transport for `@cosys/peer` and a ready-made Node binding for `piroh` are what I would love help with most.
+If you want somewhere to start, the review app could use anonymous reports and a way to send the manuscript itself. Among the libraries, a browser transport for `@cosys/peer` is what I would love help with most.
