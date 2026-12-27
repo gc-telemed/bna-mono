@@ -234,7 +234,7 @@ You choose how devices reach each other. The starter's TCP connection works on o
 
 If two devices are never on at the same time, somebody has to run the mailbox. The starter's is a small server that keeps letters on disk. It can't read them, but it does see who writes to whom, and it should sit behind HTTPS if it is on the open internet.
 
-The starter runs with `tsx`. In your own project use that, Bun or a bundler such as Vite, because the npm packages are TypeScript and plain Node refuses to run TypeScript from `node_modules`. In a Deno project, `deno run -A npm:cosyswork add peer` installs the JSR copies.
+The npm packages run on Node, Bun and Deno, and through a bundler such as Vite. The starter uses `tsx` for its own TypeScript files. In a Deno project, `deno run -A npm:cosyswork add peer` installs the JSR copies.
 
 Rows still carry a few fields that earlier apps needed. In your app they are always `null`.
 
