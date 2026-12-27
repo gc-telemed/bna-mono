@@ -113,7 +113,7 @@ export function isGenuine(row: SyncEntry): boolean {
 }
 ```
 
-`isGenuine` goes into the sync as `admit`, the question the library asks about each arriving row. Leave it out and the library accepts them all, so make sure your agent shows you the forged report being refused.
+`isGenuine` goes into the sync as `admit`, the question the library asks about each arriving row. The library insists on an answer, but it can't tell a careful one from one that says yes to everything, so make sure your agent shows you the forged report being refused.
 
 While you are here, ask for one more proof: that a row still syncs after the laptop's clock has gone back a minute. Rows are fetched in the order of their ids, and an id contains the time. The library has a function for this, `nextRowTime`, and the app has to call it.
 
