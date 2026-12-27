@@ -1,6 +1,7 @@
 ---
 title: "Building local-first apps with your agent"
 date: "2026-12-27T06:00:00.000Z"
+cover: "../../assets/blog/cosyswork-cover.png"
 ---
 
 Ask a coding agent for a peer review system and it will usually give you a submission portal: a server, a login page, and a database that belongs to whoever runs the server. Most of the code it learned from is built that way.
