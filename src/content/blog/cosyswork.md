@@ -198,6 +198,7 @@ An agent used to databases will reach for `UPDATE`, so the skills say plainly th
 ### Connect people and devices
 
 - [`@cosys/peer`](https://jsr.io/@cosys/peer) is the centre of the set. It pairs two devices, syncs their rows over an encrypted session, seals mail for a device that is offline, and handles sharing and taking a share back.
+- [`@cosys/mailbox`](https://jsr.io/@cosys/mailbox) is the server that `@cosys/peer` leaves that sealed mail on. It runs beside CouchDB, and you host it yourself.
 - [`@cosys/crypto`](https://jsr.io/@cosys/crypto) does the hashing, signing, encryption, passphrase keys and ids, over the `@noble` libraries.
 - [`@cosys/qr`](https://jsr.io/@cosys/qr) makes the QR code for a pairing invite. It gives you a grid and leaves the drawing to you.
 - [`@cosys/posts`](https://jsr.io/@cosys/posts) adds posts, replies, reactions and votes that go to a circle of people.
@@ -232,11 +233,9 @@ You write the screens. The starter's `live` runs a query again when its answer c
 
 You choose how devices reach each other. The starter's TCP connection works on one network, over a VPN or to a public address. To cross home routers you need `piroh` through a native binding, which you build. There is no browser transport yet, so a web app needs one written for it.
 
-If two devices are never on at the same time, somebody has to run the mailbox. The starter's is a small server that keeps letters on disk. It can't read them, but it does see who writes to whom, and it should sit behind HTTPS if it is on the open internet.
+If two devices are never on at the same time, somebody has to run the mailbox. The starter's is a small server that keeps letters on disk, which is enough for a group like this one. For a larger app there is `@cosys/mailbox`, with CouchDB behind it. It isn't a drop-in replacement: it speaks its own protocol, and your app reaches it through the mailbox clients in `@cosys/peer`. Neither one can read a letter, but both see who writes to whom, and either should sit behind HTTPS on the open internet.
 
 The npm packages run on Node, Bun and Deno, and through a bundler such as Vite. The starter uses `tsx` for its own TypeScript files. In a Deno project, `deno run -A npm:cosyswork add peer` installs the JSR copies.
-
-Rows still carry a few fields that earlier apps needed. In your app they are always `null`.
 
 The example and the starter leave out things a real review system would want. There is no anonymous review: every report names its author's key. They carry the manuscript's hash but not the file, which `@cosys/peer` can send as an attachment. And an author who opens a paper to anyone will need a way to stop pairing with people who send junk.
 
