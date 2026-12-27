@@ -11,34 +11,33 @@ We have been building health apps like that at cosys.work, and the libraries und
 
 ## What is in it
 
-`cosyswork` is a small command-line tool. It has a catalogue of the libraries, an installer, and a set of skills.
+`cosyswork` is a small command-line tool. It has a starter app, a catalogue of the libraries, an installer, and a set of skills.
 
 A skill is a short Markdown file that a coding agent reads when a task calls for it. Ours say when to use a library, show it working, and list the rules that keep an app correct. They follow the open [Agent Skills](https://agentskills.io) layout, so they are not tied to one agent. A TypeScript library carries its own skill, so your agent reads about the version you installed. The Rust crates' skills come with `cosyswork`.
 
-There is also one skill for the whole set, called `cosyswork`. It helps the agent pick libraries, tells it what order to build in, and comes with a complete example.
+There is also one skill for the whole set, called `cosyswork`. It helps the agent pick libraries, tells it what order to build in, and comes with a worked example.
 
 ## Start a project
 
-You need Node 22 or later. In an empty folder:
+You need Node 22.13 or later.
 
 ```sh
-npm init -y
-npx cosyswork list
-npx cosyswork add peer qr
-npm install --save-dev tsx
+npx cosyswork new paper-review
+cd paper-review
+npm test
 ```
 
-`list` prints every library with a line on what it helps with. `add` installs the ones you name with the package manager your project already uses, and copies their skills to where your agent looks. That is `.claude/skills` for Claude Code and `.agents/skills` for most others. A new project gets both, and `--dir` takes any other folder.
+`new` copies a small app into the folder, installs it, and puts the skills where your agent looks: `.claude/skills` for Claude Code and `.agents/skills` for most others. The app is already a peer review. It has papers, reports and private drafts, and it runs as a separate process on each device. It keeps rows in SQLite, connects two devices over TCP, and leaves sealed mail for one that is off. The code is yours to change.
 
-Asking for `peer` brings `crypto` and `record` too, because you will import from both.
+If you have a project already, run `npx cosyswork add peer` in it. That installs the library with the package manager you use and copies its skills. `npx cosyswork list` prints every library with a line on what it helps with.
 
-Check that it all works before you ask for anything:
+The starter knows one kind of reviewer. The skill comes with a fuller example, which is where we are heading:
 
 ```sh
 npx tsx .claude/skills/cosyswork/example/run.mts
 ```
 
-That runs the finished review app with five devices simulated in one process:
+That runs a whole review, with five devices simulated in one process:
 
 ```text
 Asha and Bina compared 582091
@@ -66,11 +65,13 @@ Every report shows which of the three it is. Until an author opens a paper, a re
 
 Say what people do with it, who may be believed about what, and what must never leave a device. The agent can work out the libraries from that.
 
-> Build a peer review app that runs on the reviewers' own laptops. Authors invite local reviewers, organizations vouch for theirs, and an author can open a paper to anyone who joins. A report must be checkable even when someone else passes it on. Drafts stay on the device they were written on. Use the cosyswork skill, and tell me what I have to run myself before you start.
+> Extend this peer review app. It runs on the reviewers' own laptops. Authors invite local reviewers, organizations vouch for theirs, and an author can open a paper to anyone who joins. A report must be checkable even when someone else passes it on. Drafts stay on the device they were written on. Use the cosyswork skill, and tell me what I have to run myself before you start.
 
 I would keep the last sentence in every first prompt. The skill lists what an app must bring, and it is better to hear that before the code exists.
 
-Then go one step at a time. The code below is from the example, so you can compare your agent's version with it.
+The starter handles signing, storage and sync in `src/cosy`, so most of the agent's work is in `src/app.ts`.
+
+Go one step at a time. The code below is from the example, which does by hand what the starter does for you, so you can see what is going on underneath.
 
 ### The rows
 
@@ -88,7 +89,7 @@ registerKinds('review', {
 });
 ```
 
-A new version of the paper, or a changed report, is a new row that supersedes the old one. So there is no row for "edit".
+A new version of the paper, or a changed report, is a new row that supersedes the old one. So there is no row for "edit". In the starter you list the kinds in `defineRows`, together with the shape of each.
 
 ### Reports that prove who wrote them
 
@@ -115,7 +116,7 @@ export function isGenuine(row: SyncEntry): boolean {
 
 `isGenuine` goes into the sync as `admit`, the question the library asks about each arriving row. The library insists on an answer, but it can't tell a careful one from one that says yes to everything, so make sure your agent shows you the forged report being refused.
 
-While you are here, ask for one more proof: that a row still syncs after the laptop's clock has gone back a minute. Rows are fetched in the order of their ids, and an id contains the time. The library has a function for this, `nextRowTime`, and the app has to call it.
+While you are here, ask for one more proof: that a row still syncs after the laptop's clock has gone back a minute. Rows are fetched in the order of their ids, and an id contains the time. The library has a function for this, `nextRowTime`, and the app has to call it. The starter does both, and its tests check them.
 
 ### Who stands behind a report
 
@@ -137,9 +138,11 @@ The labels are worked out when you read and never stored. Chen's report may reac
 
 ### Pairing and passing on
 
-"Show the invite as a QR code, and make both people confirm the same number. Then sync two stores over the loopback network in a test."
+"Show the invite as a QR code as well as text, and keep making both people confirm the same number."
 
 Asha pairs with Bina, Devi and the society, and the society pairs with Chen. That is enough. Chen never connects to Asha, and still reads her paper and ends up in her list of reports, because each device passes on what it holds. If the society's laptop is on and Chen's is not, the rows wait in a mailbox that can't read them.
+
+Someone who passes on reports could also leave one out. In the starter every row names its author's previous row, so the next one shows the gap and the app asks everyone for what is missing. If the missing report is the author's latest, nothing follows it yet and nobody can tell.
 
 ### The decision
 
@@ -159,7 +162,21 @@ Ask the agent to attack what it built. At the end of the example, Devi's app sen
 
 ### The real connection
 
-The example keeps its network, stores and mailbox in memory. Replace them one at a time, with a database first and then a transport. The calls around them stay the same.
+The example runs in memory, and the starter runs for real. To try it with someone on your network, each of you makes a project and names your device:
+
+```sh
+npm run app -- init Asha
+npm run app -- invite
+```
+
+Send them the invite. They run `npm run app -- join` with it, and you both answer yes if the numbers match. Then leave `npm run app -- serve` running on both laptops, and put up a paper from another terminal:
+
+```sh
+npm run app -- paper "Snowmelt and spring wells" paper.pdf
+npm run app -- watch
+```
+
+For someone whose laptop is often off, run `npm run app -- mailbox` with their key on a computer that stays on. The project's README has the details.
 
 When you upgrade a library, run `npx cosyswork skills` and the agent's instructions catch up with the code. `npx cosyswork check` fails when they have drifted, so it can sit in CI. If you edited a skill to suit your project, your version is kept.
 
@@ -211,15 +228,17 @@ These three load a native addon that you build once from its Rust crate. A singl
 
 The libraries stop short of a finished app, and your plan should say who does the rest.
 
-You write the screens, and the storage behind `PeerStore`. You also choose a transport. On phones and desktops that is `piroh` through a native binding, which you build. There is no browser transport yet, so a web app needs one written for it.
+You write the screens. The starter's `live` runs a query again when its answer changes, so a screen has something to draw from. On a phone or in a browser you also write the storage behind `PeerStore`.
 
-If two devices are never on at the same time, their mail has to wait somewhere. `@cosys/peer` can use a CouchDB database for that, with a small service in front that hands out access tokens. We have not packaged that service yet, so you write it and run both. The mailbox holds sealed messages it can't read.
+You choose how devices reach each other. The starter's TCP connection works on one network, over a VPN or to a public address. To cross home routers you need `piroh` through a native binding, which you build. There is no browser transport yet, so a web app needs one written for it.
 
-On Node, run your app with `tsx`, Bun or a bundler such as Vite, because the npm packages are TypeScript and plain Node refuses to run TypeScript from `node_modules`. In a Deno project, `deno run -A npm:cosyswork add peer` installs the JSR copies.
+If two devices are never on at the same time, somebody has to run the mailbox. The starter's is a small server that keeps letters on disk. It can't read them, but it does see who writes to whom, and it should sit behind HTTPS if it is on the open internet.
+
+The starter runs with `tsx`. In your own project use that, Bun or a bundler such as Vite, because the npm packages are TypeScript and plain Node refuses to run TypeScript from `node_modules`. In a Deno project, `deno run -A npm:cosyswork add peer` installs the JSR copies.
 
 The row format still shows where it came from. Every row has a `glucoseMgdl` field, left over from the diabetes app these libraries grew up in, and in your app it is always `null`.
 
-The example leaves out things a real review system would want. It has no anonymous review: every report names its author's key. It carries the manuscript's hash but not the file, which `@cosys/peer` can send as an attachment. And an author who opens a paper to anyone will need a way to stop pairing with people who send junk.
+The example and the starter leave out things a real review system would want. There is no anonymous review: every report names its author's key. They carry the manuscript's hash but not the file, which `@cosys/peer` can send as an attachment. And an author who opens a paper to anyone will need a way to stop pairing with people who send junk.
 
 ## Try it on a real paper
 
