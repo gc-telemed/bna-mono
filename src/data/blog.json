@@ -4,6 +4,10 @@
   "author": "Risav Karna",
   "posts": [
     {
+      "slug": "cosyswork",
+      "summary": "A tutorial: ask your coding agent for a peer review app with no server in the middle, and see what each of our open libraries helps it with."
+    },
+    {
       "slug": "papers",
       "summary": "A short introduction to our two papers, through a night nurse, an insulin dose and a prescription that may not have synced yet."
     },
