@@ -242,8 +242,12 @@ The example and the starter leave out things a real review system would want. Th
 
 ## Try it, and help us improve it
 
-Take a draft you were going to email around anyway, and review it this way with two colleagues.
+This goes for the peer review app and for every library in the list above.
 
-If your agent gets stuck, or a skill told it something wrong, please [open an issue](https://github.com/cosys-work/cosys/issues) with the prompt you used. A confused agent is usually the quickest way to find the sentence that needs rewriting.
+Take a draft you were going to email around anyway, and review it in the app with two colleagues. Or pick the one library your own project needs and use it by itself, since none of them asks you to take the whole set.
 
-[Pull requests](https://github.com/cosys-work/cosys/pulls) are welcome too, if you would like to do careful work with us. A good one fixes a single thing, comes with a test that fails without it, and says what you ran. For anything large, open an issue first so we can agree on the shape before you spend a weekend on it. A browser transport and a ready-made `piroh` binding are two things I would love help with.
+Everything is in [one repository](https://github.com/cosys-work/cosys). If the app loses a report, a library surprises you, or a skill tells your agent something wrong, please [open an issue](https://github.com/cosys-work/cosys/issues). Say which package it was and what you ran, and add the prompt if an agent was involved.
+
+[Pull requests](https://github.com/cosys-work/cosys/pulls) are welcome too, if you would like to do careful work with us. A good one fixes a single thing, comes with a test that fails without it, and says what you ran. For anything large, open an issue first so we can agree on the shape before you spend a weekend on it.
+
+If you want somewhere to start, the review app could use anonymous reports and a way to send the manuscript itself. Among the libraries, a browser transport and a ready-made `piroh` binding are what I would love help with most.
