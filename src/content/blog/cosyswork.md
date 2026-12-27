@@ -7,7 +7,7 @@ Ask a coding agent for a peer review system and it will usually give you a submi
 
 Reviewing a paper doesn't need one. A few people read the same manuscript, write down what they think, and sign it. I wanted to be able to ask for that directly: every reader keeps the paper and its reports on their own machine, and the reports travel from person to person.
 
-We have been building health apps like that at cosys.work, and the libraries under them are public, on JSR, npm and crates.io. `cosyswork` is the toolkit that hands those libraries to your agent, along with the instructions it needs to use them well. In this post we use it to build the review app.
+At cosys.work we have been building enterprise, electoral, social and medical apps this way, and the libraries under them are public, on JSR, npm and crates.io. `cosyswork` is the toolkit that hands those libraries to your agent, along with the instructions it needs to use them well. In this post we use it to build the review app.
 
 ## What is in it
 
@@ -236,10 +236,14 @@ If two devices are never on at the same time, somebody has to run the mailbox. T
 
 The starter runs with `tsx`. In your own project use that, Bun or a bundler such as Vite, because the npm packages are TypeScript and plain Node refuses to run TypeScript from `node_modules`. In a Deno project, `deno run -A npm:cosyswork add peer` installs the JSR copies.
 
-The row format still shows where it came from. Every row has a `glucoseMgdl` field, left over from the diabetes app these libraries grew up in, and in your app it is always `null`.
+Rows still carry a few fields that earlier apps needed. In your app they are always `null`.
 
 The example and the starter leave out things a real review system would want. There is no anonymous review: every report names its author's key. They carry the manuscript's hash but not the file, which `@cosys/peer` can send as an attachment. And an author who opens a paper to anyone will need a way to stop pairing with people who send junk.
 
-## Try it on a real paper
+## Try it, and help us improve it
 
-Take a draft you were going to email around anyway, and review it this way with two colleagues. If your agent gets stuck, or the skill told it something wrong, please [open an issue](https://github.com/cosys-work/cosys/issues) with the prompt you used. The skills are text files, and a confused agent is usually the quickest way to find the sentence that needs rewriting.
+Take a draft you were going to email around anyway, and review it this way with two colleagues.
+
+If your agent gets stuck, or a skill told it something wrong, please [open an issue](https://github.com/cosys-work/cosys/issues) with the prompt you used. A confused agent is usually the quickest way to find the sentence that needs rewriting.
+
+[Pull requests](https://github.com/cosys-work/cosys/pulls) are welcome too, if you would like to do careful work with us. A good one fixes a single thing, comes with a test that fails without it, and says what you ran. For anything large, open an issue first so we can agree on the shape before you spend a weekend on it. A browser transport and a ready-made `piroh` binding are two things I would love help with.
