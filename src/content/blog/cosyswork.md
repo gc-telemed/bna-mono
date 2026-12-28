@@ -197,7 +197,7 @@ You won't need all of these. The review app rests on `record`, `peer` and `crypt
 
 [`@cosys/meta`](https://jsr.io/@cosys/meta) is for finding out which answers your devices can reach on their own and which need someone to sign. "Which reports have I seen?" is the first sort, and "is the review finished?" is the second. It has a log that only grows and merges the same way everywhere. If you write a merge of your own, it tests the merge against the laws it has to keep, using generated data.
 
-[`@cosys/cbor`](https://jsr.io/@cosys/cbor) turns a value into bytes, and the same value always gives the same bytes. You want that before you hash or sign something, because JSON can write one object in several ways. It carries CBOR.js unchanged and adds types.
+[`@cosys/cbor`](https://jsr.io/@cosys/cbor) turns a value into bytes, and the same value always gives the same bytes. You want that before you hash or sign something, because JSON can write one object in several ways. It is just as strict when reading: bytes that encode a value any other way are refused, and you can have a record refused if it holds a field your code didn't read. It carries CBOR.js unchanged and adds types. If your app only signs rows through `@cosys/peer`, you don't need to call it yourself.
 
 [`@cosys/macer`](https://jsr.io/@cosys/macer) has the record types of MACER, our formal model of records, with code to read, write and check them. The types are generated from a specification in Lean, and so is a Rust version, so programs in the two languages agree byte for byte. Most apps can skip it until they exchange these records with another system.
 
@@ -207,7 +207,7 @@ You won't need all of these. The review app rests on `record`, `peer` and `crypt
 
 [`@cosys/mailbox`](https://jsr.io/@cosys/mailbox) is the server that holds that sealed mail. You run it yourself, beside CouchDB. A device signs in with its key and gets a token that opens one mailbox, in one direction, for five minutes, so there are no accounts or passwords to look after.
 
-[`@cosys/piroh`](https://jsr.io/@cosys/piroh) gives `@cosys/peer` a direct connection between two devices in Node, Bun and Deno. They meet through one relay you name, and if they can't reach each other directly, the relay passes on their encrypted traffic.
+[`@cosys/piroh`](https://jsr.io/@cosys/piroh) gives `@cosys/peer` a direct connection between two devices in Node, Bun and Deno. You name one relay, where the devices find each other. After that they talk directly if their networks allow it, and otherwise the relay passes on traffic it cannot read. Your app decides whose device to accept, so a stranger is turned away. The relay does learn which devices talk and when.
 
 [`piroh`](https://crates.io/crates/piroh) is the Rust crate underneath it, built on iroh. Use it from a Rust program, or to write a binding for a phone. It contacts the relay you gave it and the peers it meets there, and looks up nothing else.
 
@@ -221,21 +221,23 @@ You won't need all of these. The review app rests on `record`, `peer` and `crypt
 
 ### Open the edges
 
-[`@cosys/bridge`](https://jsr.io/@cosys/bridge) brings in records from a system that knows nothing about yours, such as a FHIR feed or a folder of CSV files. You write the part that reads the source. It signs each item as a row that says where it came from, and leaves it in the mailbox of the one person it is about. It runs on a server.
+[`@cosys/bridge`](https://jsr.io/@cosys/bridge) brings in records from a system that knows nothing about yours, such as a FHIR feed or a folder of CSV files. You write the part that reads the source. It signs each item as a row that says where it came from, and leaves it in the mailbox of the one person it is about. That person has to pair with the bridge first, using a one-time code, so it never guesses whose record an item belongs to. Anything that arrives before then waits, for a number of days you set. The origin on each row also stops the same item from being imported twice. It runs on a server.
 
 [`@cosys/plugins`](https://jsr.io/@cosys/plugins) lets you run code from somebody else inside your app. A plugin is a WebAssembly file with a manifest. The host checks that the file is exactly the one the manifest names, and lets it call only the functions the manifest grants.
 
-[`cosys-plugin-media`](https://crates.io/crates/cosys-plugin-media) is one such plugin, in Rust. It looks inside a sound or video file, refuses a malformed one, and reports the length, size and codec, so your app knows what it is about to play.
+[`cosys-plugin-media`](https://crates.io/crates/cosys-plugin-media) is one such plugin, in Rust. It looks inside an MP3, MP4, Ogg or WebM file, refuses a malformed one, and reports the length, size and codec. Your app then knows what it is about to play before handing the file to its own player, because the plugin decodes nothing itself.
 
-[`cosys-plugin-pdf`](https://crates.io/crates/cosys-plugin-pdf) is another. It reads the text of each page of a PDF, which a review app could use to search a manuscript.
+[`cosys-plugin-pdf`](https://crates.io/crates/cosys-plugin-pdf) is another. It reads the text of each page of a PDF, which a review app could use to search a manuscript. It can reach only the file you give it, and ignores any JavaScript inside. A scanned page has no text to read, so you would need text recognition for that.
 
 ### Query data on the device
 
-[`@cosys/datafusion`](https://jsr.io/@cosys/datafusion) runs SQL over tables you hand it from your own code. It helps when you need a join or a grouping that would be tedious to write in TypeScript, such as reports per reviewer per year. It only reads, so a query can't change anything.
+[`@cosys/datafusion`](https://jsr.io/@cosys/datafusion) runs SQL over tables you hand it from your own code. It helps when you need a join or a grouping that would be tedious to write in TypeScript, such as reports per reviewer per year. It only reads, so a query can't change anything. It keeps nothing between calls, so send just the rows a query needs.
 
-[`@cosys/parquet`](https://jsr.io/@cosys/parquet) treats a Parquet file on disk as a read-only SQL table, and reads only the columns and rows a query asks for. Reach for it when old records have been packed away into files.
+[`@cosys/parquet`](https://jsr.io/@cosys/parquet) treats a Parquet file on disk as a read-only SQL table, and reads only the columns and rows a query asks for. Reach for it when old records have been packed away into files. It reads whole numbers, decimals stored as floats, text, yes/no values and raw bytes. Dates and exact decimals aren't supported yet, so store those as text.
 
-[`@cosys/arrow-flight`](https://jsr.io/@cosys/arrow-flight) serves a folder of Parquet files to other programs on the same machine, such as a notebook or a reporting tool. Each file becomes a table, and a caller needs a token.
+[`@cosys/arrow-flight`](https://jsr.io/@cosys/arrow-flight) serves a folder of Parquet files to other programs on the same machine, such as a Python notebook. Each file becomes a table named after it, and a caller needs a token you choose. Queries can only read. It has no stop call and runs until its process ends, so start it in a process of its own.
+
+Each of the three has its Rust side on crates.io. From a Rust program, use [`cosys-datafusion-core`](https://crates.io/crates/cosys-datafusion-core) for the queries or [`cosys-flight-core`](https://crates.io/crates/cosys-flight-core) for the server. [`cosys-parquet`](https://crates.io/crates/cosys-parquet), [`cosys-datafusion`](https://crates.io/crates/cosys-datafusion) and [`cosys-flight`](https://crates.io/crates/cosys-flight) are the Node add-ons that the npm packages load, so you won't normally add those yourself.
 
 npm installs the native part of these three for macOS, for Windows on x64, and for Linux on x64 or arm64 (with glibc). A single paper's review won't need them. A society looking back over ten years of reports might.
 
