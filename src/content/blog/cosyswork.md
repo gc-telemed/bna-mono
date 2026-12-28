@@ -263,6 +263,12 @@ The npm packages run on Node, Bun and Deno, and through a bundler such as Vite. 
 
 The example and the starter leave out things a real review system would want. There is no anonymous review: every report names its author's key. They carry the manuscript's hash but not the file, which `@cosys/peer` can send as an attachment. And an author who opens a paper to anyone will need a way to stop pairing with people who send junk.
 
+## Coming next: a starter for phones and desktops
+
+We are working on a second starter pack, a monorepo for phone apps built with NativeScript and Solid 2.0. You will be able to write it in TypeScript or in ReactiveScript. On the desktop, the same UI core will run in Tauri 2.0.
+
+The monorepo will come already configured for the cosys framework, laws and batteries included.
+
 ## Try it, and help us improve it
 
 This goes for the peer review app and for every library in the list above.
