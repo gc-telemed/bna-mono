@@ -40,8 +40,18 @@ function parse(text) {
 const usedImages = new Set();
 const onDisk = new Set(await readdir(imagesDir).catch(() => []));
 
+/** An image kept in the backup itself, under images/. */
+const OWN = 'https://raw.githubusercontent.com/risavkarna/blog/master/images/';
+
 /** Downloads a Hashnode image once and returns its file name. Each upload has its own address. */
 async function image(url) {
+  if (url.startsWith(OWN)) {
+    const name = basename(url);
+    await copyFile(join(source, 'images', name), join(imagesDir, name));
+    usedImages.add(name);
+    onDisk.add(name);
+    return name;
+  }
   const { hostname, pathname } = new URL(url);
   if (hostname !== 'cdn.hashnode.com') throw new Error(`Image on an unexpected host: ${url}`);
   const name = basename(pathname);

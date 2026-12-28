@@ -10,6 +10,85 @@ Reviewing a paper doesn't need one. A few people read the same manuscript, write
 
 At cosys.work we have been building enterprise, electoral, social and medical apps this way, and the libraries under them are public, on JSR, npm and crates.io. `cosyswork` is the toolkit that hands those libraries to your agent, along with the instructions it needs to use them well. In this post we use it to build the review app.
 
+## The whole prompt
+
+Here is the prompt for the whole app. Paste it into your coding agent in an empty folder, on a machine with Node 22.13 or later. It makes the agent tell you two things before it writes any code, so read those before you say go.
+
+```text
+Build a peer-to-peer peer review app for research papers. No server owns the
+reviews: everyone keeps the paper and its reports on their own laptop, and the
+laptops sync with each other.
+
+Start with `npx cosyswork new paper-review` and work in that folder. Use the
+cosyswork skill and the skills of the libraries it installs. The starter already
+signs, stores and syncs rows, so do most of the work in src/app.ts, and tell me
+why if you have to change src/cosy.
+
+Before you write any code, tell me:
+1. every kind of row the app will write, and which ones may travel;
+2. what I have to run or provide myself.
+Then wait for my answer.
+
+Who can review
+- A local reviewer is someone the author named as a reviewer of that paper. This
+  is separate from the invite that pairs two devices.
+- An organizational reviewer is vouched for by an organization, such as a
+  society or a journal. The organization signs a row that names the reviewer's
+  key. It counts only for readers who already trust that organization's key,
+  and they get the key from the organization, never from the paper.
+- An open reviewer is anyone else who reports on a paper its author has opened
+  to all.
+- Show which of the three each report comes from. If someone is more than one,
+  show the organization first, then local. Work this out when reading and never
+  store it, so it corrects itself when a late row arrives.
+- Nobody reviews their own paper. Until the author opens the paper, hide a
+  report from someone nobody vouches for.
+- Never add reports up into a score.
+
+Rules for the records
+- Nothing is edited or deleted in place. A changed paper or report is a new row
+  that supersedes the old one, and only the author of a row can supersede it.
+- Authors sign their rows. Every device checks every row it receives, even when
+  somebody else passes it on, and refuses one that does not verify.
+- Drafts never leave the device they were written on.
+- A paper row has the title and the SHA-256 of the manuscript. The file itself
+  travels too, also to someone who got the row by mail, and a device shows it
+  only if it matches.
+- When an author replaces a paper, its reports and invites stay with it, and a
+  report on an earlier version says so.
+- A review is finished when an organization the reader trusts signs a decision
+  that names the reports it read. A report that arrives later still shows, marked
+  as one the decision did not take into account.
+
+Connecting
+- Two people pair with an invite, shown as text and as a QR code (run
+  `npx cosyswork add qr`). Nothing syncs until both have confirmed the same
+  number.
+- A device passes on the rows it holds, so a reviewer can read a paper without
+  ever connecting to its author.
+- Use the starter's TCP connection, and its mailbox for a laptop that is off.
+
+Prove it with tests
+- A report sent in someone else's name is refused.
+- Nobody can replace another reviewer's report.
+- A membership signed by an organization the reader does not trust changes
+  nothing.
+- A draft is never sent.
+- Two devices that got the same rows in a different order show the same review.
+- A row still syncs after the laptop's clock has gone back a minute.
+
+The starter's own tests show reports from anyone. Where my rules hide them, have
+the test invite the reviewer or open the paper first, and change nothing else in
+those tests.
+
+Finish with a demo command that plays a whole review: Asha the author, Bina a
+local reviewer, Chen for the Hill Society, Devi an open reviewer, and the
+society itself, from the first invite to the signed decision. Run the tests and
+the demo, show me the output, and list anything you left out.
+```
+
+The rest of this post explains what is in it: who can review, why the records work this way, and what each library does.
+
 ## What is in it
 
 `cosyswork` is a small command-line tool. It has a starter app, a catalogue of the libraries, an installer, and a set of skills.
@@ -64,7 +143,7 @@ Every report shows which of the three it is. Until an author opens a paper, a re
 
 ## Ask for the app
 
-Say what people do with it, who may be believed about what, and what must never leave a device. The agent can work out the libraries from that.
+The prompt at the top asks for everything at once. You can also start with less and add to it step by step, which is how I would do it for an app of your own. Say what people do with it, who may be believed about what, and what must never leave a device. The agent can work out the libraries from that.
 
 > Extend this peer review app. It runs on the reviewers' own laptops. Authors invite local reviewers, organizations vouch for theirs, and an author can open a paper to anyone who joins. A report must be checkable even when someone else passes it on. Drafts stay on the device they were written on. Use the cosyswork skill, and tell me what I have to run myself before you start.
 
@@ -143,6 +222,8 @@ The labels are worked out when you read and never stored. Chen's report may reac
 
 Asha pairs with Bina, Devi and the society, and the society pairs with Chen. That is enough. Chen never connects to Asha, and still reads her paper and ends up in her list of reports, because each device passes on what it holds. If the society's laptop is on and Chen's is not, the rows wait in a mailbox that can't read them.
 
+![Asha is paired with Bina, Devi and the Hill Society, and the society is paired with Chen. Chen and Asha never connect, and the paper and reports still reach both.](../../assets/blog/cosyswork-review.png)
+
 Someone who passes on reports could also leave one out. In the starter every row names its author's previous row, so the next one shows the gap and the app asks everyone for what is missing. If the missing report is the author's latest, nothing follows it yet and nobody can tell.
 
 ### The decision
@@ -186,6 +267,80 @@ When you upgrade a library, run `npx cosyswork skills` and the agent's instructi
 In these apps nothing is edited in place. When Bina changed "revise" to "accept", her first report stayed on record and a second one superseded it, which is also what I would want from a review. Two devices that have seen the same rows then show the same review, whatever order the rows came in, and nobody has to ask a server which copy is right.
 
 An agent used to databases will reach for `UPDATE`, so the skills say plainly that it must not. I went through the reasons at length in [Pens Without Erasers](/blog/pens).
+
+## How the parts fit together
+
+The review app runs on laptops and needs little else. A larger app has phones in it, people who are often offline, and records that come from somewhere else. It helps to know what each part is for before you ask your agent to build one.
+
+![A phone app and a desktop app each keep their own rows and key, and connect directly when they can. A relay introduces them, a mailbox holds sealed mail, and a bridge brings in records from an outside system.](../../assets/blog/cosyswork-network.png)
+
+Every person's device is a node. It has its own copy of the records and its own key, and it works with the network off. The relay, the mailbox and the bridge run on servers. None of them has the master copy, because there isn't one.
+
+In [an earlier post](https://risav.dev/matrix-computation) I called a relay a sink: it receives, keeps and serves what other people wrote. A mailbox is one too. A sink never becomes a source. When what it holds disagrees with where it came from, the source wins.
+
+### A node on a phone and on a desktop
+
+![A phone node and a desktop node side by side. Your rules, the record library and the peer library are the same in both. Screens, storage and the connection differ.](../../assets/blog/cosyswork-nodes.png)
+
+The middle of the app is the same in both: your rules, the records, and the code that pairs and syncs. What surrounds it changes.
+
+A phone node keeps its rows in SQLite and its key in the phone's secure storage. It reaches other devices through the `piroh` crate, loaded as a native module. In our own React Native app the bindings for it are generated from the Rust code. `@cosys/piroh` covers Node, Bun and Deno only, so for a phone you make that binding yourself. Phones also stop apps that are in the background, so expect a phone to be unreachable much of the day and give it a mailbox.
+
+A desktop node can be a Tauri app, with your screens in the window and `piroh` linked straight into the Rust side. It can also be a plain Node process like the starter. A desktop has the disk and the time for longer jobs, such as a query over ten years of reports, and it can stay on and pass rows between people who are never online together.
+
+### The relay
+
+Most laptops and phones sit behind a router that won't let a stranger's call in. A relay gets around that, because both devices call out to it.
+
+![Both devices connect to the relay and show a token. The relay introduces them. If their networks allow it, encrypted rows go straight across. If not, the relay passes the same encrypted rows on unread.](../../assets/blog/cosyswork-relay.png)
+
+Once the relay has introduced them, the two devices try to reach each other directly. If that works, the rows no longer go through the relay. If it doesn't, the relay passes them on. The rows are encrypted between the two devices either way, so where they travel changes how long they take and nothing else.
+
+### The mailbox
+
+A relay needs both devices to be on. A mailbox is for when they aren't.
+
+![Bina's device fetches Chen's signed mailbox key, seals the report, gets a five-minute token and leaves the report. When Chen's laptop opens, it signs in, collects the report, checks it, keeps it, and only then has it removed.](../../assets/blog/cosyswork-mailbox.png)
+
+Bina finishes a report while Chen's laptop is closed. Her app looks up the mailbox key that Chen has signed and published, and seals the report so that only that key can open it. Then it proves who it is by signing a challenge. It gets a token that lets it do one thing for five minutes: leave mail for Chen.
+
+When Chen's laptop opens, it gets a token of its own to collect. It checks each row just as it would in a live sync, and the server removes the mail only after the rows are safely stored. That is how `@cosys/mailbox` works. The starter's own small mailbox does the same job in a simpler way.
+
+| | Relay | Mailbox |
+| --- | --- | --- |
+| Both devices have to be on | Yes | No |
+| What it keeps | Nothing | Sealed mail, until it is collected or about 30 days pass |
+| Can it read the rows? | No | No |
+| What it learns | Who connects to whom, and when | Who writes to whom, when, and how much |
+| What you run | `prelay` | `@cosys/mailbox` and CouchDB, or the starter's |
+
+### The bridge
+
+Say the Hill Society already has years of reports in an old submission system that exports CSV files. A bridge brings them in.
+
+![Items from outside go to the bridge's inbox, then to a codec that decides to write, wait or refuse. The outbox signs what is written and leaves it in the mailbox of one person, who paired with the bridge first.](../../assets/blog/cosyswork-bridge.png)
+
+It has three parts. The inbox reads what arrives and trusts none of it. The codec translates one item at a time, and it has three answers: write this as a row, wait because something it needs isn't here yet, or refuse it. You write the codec, and it can't send, sign or look anything up, which makes it easy to test with a few files. The outbox signs each row with the bridge's own key and names the item it came from.
+
+So a reader can always tell a row that a bridge brought in from one that a person signed, and can trace it back to the line in the old system.
+
+### MACER
+
+Two apps can exchange signed rows all day and still disagree about what a report is. MACER is how I describe records so that they agree. The name comes from its five levels, and I have used it in my notes since about 2016.
+
+![MACER's levels for a review report. Metatype: time, an organization, a key. Archetype: a set of reports, put together when copies merge. Concept: report, version 1. Entity: Bina's report. Relation: replaces her first report.](../../assets/blog/cosyswork-macer.png)
+
+- A metatype is the domain a value belongs to, with what always holds there. Time, money, land and elections are metatypes.
+- An archetype is the shape of a value, and it fixes how two copies merge. A tally adds up in any order. A request that one person approves and another rejects needs someone with standing to settle it.
+- A concept is a named and versioned kind of record, such as a review report.
+- An entity is one record of a concept: the report Bina signed.
+- A relation is a typed link between entities, such as the earlier report that hers replaces.
+
+Metatypes and archetypes hold the rules, and the archetype decides which answers a device can work out alone. Everyone's reports can be put together in any order. A decision can't, which is why the society signs it.
+
+Concepts are records too, signed and replaced when they change, so a schema grows the way the data does. A report written against version 1 stays as it was when version 2 arrives.
+
+The review app doesn't use MACER. It names its kinds of row with `@cosys/record`, and that is enough while everybody runs the same app. You will want MACER when somebody else's software has to read your records and reach the same answer. `@cosys/macer` has the record types, and `@cosys/meta` has the logs, merges and seals. The [welcome page](https://risav.dev/welcome) on my blog goes through the levels one essay at a time.
 
 ## What each package helps with
 
