@@ -189,43 +189,65 @@ An agent used to databases will reach for `UPDATE`, so the skills say plainly th
 
 ## What each package helps with
 
+You won't need all of these. The review app rests on `record`, `peer` and `crypto`, and the rest are there for when your app grows into them.
+
 ### Keep a record
 
-- [`@cosys/record`](https://jsr.io/@cosys/record) has the shapes of an append-only record. You name the kinds of row your app writes, say which may travel, and get corrections, deletions, references and partial views.
-- [`@cosys/meta`](https://jsr.io/@cosys/meta) helps you find out which answers need people to coordinate. Its logs merge the same way on every device, and it tests your merges against the laws they should keep.
-- [`@cosys/cbor`](https://jsr.io/@cosys/cbor) turns a value into the same bytes on every device, for when you hash or sign it.
-- [`@cosys/macer`](https://jsr.io/@cosys/macer) has record types and codecs generated from a Lean specification. Reach for it when you exchange those records with another system that speaks MACER.
+[`@cosys/record`](https://jsr.io/@cosys/record) defines what a row looks like. You name the kinds your app writes and say which may travel, as we did for papers, reports and drafts, and a row of a kind nobody registered is refused. It also gives you the rows for a correction and a deletion, references from one row to another, and views that share only part of a record. Storing the rows is up to your app.
+
+[`@cosys/meta`](https://jsr.io/@cosys/meta) is for finding out which answers your devices can reach on their own and which need someone to sign. "Which reports have I seen?" is the first sort, and "is the review finished?" is the second. It has a log that only grows and merges the same way everywhere. If you write a merge of your own, it tests the merge against the laws it has to keep, using generated data.
+
+[`@cosys/cbor`](https://jsr.io/@cosys/cbor) turns a value into bytes, and the same value always gives the same bytes. You want that before you hash or sign something, because JSON can write one object in several ways. It carries CBOR.js unchanged and adds types.
+
+[`@cosys/macer`](https://jsr.io/@cosys/macer) has the record types of MACER, our formal model of records, with code to read, write and check them. The types are generated from a specification in Lean, and so is a Rust version, so programs in the two languages agree byte for byte. Most apps can skip it until they exchange these records with another system.
 
 ### Connect people and devices
 
-- [`@cosys/peer`](https://jsr.io/@cosys/peer) is the centre of the set. It pairs two devices, syncs their rows over an encrypted session, seals mail for a device that is offline, and handles sharing and taking a share back.
-- [`@cosys/mailbox`](https://jsr.io/@cosys/mailbox) is the server that `@cosys/peer` leaves that sealed mail on. It runs beside CouchDB, and you host it yourself.
-- [`@cosys/crypto`](https://jsr.io/@cosys/crypto) does the hashing, signing, encryption, passphrase keys and ids, over the `@noble` libraries.
-- [`@cosys/qr`](https://jsr.io/@cosys/qr) makes the QR code for a pairing invite. It gives you a grid and leaves the drawing to you.
-- [`@cosys/posts`](https://jsr.io/@cosys/posts) adds posts, replies, reactions and votes that go to a circle of people.
-- [`@cosys/piroh`](https://jsr.io/@cosys/piroh) opens a direct connection between two devices for `@cosys/peer`, in Node, Bun and Deno. They meet through one relay you name, and if they can't reach each other directly, the relay passes on their encrypted traffic.
-- [`piroh`](https://crates.io/crates/piroh) is the Rust crate underneath it, built on iroh. Use it from a Rust program, or to write a binding for a phone.
-- [`prelay`](https://crates.io/crates/prelay) is that relay. You run it yourself, and it admits only builds of your own app.
+[`@cosys/peer`](https://jsr.io/@cosys/peer) is the centre of the set. It gives each device an identity, pairs two people by having them compare a short number, and syncs their rows over an encrypted session. It can also seal mail for a device that is off, share part of a record with someone, take that share back, and ask a holder to erase what they have and sign a receipt for it. You supply the connection underneath and the storage.
+
+[`@cosys/mailbox`](https://jsr.io/@cosys/mailbox) is the server that holds that sealed mail. You run it yourself, beside CouchDB. A device signs in with its key and gets a token that opens one mailbox, in one direction, for five minutes, so there are no accounts or passwords to look after.
+
+[`@cosys/piroh`](https://jsr.io/@cosys/piroh) gives `@cosys/peer` a direct connection between two devices in Node, Bun and Deno. They meet through one relay you name, and if they can't reach each other directly, the relay passes on their encrypted traffic.
+
+[`piroh`](https://crates.io/crates/piroh) is the Rust crate underneath it, built on iroh. Use it from a Rust program, or to write a binding for a phone. It contacts the relay you gave it and the peers it meets there, and looks up nothing else.
+
+[`prelay`](https://crates.io/crates/prelay) is that relay, a single program you run on your own server. Each device shows a token made from a key you build into your app, so strangers can't use your relay to carry their traffic. Someone who takes your app apart can find the key, so change it with each release.
+
+[`@cosys/crypto`](https://jsr.io/@cosys/crypto) does the hashing, signing, encryption, passphrase keys, random bytes and ids for all of the above. It wraps the `@noble` libraries, pinned to exact versions, and behaves the same on Node, in a browser and in React Native. In the review app it signs every report.
+
+[`@cosys/qr`](https://jsr.io/@cosys/qr) makes the QR code for a pairing invite. You get a grid of dark and light squares and draw it however you like, on a page or in a terminal. It has no dependencies, because a pairing code is how two people exchange keys.
+
+[`@cosys/posts`](https://jsr.io/@cosys/posts) adds posts, replies, reactions, reshares and votes, addressed to people or to circles. It works out who should receive each one, and a post can only cite another post. In the review app it could carry a discussion under a paper.
 
 ### Open the edges
 
-- [`@cosys/bridge`](https://jsr.io/@cosys/bridge) runs on a server and turns items from another system, such as a FHIR or CSV export, into signed rows for the one person they are about.
-- [`@cosys/plugins`](https://jsr.io/@cosys/plugins) runs WebAssembly plugins that can reach only what their manifest grants. Two of them are also crates: [`cosys-plugin-media`](https://crates.io/crates/cosys-plugin-media) checks and describes sound and video files, and [`cosys-plugin-pdf`](https://crates.io/crates/cosys-plugin-pdf) reads the text of a PDF.
+[`@cosys/bridge`](https://jsr.io/@cosys/bridge) brings in records from a system that knows nothing about yours, such as a FHIR feed or a folder of CSV files. You write the part that reads the source. It signs each item as a row that says where it came from, and leaves it in the mailbox of the one person it is about. It runs on a server.
+
+[`@cosys/plugins`](https://jsr.io/@cosys/plugins) lets you run code from somebody else inside your app. A plugin is a WebAssembly file with a manifest. The host checks that the file is exactly the one the manifest names, and lets it call only the functions the manifest grants.
+
+[`cosys-plugin-media`](https://crates.io/crates/cosys-plugin-media) is one such plugin, in Rust. It looks inside a sound or video file, refuses a malformed one, and reports the length, size and codec, so your app knows what it is about to play.
+
+[`cosys-plugin-pdf`](https://crates.io/crates/cosys-plugin-pdf) is another. It reads the text of each page of a PDF, which a review app could use to search a manuscript.
 
 ### Query data on the device
 
-- [`@cosys/datafusion`](https://jsr.io/@cosys/datafusion) runs read-only SQL over tables you hand it.
-- [`@cosys/parquet`](https://jsr.io/@cosys/parquet) runs SQL over local Parquet files.
-- [`@cosys/arrow-flight`](https://jsr.io/@cosys/arrow-flight) serves a folder of Parquet files to other programs on the same machine.
+[`@cosys/datafusion`](https://jsr.io/@cosys/datafusion) runs SQL over tables you hand it from your own code. It helps when you need a join or a grouping that would be tedious to write in TypeScript, such as reports per reviewer per year. It only reads, so a query can't change anything.
+
+[`@cosys/parquet`](https://jsr.io/@cosys/parquet) treats a Parquet file on disk as a read-only SQL table, and reads only the columns and rows a query asks for. Reach for it when old records have been packed away into files.
+
+[`@cosys/arrow-flight`](https://jsr.io/@cosys/arrow-flight) serves a folder of Parquet files to other programs on the same machine, such as a notebook or a reporting tool. Each file becomes a table, and a caller needs a token.
 
 npm installs the native part of these three for macOS, for Windows on x64, and for Linux on x64 or arm64 (with glibc). A single paper's review won't need them. A society looking back over ten years of reports might.
 
 ### Write the rest of the app
 
-- [`@cosys/log`](https://jsr.io/@cosys/log) makes you declare every log code and its fields up front, so nobody's private text ends up in a log line by accident.
-- [`@cosys/func`](https://jsr.io/@cosys/func) handles missing values and failures as plain values, without exceptions. It comes with a tutorial.
-- [`@cosys/graphoidal`](https://jsr.io/@cosys/graphoidal) has graphs and hypergraphs, for ordering tasks, finding cycles and shortest paths. It has a tutorial as well.
-- [`@cosys/patro`](https://jsr.io/@cosys/patro) converts dates to and from Bikram Sambat, Nepal's calendar.
+[`@cosys/log`](https://jsr.io/@cosys/log) makes you declare every log code and its fields up front. A field can only be a number, a string, a yes or no, or empty, so a whole report can't slip into a log line as an object. You decide where the lines go.
+
+[`@cosys/func`](https://jsr.io/@cosys/func) handles missing values and failures as plain values, without exceptions. For example, it can check a whole form and return every error at once. It has no dependencies and comes with a tutorial.
+
+[`@cosys/graphoidal`](https://jsr.io/@cosys/graphoidal) has graphs, and hypergraphs, where one edge can join many nodes. It puts tasks in order, finds cycles, and finds the shortest path between two things, such as papers that cite each other. It is built on `@cosys/func` and has a tutorial as well.
+
+[`@cosys/patro`](https://jsr.io/@cosys/patro) converts dates to and from Bikram Sambat, Nepal's calendar, for the years 1970 to 2090 BS. The month lengths are announced year by year, so it also tells you how sure it is of each year. Month names come in English and Nepali.
 
 ## What you still bring
 
