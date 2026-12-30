@@ -4,6 +4,10 @@
   "author": "Risav Karna",
   "posts": [
     {
+      "slug": "penlog",
+      "summary": "PenLog is our database for records that are signed, encrypted and only ever added. Why we built it, how it forgets, how fast it is on a laptop and a phone, and what comes next."
+    },
+    {
       "slug": "cosyswork",
       "summary": "A peer review app with no server, built by a coding agent from one prompt in about 6.5 minutes. The tutorial has the whole prompt and shows what each of our open libraries helps with."
     },
