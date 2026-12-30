@@ -157,6 +157,10 @@ PenLog has pieces of this today. You can ask why a row is there and get a smalle
 
 A join between two large tables on different machines still has to move data. But a machine can start on what it has, pass on partial results, and never take one back. Where a question depends on nothing being missing, it still needs a seal. Seals have an order too, since one that covers more records contains the one that covers fewer, and I want to use that to tell a large system which answers it can already rely on.
 
-## Trying it
+## Where PenLog is going
 
-PenLog isn't on npm or crates.io yet, and none of our apps keeps its data in it so far. The small in-memory `PenLog` it grew from is in [`@cosys/meta`](https://www.npmjs.com/package/@cosys/meta), and [Building local-first apps with your agent](/blog/cosyswork) shows how our published libraries fit together. For the reasoning, start with [Pens Without Erasers](/blog/pens).
+I want PenLog to be the one place an app keeps its records, from a test that holds a few in memory to a clinic's desk with years of them. The small `PenLog` in [`@cosys/meta`](https://www.npmjs.com/package/@cosys/meta) is the place to start today. Once the full database is published, the same class will open a log on disk, and a program can move to it with its records as they are.
+
+The next format keeps vectors and arrays as plain bytes inside the encryption, beside the records they belong to. They will sync and be redacted by the same rules as everything else. I am also still working on speed, starting with redaction and with single saves on a phone.
+
+Merging summaries and carrying formulas will take longer. If they hold up at scale, many machines could each work on the part of the data they hold and combine their answers the way two devices combine their logs now. The reasoning all of this started from is in [Pens Without Erasers](/blog/pens).
