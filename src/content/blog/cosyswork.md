@@ -412,7 +412,7 @@ The libraries stop short of a finished app, and your plan should say who does th
 
 You write the screens. The starter's `live` runs a query again when its answer changes, so a screen has something to draw from. On a phone or in a browser you also write the storage behind `PeerStore`.
 
-You choose how devices reach each other. The starter's TCP connection works on one network, over a VPN or to a public address. To connect devices behind different routers, add `@cosys/piroh` and run a relay both can reach, such as `prelay`. So far I have tested it only between two devices on one machine. There is no browser transport yet, so a web app needs one written for it.
+You choose how devices reach each other. The starter's TCP connection works on one network, over a VPN or to a public address. To connect devices behind different routers, add `@cosys/piroh` and run a relay both can reach, such as `prelay`. So far I have tested it only between two devices on one machine. The libraries have no browser transport yet. The starter for phones and desktops syncs over WebSocket, which also works in a browser.
 
 If two devices are never on at the same time, somebody has to run the mailbox. The starter's is a small server that keeps letters on disk, which is enough for a group like this one. For a larger app there is `@cosys/mailbox`, with CouchDB behind it. It isn't a drop-in replacement: it speaks its own protocol, and your app reaches it through the mailbox clients in `@cosys/peer`. Neither one can read a letter, but both see who writes to whom, and either should sit behind HTTPS on the open internet.
 
@@ -420,11 +420,48 @@ The npm packages run on Node, Bun and Deno, and through a bundler such as Vite. 
 
 The example and the starter leave out things a real review system would want. There is no anonymous review: every report names its author's key. They carry the manuscript's hash but not the file, which `@cosys/peer` can send as an attachment. And an author who opens a paper to anyone will need a way to stop pairing with people who send junk.
 
-## Coming next: a starter for phones and desktops
+## A starter for phones and desktops
 
-We are working on a second starter pack, a monorepo for phone apps built with NativeScript and Solid 2.0. You will be able to write it in TypeScript or in ReactiveScript. On the desktop, the same UI core will run in Tauri 2.0.
+The second starter pack is a monorepo for apps with screens. Add `--ui` and you get a shared list that runs on Android and iOS in NativeScript's own views, and on a computer in a Tauri 2.0 window. Both draw from one core built on Solid 2.0. It comes configured for the cosys framework, with the laws and the batteries included: signed rows, pairing, sync, a relay and the tests that check them.
 
-The monorepo will come already configured for the cosys framework, laws and batteries included.
+```sh
+npx cosyswork new my-list --ui        # screens in TypeScript
+npx cosyswork new my-list --ui --rx   # screens in ReactiveScript
+```
+
+Two people pair by passing an invite and comparing a six-digit number, as in the review app. From then on their devices sync by themselves, with no sync button. Anyone can tick an item off, and only the person who added it can remove it.
+
+A device first tries the other one's own address, which works on a home or office network. If that fails, the two meet at a relay you run with `npm run relay`. When the other device is off, a sealed letter waits for it there. The relay can't read the rows or the letters, though it does learn which devices talk and when. All of this goes over WebSocket, so a page in a browser can sync through the relay too. To watch it happen on one computer, start the relay with `npm run web` beside it, and open the page in two windows.
+
+The model is one TypeScript file that knows nothing about screens. The screens are written once from a small set of components, and each component is drawn twice, for a page and for a phone. With `--rx` the screens are in [ReactiveScript](https://www.npmjs.com/package/@reactivescript/compiler), a small language that compiles to Solid. This is how it draws the list:
+
+```tsx
+{for item in items {
+  <Row>
+    <Check label={item.title} on={item.done} onChange={() => { send({ type: "toggle", id: item.id }) }} />
+    {if item.mine {
+      <Button label="Remove" about={item.title} onPress={() => { send({ type: "remove", id: item.id }) }} />
+    }}
+  </Row>
+}}
+```
+
+ReactiveScript is still experimental, so the starter fixes its version, and TypeScript is what you get unless you ask for the other.
+
+With that many ways to draw one app, I wanted a check that they all behave the same. The starter has a small bisimulation harness for it. You describe the app once as a plain list, with no screen, signature or network. The harness then makes up a sequence of steps for two people who write at the same time and sync now and then. It gives the same steps to that description and to every kind of screen, and after each step it compares what both people see and what both devices have stored. When something differs, it names the step. You can save that sequence as a file and keep it as a test.
+
+This is also useful when your agent rewrites a screen. Put the new one beside the old one in the list of candidates, let the harness compare them, and delete the old one once they agree.
+
+The tests draw the phone's screens in memory, so they can't tell you how a view looks in the hand. If you run the starter on a phone, on Windows or on a Mac, I would like to hear [how it went](https://github.com/cosys-work/cosys/issues).
+
+For your own app, ask your agent to start from it:
+
+```text
+Start with `npx cosyswork new field-notes --ui` and work in that folder. Use the
+cosyswork skill and read the README first. Change packages/model/src/app.ts, then
+the screens, then the plain description in test/devices.ts, and keep `npm test`
+passing after each change.
+```
 
 ## Try it, and help us improve it
 
