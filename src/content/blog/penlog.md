@@ -14,8 +14,6 @@ The idea is older than the code. In [Pens Without Erasers](/blog/pens) I argued 
 
 A type in memory was enough to argue with. An app needs more from it: records that survive a power cut, files a thief can't read, a way to forget, and answers that arrive before the person has looked away. I could have assembled that from an ordinary table, a sync service and a list of things an app must not do. Then every app would have to remember the list, so I put the rules in the database.
 
-I also set it a condition. It had to be faster than a plain store doing the same work, meaning one that signs, encrypts, checks and forgets just as carefully. An append-only store that is safe and slow gets replaced by a fast one with an eraser.
-
 ## What it does for you
 
 Every record has a kind, an author, a time, the thing it is about, links to other records, and a body. Records are packed into tiles, and a tile is named by the hash of its bytes, so it can't change without changing its name.
@@ -49,21 +47,21 @@ PenLog reads the plan of an SQL query before running it and works out which sort
 
 A settled answer can also be followed. After ten new records in a log of 100,000, the new rows of a join came in 4.6 ms, against 118 ms to ask the whole question again.
 
-## Forgetting without an eraser
+## How a record is forgotten
 
 People have a right to have things about them deleted, and a log that never deletes sounds like a bad place for that. Each record is encrypted under its own key. To redact a record, its owner signs a new record that gives the key to nobody, and every device that receives it destroys its copy of the key. What it was about and what it said can no longer be read. What stays is that a record of this kind, by this author, existed.
 
-There are limits. A device that hasn't synced can still read the record until it hears of the redaction. What someone has already read or copied elsewhere is out of reach, as it is for any database.
+A device that hasn't synced can still read the record until it hears of the redaction. What someone has already read or copied elsewhere is out of reach, as it is for any database.
 
 ## Where the speed comes from
 
-Records that never change let a program do a piece of work once and keep the result. Most of what I did comes back to that.
+Because a record never changes, PenLog can do a piece of work on it once and keep the result.
 
-A signature is now checked when a record comes in and not each time it is read. Those checks had been about nine tenths of the time a read took. An encrypted record hides what it is about, so finding everything on one patient or one sensor used to mean opening every record of that kind. An encrypted index now remembers where to look, and the log still opens what it finds and checks for itself. A save used to wait for the disk twice, first for the key and then for the record. Keys are now put in the vault a few at a time ahead of need, so most saves wait once. Signing uses every core. A new device asks for the newest records first and can show them while the older ones arrive.
+A signature is checked once, when the record comes in. Checked at every read, signatures took about nine tenths of the time. An encrypted record hides what it is about, so an encrypted index remembers which records belong to a patient or a sensor, and the log still opens what it finds and checks for itself. The key of a record has to be on the disk before the record is. Keys are put in the vault a few at a time ahead of need, so most saves wait for the disk once. Signing uses every core. A new device asks for the newest records first and can show them while the older ones arrive.
 
 Whatever is kept to make reading fast can be thrown away, and the answer must be the same as a pass over the whole log would give, whatever order the records came in. Tests hold every shortcut to that with random histories on several devices. A shortcut also has to forget when the record does.
 
-## How fast it is now
+## How fast it is
 
 The plain store in these tests is the careful version of what most of us would write: a row for each record in an encrypted SQLite file, with the keys in a second one. It signs, seals and checks with the same functions PenLog uses. All times are in milliseconds, with 100,000 records already saved.
 
@@ -91,9 +89,29 @@ The plain store in these tests is the careful version of what most of us would w
 | Redact 500 | 322 | 520 |
 | Open again and read one thing | 23,899 | 502 |
 
-*Measured on 30 December 2026. The plain store's two slowest rows vary a lot on the laptop: in later runs, saving everything took it between 23 and 36 seconds, and a first sync between 14 and 20.*
+*Measured on 30 December 2026. The plain store's two slowest rows vary a lot on the laptop: from run to run, saving everything took it between 23 and 36 seconds, and a first sync between 14 and 23.*
 
-PenLog loses some of these. On the phone, saving one record and redacting are slower than in the plain store. The phone's storage answers so quickly that the extra pages PenLog writes for its indexes start to show. On the laptop, redacting one record is a draw. PenLog also takes about a quarter more room at this size, 148 MB against 115.
+The tables are for one size. I also wanted to see how the times grow, so I ran the same program on the laptop with 3,000, 10,000, 30,000 and 100,000 records.
+
+![Milliseconds to read everything on one thing again, and to sync with nothing new, at 3,000 to 100,000 records on log scales: the plain store climbs with the log, PenLog on SQLite and on RocksDB stays at or below 1 ms](../../assets/blog/penlog-again.png)
+
+To read one thing again, the plain store goes through all its records, so its time grows with the log. PenLog looks in its index and takes a millisecond or less at all four sizes. A sync with nothing new has the same shape.
+
+![Milliseconds to read everything on one thing the first time, and to open the log again and read one thing, at 3,000 to 100,000 records on log scales, for the plain store and PenLog on SQLite and RocksDB](../../assets/blog/penlog-reads.png)
+
+The first read grows in every store: the plain store goes through its records, and PenLog builds its index then. Once the index is on the disk, opening the log again and reading one thing went from about 30 ms at 3,000 records to 124 ms at 100,000.
+
+![Milliseconds to save all records 1,000 at a time, and for the first sync of another device, at 3,000 to 100,000 records on log scales, for the plain store and PenLog on SQLite and RocksDB](../../assets/blog/penlog-writes.png)
+
+Saving and a first sync touch every record, so all the lines climb. Saving on SQLite took PenLog about a third of the plain store's time at each size. In the first sync the gap widened with the log, from three times to nearly eight.
+
+*The points at 100,000 are the ones in the table. The rest are medians of three runs, or the mean of two at 3,000. Redacting one record took about 4 ms in all the stores at every size, so it has no graph.*
+
+![Milliseconds on a Galaxy M16 to read everything on one thing the first time and again, at 3,000 and 100,000 records on log scales, for the plain store and PenLog on SQLite](../../assets/blog/penlog-phone.png)
+
+*The phone was measured at two sizes, 3,000 and 100,000.*
+
+On the phone, saving one record and redacting take longer than in the plain store. The phone's storage answers so quickly that the extra pages PenLog writes for its indexes start to show. On the laptop, redacting one record takes about the same time in both. PenLog also takes about a quarter more room at this size, 148 MB against 115.
 
 I also put the plain store on a server, in Postgres behind PostgREST, and gave PenLog the same Postgres for its log.
 
@@ -115,7 +133,7 @@ Redaction is quicker in the plain store here, and the two are not doing the same
 
 ## What it shares with the voting work
 
-PenLog grew up beside our voting command line, `vt`, which I wrote about in [Eleven Minutes in Ink](https://risav.dev/vt). Both follow from two papers, and it is easiest to see what each paper is good for by looking at what it changed there.
+PenLog grew up beside our voting command line, `vt`, which I wrote about in [Eleven Minutes in Ink](https://risav.dev/vt). Both follow from two papers.
 
 [*Collaboration Is Composition*](https://doi.org/10.5281/zenodo.24026645) treats every party as a machine over its own log. One result says that machines which only add records reach the same state under any fair order of delivery. So voters, officers and keyholders exchange signed records and don't agree on their order first. Another says that a part can be replaced by one that behaves the same without anybody else noticing. In `vt` that let us run the same election on two different storage and network stacks and compare them call by call.
 
@@ -123,7 +141,7 @@ PenLog grew up beside our voting command line, `vt`, which I wrote about in [Ele
 
 The habit of keeping an index that must answer as the whole log would also started there. With it, one voter's registration took about 0.47 s with 4,096 voters on the network, much as it did with 4. A voter's device holds 37 records however large the electorate is. In our latest run with 8,192 registered voters, officers used 215 s of processor time where they had used 791. The inspirions team has carried the checks, the counting and the indexes over to the canonical voting command line, where listing an officer's requests at 5,000 rows went from 209 ms to 9.
 
-`vt` keeps its own stores and doesn't run on PenLog. What travelled between them is the method.
+`vt` keeps its own stores and doesn't run on PenLog.
 
 ## What comes next: merge as a join
 
@@ -137,7 +155,7 @@ The second step is semirings. In a semiring you can add and multiply, and Green,
 
 PenLog has pieces of this today. You can ask why a row is there and get a smallest set of records that produces it, and you can read a log as someone who believes only certain authors. Finding the reason still means asking the query again over fewer and fewer records, which took 0.4 to 1.3 s in a log of 100,000. Its array operations already accept other operations in place of sum and product, so the same code that multiplies matrices can find shortest paths. Carrying the formula along with every row is the part still to build, and formulas can grow large, so I expect to spend most of the effort on keeping them small.
 
-None of this makes the network free. A join between two large tables on different machines still has to move data. It does mean that a machine can start on what it has, pass on partial results, and never take one back. Where a question depends on nothing being missing, it still needs a seal. Seals have an order too, since one that covers more records contains the one that covers fewer, and I want to use that to tell a large system which answers it can already rely on.
+A join between two large tables on different machines still has to move data. But a machine can start on what it has, pass on partial results, and never take one back. Where a question depends on nothing being missing, it still needs a seal. Seals have an order too, since one that covers more records contains the one that covers fewer, and I want to use that to tell a large system which answers it can already rely on.
 
 ## Trying it
 
