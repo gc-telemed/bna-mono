@@ -5,7 +5,7 @@
   "posts": [
     {
       "slug": "penlog",
-      "summary": "PenLog is our database for records that are signed, encrypted and only ever added. Why we built it, how it forgets, how fast it is on a laptop and a phone, and what comes next."
+      "summary": "PenLog 1.0 is out: our database for records that are signed, encrypted and only ever added. A first program with it, how it forgets, and how fast it is on a laptop and a phone."
     },
     {
       "slug": "cosyswork",
