@@ -1,5 +1,5 @@
 ---
-title: "Introducing PenLog"
+title: "Introducing PenLog 1.0"
 date: "2026-12-30T12:00:00.000Z"
 cover: "../../assets/blog/penlog-cover.png"
 ---
@@ -7,6 +7,12 @@ cover: "../../assets/blog/penlog-cover.png"
 A clinic's laptop and a patient's phone both hold the patient's readings. Each is offline for part of the day, and each adds something while the other can't see it. When they meet again, one of them has to explain to the other what happened.
 
 Most databases make this hard, because a row is a place that gets overwritten. If both devices changed the same place, somebody has to decide whose change survives, and the loser's change is gone. PenLog is the database I have been building so that this question comes up as rarely as possible. You write in pen. A record is added once, signed by whoever wrote it, and never edited. A correction is another record that points at the first. Two devices that meet put their records together, and each ends up with all of them.
+
+PenLog 1.0 is out on npm and JSR, together with 1.0 of PrismQL, the library that asks it questions. Both are open source under Apache 2.0. We will go through why I built the database, write a first program with it, and then look at how fast it is and where I would like to take it.
+
+```sh
+npm install @cosys/penlog @cosys/prismql @cosys/crypto zod
+```
 
 ## Why I built it
 
@@ -24,20 +30,72 @@ Because a merge is a union of sets, sync needs no server that decides. Devices c
 
 Underneath, you choose what holds the log. RocksDB can be bundled with a desktop app, so there is nothing else to install. SQLite is the choice on phones, and Postgres suits people who already run it. They all hold the same tiles, so moving from one to another is a copy.
 
-There are two implementations, in Rust and in TypeScript, held to the same test vectors. Opening an encrypted, signed log in TypeScript takes one call:
+There are two implementations, in Rust and in TypeScript, held to the same test vectors.
+
+## A first program
+
+You need Node 22.13 or later, which brings its own SQLite, and any schema library that follows [Standard Schema](https://standardschema.dev). I use Zod here. We start with a kind, which is a name for one sort of record together with the schema of its body. The samples are examples that the schema should accept or refuse.
 
 ```ts
-import { records } from '@cosys/penlog';
+import { generateSigningKey, randomBytes } from '@cosys/crypto';
+import { kind, records, signerOf } from '@cosys/penlog';
 import { openFolder } from '@cosys/penlog/node';
+import { z } from 'zod';
 
-const log = await openFolder('./data', { key, kinds: [Reading], signer });
+const Reading = kind('reading@1', {
+  body: z.object({ degrees: z.number() }),
+  samples: [{ degrees: 21 }, { degrees: 'warm' }],
+});
+
+const key = randomBytes(32); // in an app, from the system's keystore
+const ana = signerOf(generateSigningKey()); // this one too
+const log = await openFolder('./data', {
+  key,
+  kinds: [Reading],
+  signer: ana,
+});
 const readings = records(log, Reading);
 
-await readings.add({ entity: 'sensor:1', body: { degrees: 21 } });
+const first = await readings.add({
+  entity: 'sensor:1',
+  body: { degrees: 12 },
+});
+await readings.replace({ entity: 'sensor:1', body: { degrees: 21 } });
+
 const { value, others } = await readings.latest('sensor:1');
+const { value: versions } = await readings.history('sensor:1');
 ```
 
-The `value` is the latest version, and `others` holds any that were written apart and that nobody has chosen between yet. PenLog shows you that the choice exists and leaves it to you. When a record isn't there, `log.explain(id)` says why: its key hasn't come, it was redacted, it was refused, or nothing here has heard of it.
+The log in `./data` is now encrypted and signed. `value` is the reading of 21 degrees, and `versions` has both, because we added the second one and left the first as it was. If two devices correct the same reading while they are apart, there will be two latest versions. PenLog then gives you one of them in `value` and the rest in `others`, and your app can show both and let a person choose.
+
+For a screen there is `readings.watch`, which first gives you everything there is to show, and after that only what a save, a sync or a redaction has changed.
+
+Now we add a second device. The first one pushes its log to a mailbox and the second pulls from there. In an app the mailbox would be on CouchDB or S3, through `couchRemote` or `s3Remote`. For a test we can use one in memory:
+
+```ts
+import { encrypted, memoryRemote } from '@cosys/penlog';
+
+const bina = signerOf(generateSigningKey());
+const phone = await openFolder('./phone', {
+  key: randomBytes(32),
+  kinds: [Reading],
+  signer: bina,
+  door: ({ author }) =>
+    [ana.author, bina.author].includes(author) ? null : 'not on the roll',
+});
+
+const mailbox = encrypted(memoryRemote(), randomBytes(32));
+await log.push(mailbox);
+await phone.pull(mailbox);
+
+(await phone.explain(first)).says; // 'It is waiting for its key.'
+await phone.accept(await log.keys([first]));
+(await phone.explain(first)).state; // 'open'
+```
+
+Your own rule about who may write goes into the `door`, which answers with a reason to turn a record away, or with `null` to let it in. The mailbox passes on the records without their keys. So the phone has the reading but cannot open it until the owner sends the key, and an app needs a secure channel of its own for that.
+
+We asked `explain` about a record whose key had not arrived. It answers in the same way for a record that was redacted or refused, or that this device has not heard of, so an app can tell its user why something is missing.
 
 ## Answers that say whether they can change
 
@@ -45,11 +103,53 @@ If a question can only gain rows as records arrive, its answer is safe to act on
 
 PenLog reads the plan of an SQL query before running it and works out which sort it is. A question that only grows is answered at once. For the others you can wait for a seal, which is a signed statement that the records up to some point are complete for this question, or you can take the answer marked as what is held so far.
 
+PrismQL makes the same distinction for everyday requests. You give it a schema and an open log, and write the requests much as you would for Prisma. Here the log has three readings:
+
+```ts
+const db = clientOf(engine, ana.author);
+
+await db.reading.findMany({ where: { degrees: { gt: 30 } } });
+// settled
+
+await db.reading.aggregate({ _count: true, _max: { degrees: true } });
+// settled: at least 3 readings, and a maximum of at least 36
+
+await db.reading.aggregate({ _avg: { degrees: true } });
+// deferral, needs a close: 'an average moves both ways'
+
+await db.reading.aggregate({ _avg: { degrees: true }, asHeld: true });
+// as held: 29.67, from the 3 records in its cut
+```
+
+The count comes back as "at least 3", since more readings can only raise it. An average can go up or down with the next reading. So PrismQL either waits until somebody signs that the readings are complete, or gives you the average of what this device has, if you ask for it with `asHeld`. The [README](https://www.npmjs.com/package/@cosys/prismql) shows how the engine is set up.
+
+Some things do change, such as the name of a weather station. If you declare a kind of record as versioned, you can use `update`, `updateMany` and `upsert` on it. They write a new version, and you can still look up the old one. To get the current version you ask for `latest`, either once or as a subscription:
+
+```ts
+const station = db.station.latest({ where: { entity: 'station:1' } });
+
+const now = await station;
+const { unsubscribe } = station.subscribe((answer) => show(answer));
+```
+
+The query runs again after each change, and `show` is called only when the answer is different. PrismQL also accepts a good part of Prisma's and Drizzle's own JSON, and it tells you by name what it does not support. For SQL you need [`@cosys/datafusion`](https://www.npmjs.com/package/@cosys/datafusion) as well.
+
 A settled answer can also be followed. After ten new records in a log of 100,000, the new rows of a join came in 4.6 ms, against 118 ms to ask the whole question again.
 
 ## How a record is forgotten
 
 People have a right to have things about them deleted, and a log that never deletes sounds like a bad place for that. Each record is encrypted under its own key. To redact a record, its owner signs a new record that gives the key to nobody, and every device that receives it destroys its copy of the key. What it was about and what it said can no longer be read. What stays is that a record of this kind, by this author, existed.
+
+In our program we can redact the first reading. After the laptop has pushed again, the phone destroys its copy of the key when it next pulls:
+
+```ts
+await log.redact([first], { stamp: Date.now() });
+
+(await log.explain(first)).says;
+// 'Its key was destroyed, so nobody can read it again.'
+```
+
+Sometimes a record only has to be taken out of the current answers, for example when a visit was entered for the wrong person. That is a deletion in PrismQL, and the visit can still be found among the old versions. Since somebody must have asked for it, on administrative or legal grounds, the deletion has to name that request, and the request is a record as well.
 
 A device that hasn't synced can still read the record until it hears of the redaction. What someone has already read or copied elsewhere is out of reach, as it is for any database.
 
@@ -67,29 +167,29 @@ The plain store in these tests is the careful version of what most of us would w
 
 | On a laptop | Plain store | PenLog, SQLite | PenLog, RocksDB |
 | --- | ---: | ---: | ---: |
-| Save all, 1,000 at a time | 25,130 | 7,345 | 5,537 |
-| Save one | 4.5 | 0.8 | 0.7 |
-| Read everything on one thing, first time | 4,521 | 1,503 | 1,791 |
-| Read it again | 4,466 | 1.0 | 1.0 |
-| First sync of another device | 23,350 | 3,041 | 1,918 |
-| Sync with nothing new | 1,335 | 0.5 | 0.9 |
-| Redact one | 3.7 | 4.0 | 3.4 |
-| Redact 500 | 105 | 87 | 86 |
-| Open again and read one thing | 4,358 | 124 | 123 |
+| Save all, 1,000 at a time | 19,655 | 7,221 | 5,235 |
+| Save one | 1.6 | 0.89 | 0.83 |
+| Read everything on one thing, first time | 4,230 | 1,387 | 1,523 |
+| Read it again | 4,187 | 0.89 | 0.81 |
+| First sync of another device | 15,325 | 2,146 | 1,528 |
+| Sync with nothing new | 1,306 | 0.25 | 0.63 |
+| Redact one | 3.6 | 3.9 | 3.6 |
+| Redact 500 | 116 | 92 | 96 |
+| Open again and read one thing | 4,181 | 104 | 105 |
 
 | On a Galaxy M16 phone | Plain store | PenLog, SQLite |
 | --- | ---: | ---: |
-| Save all, 1,000 at a time | 63,996 | 25,278 |
-| Save one | 1.2 | 1.4 |
-| Read everything on one thing, first time | 22,636 | 4,898 |
-| Read it again | 22,677 | 5.7 |
-| First sync of another device | 46,404 | 11,895 |
-| Sync with nothing new | 4,252 | 1.2 |
-| Redact one | 1.7 | 3.7 |
-| Redact 500 | 322 | 520 |
-| Open again and read one thing | 23,899 | 502 |
+| Save all, 1,000 at a time | 63,480 | 24,158 |
+| Save one | 1.3 | 1.5 |
+| Read everything on one thing, first time | 22,495 | 4,505 |
+| Read it again | 23,089 | 4.2 |
+| First sync of another device | 46,128 | 9,348 |
+| Sync with nothing new | 4,284 | 0.62 |
+| Redact one | 3.7 | 3.8 |
+| Redact 500 | 437 | 336 |
+| Open again and read one thing | 23,531 | 442 |
 
-*Measured on 30 December 2026. The plain store's two slowest rows vary a lot on the laptop: from run to run, saving everything took it between 23 and 36 seconds, and a first sync between 14 and 23.*
+*Measured on 30 December 2026. The laptop's figures are medians of seven runs, and the phone's are the mean of two. The laptop's disk sometimes stalls, which shows most when everything is saved: the plain store took between 19 and 39 seconds, PenLog on SQLite between 7 and 18, and on RocksDB between 5 and 16.*
 
 The tables are for one size. I also wanted to see how the times grow, so I ran the same program on the laptop with 3,000, 10,000, 30,000 and 100,000 records.
 
@@ -99,37 +199,76 @@ To read one thing again, the plain store goes through all its records, so its ti
 
 ![Milliseconds to read everything on one thing the first time, and to open the log again and read one thing, at 3,000 to 100,000 records on log scales, for the plain store and PenLog on SQLite and RocksDB](../../assets/blog/penlog-reads.png)
 
-The first read grows in every store: the plain store goes through its records, and PenLog builds its index then. Once the index is on the disk, opening the log again and reading one thing went from about 30 ms at 3,000 records to 124 ms at 100,000.
+The first read grows in every store: the plain store goes through its records, and PenLog builds its index then. Once the index is on the disk, opening the log again and reading one thing went from under 30 ms at 3,000 records to about 105 ms at 100,000.
 
 ![Milliseconds to save all records 1,000 at a time, and for the first sync of another device, at 3,000 to 100,000 records on log scales, for the plain store and PenLog on SQLite and RocksDB](../../assets/blog/penlog-writes.png)
 
-Saving and a first sync touch every record, so all the lines climb. Saving on SQLite took PenLog about a third of the plain store's time at each size. In the first sync the gap widened with the log, from three times to nearly eight.
+Saving and a first sync touch every record, so all the lines climb. Saving on SQLite took PenLog about a third of the plain store's time at each size. In the first sync the gap widened with the log, from under four times to seven.
 
-*The points at 100,000 are the ones in the table. The rest are medians of three runs, or the mean of two at 3,000. Redacting one record took about 4 ms in all the stores at every size, so it has no graph.*
+*The points at 100,000 are the ones in the table. The rest are medians of three runs. Redacting one record took 3 to 4 ms in all the stores at every size, so it has no graph.*
 
-![Milliseconds on a Galaxy M16 to read everything on one thing the first time and again, at 3,000 and 100,000 records on log scales, for the plain store and PenLog on SQLite](../../assets/blog/penlog-phone.png)
+![Milliseconds on a Galaxy M16 to read everything on one thing the first time and again, at 3,000 to 100,000 records on log scales, for the plain store and PenLog on SQLite](../../assets/blog/penlog-phone.png)
 
-*The phone was measured at two sizes, 3,000 and 100,000.*
+*The mean of two runs on the phone at each size.*
 
-On the phone, saving one record and redacting take longer than in the plain store. The phone's storage answers so quickly that the extra pages PenLog writes for its indexes start to show. On the laptop, redacting one record takes about the same time in both. PenLog also takes about a quarter more room at this size, 148 MB against 115.
+On the phone, saving one record takes slightly longer than in the plain store, and at the smaller sizes so does redacting one. The phone's storage answers so quickly that the extra pages PenLog writes for its indexes start to show. On the laptop, redacting one record takes about the same time in both, and PenLog takes a little more room at this size, 125 MB against 115.
 
 I also put the plain store on a server, in Postgres behind PostgREST, and gave PenLog the same Postgres for its log.
 
 | 100,000 records, on a laptop | Plain store, PostgREST | PenLog, Postgres |
 | --- | ---: | ---: |
-| Save all, 1,000 at a time | 10,684 | 6,066 |
-| Save one | 1.8 | 1.5 |
-| Read everything on one thing, first time | 4,501 | 1,716 |
-| Read it again | 4,415 | 2.4 |
-| First sync of another device | 6,298 | 2,489 |
-| Sync with nothing new | 428 | 1.1 |
-| Redact one | 1.5 | 5.9 |
-| Redact 500 | 49 | 150 |
-| Open again and read one thing | 4,388 | 119 |
+| Save all, 1,000 at a time | 10,181 | 5,681 |
+| Save one | 1.6 | 1.2 |
+| Read everything on one thing, first time | 4,579 | 1,527 |
+| Read it again | 4,522 | 2.0 |
+| First sync of another device | 6,164 | 1,880 |
+| Sync with nothing new | 407 | 0.98 |
+| Redact one | 1.2 | 5.7 |
+| Redact 500 | 49 | 149 |
+| Open again and read one thing | 4,544 | 115 |
 
-*The mean of two runs.*
+*Medians of seven runs.*
 
 Redaction is quicker in the plain store here, and the two are not doing the same work. Postgres leaves a deleted key in the old pages of its table until a vacuum clears them. PenLog has overwritten the key by the time the call returns.
+
+## Vectors, images and series
+
+Not every body is a few fields. An app may want to keep the embedding of a note, a tile of a scan or a stretch of a signal beside the record it belongs to. PenLog packs a long list of numbers as plain bytes before it encrypts the record, and a schema still sees an ordinary list. The same signature covers it, it syncs with everything else, and a redaction closes it with the rest of the record.
+
+I measured this with the TypeScript version on the laptop, in encrypted SQLite files. The question for the vectors was the ten nearest to a new one, for the image a square of 512 by 512 pixels, and for the readings the summary of each hour.
+
+| | Numbers alone, MB | On disk, MB | First answer, ms | First answer with copies, ms | Asked again, ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 4,000 vectors of 384 numbers | 6.1 | 9.5 | 918 | 121 | 5.0 |
+| 64 image tiles of 256 by 256 | 4.2 | 4.4 | 552 | 76 | 4.1 |
+| 10,000 single readings | 0.2 | 8.1 | 568 | 21 | 4.4 |
+
+*Medians of three runs. The first answer is the one after the log is opened again.*
+
+The first answer has to decrypt the records. PenLog can also keep the opened columns in a file of their own, encrypted under keys that go when a record in them is redacted, and the column "with copies" shows what that saves. Image tiles take up little more than their pixels. A single reading takes about 800 bytes, because each one is a record with its own signature and key, so a fast signal is better saved as stretches of many readings.
+
+These bodies can be corrected like any other. With `current: true`, a question about them leaves out what a later record has replaced. If you add `asOf`, you get the answer as it was at that time.
+
+## Letting an agent ask
+
+An AI assistant inside an app often needs to look things up, and a full connection to the database would give it more than it needs. With `agentTools` we can make a few read-only tools from a log instead. They have the names, descriptions and JSON Schemas that an MCP server or a model provider expects.
+
+```ts
+const tools = agentTools({
+  log,
+  entity: 'sensor:1',
+  concepts: {
+    'reading@1': {
+      about: 'A measurement.',
+      fields: { degrees: { type: 'number', about: 'How warm it was.', unit: 'C' } },
+    },
+  },
+});
+```
+
+This agent can see the degrees of one sensor and no other field or sensor. The answers also tell it whether a later record could change them. Text inside a record may still try to give the agent orders, so I would be careful about what else that agent is allowed to do.
+
+For coding agents, both packages include a skill file that explains how to use them.
 
 ## What it shares with the voting work
 
@@ -159,8 +298,14 @@ A join between two large tables on different machines still has to move data. Bu
 
 ## Where PenLog is going
 
-I want PenLog to be the one place an app keeps its records, from a test that holds a few in memory to a clinic's desk with years of them. The small `PenLog` in [`@cosys/meta`](https://www.npmjs.com/package/@cosys/meta) is the place to start today. Once the full database is published, the same class will open a log on disk, and a program can move to it with its records as they are.
+I want PenLog to be the one place an app keeps its records, from a test that holds a few in memory to a clinic's desk with years of them. At the moment I am working on searches over more vectors than fit in memory, which in 1.0 need a Postgres with pgvector next to the log. In one test without it I searched 100,000 vectors of 128 numbers with 8 MB of memory to work in. Finding the ten nearest took 94 ms, and going through all of them took 494. That was on a cloud machine with four cores, and the vectors formed groups, as embeddings tend to. On random vectors it was slower than going through them all, so I am not sure yet how much it will help with real data.
 
-The next format keeps vectors and arrays as plain bytes inside the encryption, beside the records they belong to. They will sync and be redacted by the same rules as everything else. I am also still working on speed, starting with redaction and with single saves on a phone.
+There are also limits that you should know about. Only one program at a time may have an encrypted log open. And a signature only shows which key wrote a record, so somebody who steals a key can write with it and redact the records that belong to it. I would work out how your app reports and refuses a stolen key before you put sensitive records in it.
 
-Merging summaries and carrying formulas will take longer. If they hold up at scale, many machines could each work on the part of the data they hold and combine their answers the way two devices combine their logs now. The reasoning all of this started from is in [Pens Without Erasers](/blog/pens).
+I am still working on speed too, starting with redaction and with single saves on a phone. Merging summaries and carrying formulas will take longer. If they hold up at scale, many machines could each work on the part of the data they hold and combine their answers the way two devices combine their logs now.
+
+## Try it
+
+The database is [`@cosys/penlog`](https://www.npmjs.com/package/@cosys/penlog) on npm and [JSR](https://jsr.io/@cosys/penlog), and the questions are in [`@cosys/prismql`](https://www.npmjs.com/package/@cosys/prismql). The Rust crate is [`cosys-penlog`](https://crates.io/crates/cosys-penlog), which has its own version number and is at 0.1. For something smaller, the `PenLog` in [`@cosys/meta`](https://www.npmjs.com/package/@cosys/meta) holds records in memory. With `@cosys/penlog` loaded, that same class opens a log on disk, and a program can move to it with its records as they are. [Building local-first apps with your agent](/blog/cosyswork) shows how it fits with our other published libraries.
+
+The source is in [one public repository](https://github.com/cosys-work/cosys) with the rest of them. If PenLog refuses something it should accept, or gives you an answer you did not expect, please [open an issue](https://github.com/cosys-work/cosys/issues) and say what you ran. The reasoning all of this started from is in [Pens Without Erasers](/blog/pens).
