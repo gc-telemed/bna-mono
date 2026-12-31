@@ -157,7 +157,7 @@ A device that hasn't synced can still read the record until it hears of the reda
 
 Because a record never changes, PenLog can do a piece of work on it once and keep the result.
 
-A signature is checked once, when the record comes in. Checked at every read, signatures took about nine tenths of the time. An encrypted record hides what it is about, so an encrypted index remembers which records belong to a patient or a sensor, and the log still opens what it finds and checks for itself. The key of a record has to be on the disk before the record is. Keys are put in the vault a few at a time ahead of need, so most saves wait for the disk once. Signing uses every core. A new device asks for the newest records first and can show them while the older ones arrive.
+A signature is checked once, when the record comes in. Checked at every read, signatures took about nine tenths of the time. An encrypted record hides what it is about, so an encrypted index remembers which records belong to a patient or a sensor, and the log still opens what it finds and checks for itself. In the Rust version the index takes in each record as it is saved, so the first question about a patient doesn't have to wait for it to be built. It also keeps track of the latest version of each thing, and finding that one doesn't mean reading the older ones. The key of a record has to be on the disk before the record is. Keys are put in the vault a few at a time ahead of need, so most saves wait for the disk once. Signing uses every core. A new device asks for the newest records first and can show them while the older ones arrive.
 
 Whatever is kept to make reading fast can be thrown away, and the answer must be the same as a pass over the whole log would give, whatever order the records came in. Tests hold every shortcut to that with random histories on several devices. A shortcut also has to forget when the record does.
 
@@ -199,7 +199,7 @@ To read one thing again, the plain store goes through all its records, so its ti
 
 ![Milliseconds to read everything on one thing the first time, and to open the log again and read one thing, at 3,000 to 100,000 records on log scales, for the plain store and PenLog on SQLite and RocksDB](../../assets/blog/penlog-reads.png)
 
-The first read grows in every store: the plain store goes through its records, and PenLog builds its index then. Once the index is on the disk, opening the log again and reading one thing went from under 30 ms at 3,000 records to about 105 ms at 100,000.
+In these runs the first read grew in every store: the plain store went through its records, and PenLog built its index only when it was first asked. Once the index was on the disk, opening the log again and reading one thing went from under 30 ms at 3,000 records to about 105 ms at 100,000.
 
 ![Milliseconds to save all records 1,000 at a time, and for the first sync of another device, at 3,000 to 100,000 records on log scales, for the plain store and PenLog on SQLite and RocksDB](../../assets/blog/penlog-writes.png)
 
