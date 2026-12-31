@@ -157,25 +157,25 @@ A device that hasn't synced can still read the record until it hears of the reda
 
 Because a record never changes, PenLog can do a piece of work on it once and keep the result.
 
-A signature is checked once, when the record comes in. Checked at every read, signatures took about nine tenths of the time. An encrypted record hides what it is about, so an encrypted index remembers which records belong to a patient or a sensor, and the log still opens what it finds and checks for itself. In the Rust version the index takes in each record as it is saved, so the first question about a patient doesn't have to wait for it to be built. It also keeps track of the latest version of each thing, and finding that one doesn't mean reading the older ones. The key of a record has to be on the disk before the record is. Keys are put in the vault a few at a time ahead of need, so most saves wait for the disk once. Signing uses every core. A new device asks for the newest records first and can show them while the older ones arrive.
+A signature is checked once, when the record comes in. Checked at every read, signatures took about nine tenths of the time. An encrypted record hides what it is about, so an encrypted index remembers which records belong to a patient or a sensor, and the log still opens what it finds and checks for itself. In the Rust version the index takes in each record as it is saved, so the first question about a patient doesn't have to wait for it to be built. A device that has just synced builds the index when it's first asked, or earlier in the background if the app calls `warm`. The index also keeps track of the latest version of each thing, and finding that one doesn't mean reading the older ones. The key of a record has to be on the disk before the record is. Keys are put in the vault a few at a time ahead of need, so most saves wait for the disk once. Signing uses every core. A new device asks for the newest records first and can show them while the older ones arrive.
 
 Whatever is kept to make reading fast can be thrown away, and the answer must be the same as a pass over the whole log would give, whatever order the records came in. Tests hold every shortcut to that with random histories on several devices. A shortcut also has to forget when the record does.
 
 ## How fast it is
 
-The plain store in these tests is the careful version of what most of us would write: a row for each record in an encrypted SQLite file, with the keys in a second one. It signs, seals and checks with the same functions PenLog uses. All times are in milliseconds, with 100,000 records already saved.
+The plain store in these tests is the careful version of what most of us would write: a row for each record in an encrypted SQLite file, with the keys in a second one. It signs, seals and checks with the same functions PenLog uses. The laptop ran version 0.3.0 of the Rust crate, and the phone ran 0.1.0. All times are in milliseconds, with 100,000 records already saved.
 
 | On a laptop | Plain store | PenLog, SQLite | PenLog, RocksDB |
 | --- | ---: | ---: | ---: |
-| Save all, 1,000 at a time | 19,655 | 7,221 | 5,235 |
-| Save one | 1.6 | 0.89 | 0.83 |
-| Read everything on one thing, first time | 4,230 | 1,387 | 1,523 |
-| Read it again | 4,187 | 0.89 | 0.81 |
-| First sync of another device | 15,325 | 2,146 | 1,528 |
-| Sync with nothing new | 1,306 | 0.25 | 0.63 |
-| Redact one | 3.6 | 3.9 | 3.6 |
-| Redact 500 | 116 | 92 | 96 |
-| Open again and read one thing | 4,181 | 104 | 105 |
+| Save all, 1,000 at a time | 21,580 | 8,092 | 5,878 |
+| Save one | 1.6 | 0.85 | 0.88 |
+| Read everything on one thing, first time | 4,246 | 2.0 | 1.9 |
+| Read it again | 4,192 | 0.71 | 0.61 |
+| First sync of another device | 18,660 | 2,363 | 1,434 |
+| Sync with nothing new | 1,300 | 0.26 | 0.66 |
+| Redact one | 3.4 | 4.1 | 4.0 |
+| Redact 500 | 119 | 69 | 66 |
+| Open again and read one thing | 4,181 | 103 | 100 |
 
 | On a Galaxy M16 phone | Plain store | PenLog, SQLite |
 | --- | ---: | ---: |
@@ -189,7 +189,7 @@ The plain store in these tests is the careful version of what most of us would w
 | Redact 500 | 437 | 336 |
 | Open again and read one thing | 23,531 | 442 |
 
-*Measured on 30 December 2026. The laptop's figures are medians of seven runs, and the phone's are the mean of two. The laptop's disk sometimes stalls, which shows most when everything is saved: the plain store took between 19 and 39 seconds, PenLog on SQLite between 7 and 18, and on RocksDB between 5 and 16.*
+*The laptop's figures are from 31 December 2026 and are medians of seven runs. The phone's are from 30 December and are the mean of two. The laptop's disk sometimes stalls, which shows most when everything is saved: the plain store took between 20 and 41 seconds, PenLog on SQLite between 8 and 28, and on RocksDB between 6 and 22.*
 
 The tables are for one size. I also wanted to see how the times grow, so I ran the same program on the laptop with 3,000, 10,000, 30,000 and 100,000 records.
 
@@ -199,11 +199,11 @@ To read one thing again, the plain store goes through all its records, so its ti
 
 ![Milliseconds to read everything on one thing the first time, and to open the log again and read one thing, at 3,000 to 100,000 records on log scales, for the plain store and PenLog on SQLite and RocksDB](../../assets/blog/penlog-reads.png)
 
-In these runs the first read grew in every store: the plain store went through its records, and PenLog built its index only when it was first asked. Once the index was on the disk, opening the log again and reading one thing went from under 30 ms at 3,000 records to about 105 ms at 100,000.
+The first read here is on the device that saved the records. The plain store goes through all of them, while PenLog has its index ready and took about 2 ms at 100,000 records. After a first sync there is no index yet, and building one at that size took 1.3 seconds on SQLite. Opening the log again and reading one thing went from 30 ms or less at 3,000 records to about 100 ms at 100,000.
 
 ![Milliseconds to save all records 1,000 at a time, and for the first sync of another device, at 3,000 to 100,000 records on log scales, for the plain store and PenLog on SQLite and RocksDB](../../assets/blog/penlog-writes.png)
 
-Saving and a first sync touch every record, so all the lines climb. Saving on SQLite took PenLog about a third of the plain store's time at each size. In the first sync the gap widened with the log, from under four times to seven.
+Saving and a first sync touch every record, so all the lines climb. Saving on SQLite took PenLog about a third of the plain store's time at each size. In the first sync the gap widened with the log, from about three times to nearly eight on SQLite.
 
 *The points at 100,000 are the ones in the table. The rest are medians of three runs. Redacting one record took 3 to 4 ms in all the stores at every size, so it has no graph.*
 
@@ -211,21 +211,21 @@ Saving and a first sync touch every record, so all the lines climb. Saving on SQ
 
 *The mean of two runs on the phone at each size.*
 
-On the phone, saving one record takes slightly longer than in the plain store, and at the smaller sizes so does redacting one. The phone's storage answers so quickly that the extra pages PenLog writes for its indexes start to show. On the laptop, redacting one record takes about the same time in both, and PenLog takes a little more room at this size, 125 MB against 115.
+On the phone, saving one record takes slightly longer than in the plain store, and at the smaller sizes so does redacting one. The phone's storage answers so quickly that the extra pages PenLog writes for its indexes start to show. On the laptop, redacting one record takes about the same time in both, and PenLog takes a little less room at this size, 104 MB on SQLite against 115.
 
 I also put the plain store on a server, in Postgres behind PostgREST, and gave PenLog the same Postgres for its log.
 
 | 100,000 records, on a laptop | Plain store, PostgREST | PenLog, Postgres |
 | --- | ---: | ---: |
-| Save all, 1,000 at a time | 10,181 | 5,681 |
-| Save one | 1.6 | 1.2 |
-| Read everything on one thing, first time | 4,579 | 1,527 |
-| Read it again | 4,522 | 2.0 |
-| First sync of another device | 6,164 | 1,880 |
-| Sync with nothing new | 407 | 0.98 |
-| Redact one | 1.2 | 5.7 |
-| Redact 500 | 49 | 149 |
-| Open again and read one thing | 4,544 | 115 |
+| Save all, 1,000 at a time | 9,846 | 6,203 |
+| Save one | 1.3 | 1.0 |
+| Read everything on one thing, first time | 4,448 | 3.2 |
+| Read it again | 4,426 | 2.4 |
+| First sync of another device | 5,953 | 1,876 |
+| Sync with nothing new | 402 | 1.3 |
+| Redact one | 1.3 | 8.2 |
+| Redact 500 | 48 | 113 |
+| Open again and read one thing | 4,333 | 111 |
 
 *Medians of seven runs.*
 
@@ -306,6 +306,6 @@ I am still working on speed too, starting with redaction and with single saves o
 
 ## Try it
 
-The database is [`@cosys/penlog`](https://www.npmjs.com/package/@cosys/penlog) on npm and [JSR](https://jsr.io/@cosys/penlog). To query it, use [`@cosys/prismql`](https://www.npmjs.com/package/@cosys/prismql). The Rust crate is [`cosys-penlog`](https://crates.io/crates/cosys-penlog), which has its own version number and is at 0.1. For something smaller, the `PenLog` in [`@cosys/meta`](https://www.npmjs.com/package/@cosys/meta) holds records in memory. With `@cosys/penlog` loaded, that same class opens a log on disk, and a program can move to it with its records as they are. [Building local-first apps with your agent](/blog/cosyswork) shows how it fits with our other published libraries.
+The database is [`@cosys/penlog`](https://www.npmjs.com/package/@cosys/penlog) on npm and [JSR](https://jsr.io/@cosys/penlog). To query it, use [`@cosys/prismql`](https://www.npmjs.com/package/@cosys/prismql). The Rust crate is [`cosys-penlog`](https://crates.io/crates/cosys-penlog), which has its own version number and is at 0.3. For something smaller, the `PenLog` in [`@cosys/meta`](https://www.npmjs.com/package/@cosys/meta) holds records in memory. With `@cosys/penlog` loaded, that same class opens a log on disk, and a program can move to it with its records as they are. [Building local-first apps with your agent](/blog/cosyswork) shows how it fits with our other published libraries.
 
 The source is in [one public repository](https://github.com/cosys-work/cosys) with the rest of them. If PenLog refuses something it should accept, or gives you an answer you did not expect, please [open an issue](https://github.com/cosys-work/cosys/issues) and say what you ran. The reasoning all of this started from is in [Pens Without Erasers](/blog/pens).
