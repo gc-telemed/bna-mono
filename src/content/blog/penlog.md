@@ -235,13 +235,13 @@ Redaction is quicker in the plain store here, and the two are not doing the same
 
 Not every body is a few fields. An app may want to keep the embedding of a note, a tile of a scan or a stretch of a signal beside the record it belongs to. PenLog packs a long list of numbers as plain bytes before it encrypts the record, and a schema still sees an ordinary list. The same signature covers it, it syncs with everything else, and a redaction closes it with the rest of the record.
 
-I measured this with the TypeScript version on the laptop, in encrypted SQLite files. The question for the vectors was the ten nearest to a new one, for the image a square of 512 by 512 pixels, and for the readings the summary of each hour.
+I measured this with version 1.2.0 of the TypeScript package on the laptop, in encrypted SQLite files. The question for the vectors was the ten nearest to a new one, for the image a square of 512 by 512 pixels, and for the readings the summary of each hour.
 
 | | Numbers alone, MB | On disk, MB | First answer, ms | First answer with copies, ms | Asked again, ms |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 4,000 vectors of 384 numbers | 6.1 | 9.5 | 918 | 121 | 5.0 |
-| 64 image tiles of 256 by 256 | 4.2 | 4.4 | 552 | 76 | 4.1 |
-| 10,000 single readings | 0.2 | 8.1 | 568 | 21 | 4.4 |
+| 4,000 vectors of 384 numbers | 6.1 | 9.5 | 483 | 121 | 4.7 |
+| 64 image tiles of 256 by 256 | 4.2 | 4.4 | 430 | 74 | 3.6 |
+| 10,000 single readings | 0.2 | 8.2 | 521 | 22 | 4.2 |
 
 *Medians of three runs. The first answer is the one after the log is opened again.*
 
