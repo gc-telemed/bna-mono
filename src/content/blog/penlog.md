@@ -8,7 +8,7 @@ A clinic's laptop and a patient's phone both hold the patient's readings. Each i
 
 Most databases make this hard, because a row is a place that gets overwritten. If both devices changed the same place, somebody has to decide whose change survives, and the loser's change is gone. PenLog is the database I have been building so that this question comes up as rarely as possible. You write in pen. A record is added once, signed by whoever wrote it, and never edited. A correction is another record that points at the first. Two devices that meet put their records together, and each ends up with all of them.
 
-PenLog 1.0 is out on npm and JSR, together with 1.0 of PrismQL, the library that asks it questions. Both are open source under Apache 2.0. We will go through why I built the database, write a first program with it, and then look at how fast it is and where I would like to take it.
+PenLog 1.0 is out on npm and JSR, together with 1.0 of PrismQL, the library for querying it. Both are open source under Apache 2.0. We will go through why I built the database, write a first program with it, and then look at how fast it is and where I would like to take it.
 
 ```sh
 npm install @cosys/penlog @cosys/prismql @cosys/crypto zod
@@ -306,6 +306,6 @@ I am still working on speed too, starting with redaction and with single saves o
 
 ## Try it
 
-The database is [`@cosys/penlog`](https://www.npmjs.com/package/@cosys/penlog) on npm and [JSR](https://jsr.io/@cosys/penlog), and the questions are in [`@cosys/prismql`](https://www.npmjs.com/package/@cosys/prismql). The Rust crate is [`cosys-penlog`](https://crates.io/crates/cosys-penlog), which has its own version number and is at 0.1. For something smaller, the `PenLog` in [`@cosys/meta`](https://www.npmjs.com/package/@cosys/meta) holds records in memory. With `@cosys/penlog` loaded, that same class opens a log on disk, and a program can move to it with its records as they are. [Building local-first apps with your agent](/blog/cosyswork) shows how it fits with our other published libraries.
+The database is [`@cosys/penlog`](https://www.npmjs.com/package/@cosys/penlog) on npm and [JSR](https://jsr.io/@cosys/penlog). To query it, use [`@cosys/prismql`](https://www.npmjs.com/package/@cosys/prismql). The Rust crate is [`cosys-penlog`](https://crates.io/crates/cosys-penlog), which has its own version number and is at 0.1. For something smaller, the `PenLog` in [`@cosys/meta`](https://www.npmjs.com/package/@cosys/meta) holds records in memory. With `@cosys/penlog` loaded, that same class opens a log on disk, and a program can move to it with its records as they are. [Building local-first apps with your agent](/blog/cosyswork) shows how it fits with our other published libraries.
 
 The source is in [one public repository](https://github.com/cosys-work/cosys) with the rest of them. If PenLog refuses something it should accept, or gives you an answer you did not expect, please [open an issue](https://github.com/cosys-work/cosys/issues) and say what you ran. The reasoning all of this started from is in [Pens Without Erasers](/blog/pens).
