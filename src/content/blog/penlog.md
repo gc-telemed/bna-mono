@@ -199,7 +199,7 @@ To read one thing again, the plain store goes through all its records, so its ti
 
 ![Milliseconds to read everything on one thing the first time, and to open the log again and read one thing, at 3,000 to 100,000 records on log scales, for the plain store and PenLog on SQLite and RocksDB](../../assets/blog/penlog-reads.png)
 
-The first read here is on the device that saved the records. The plain store goes through all of them, while PenLog has its index ready and took about 2 ms at 100,000 records. After a first sync there is no index yet, and building one at that size took 1.3 seconds on SQLite. Opening the log again and reading one thing went from 30 ms or less at 3,000 records to about 100 ms at 100,000.
+The first read here is on the device that saved the records. The plain store goes through all of them, while PenLog has its index ready and took about 2 ms at 100,000 records. After a first sync there is no index yet. Version 0.3.1 builds one at that size in about 0.3 seconds on SQLite, where 0.3.0 took 1.3. Opening the log again and reading one thing went from 30 ms or less at 3,000 records to about 100 ms at 100,000.
 
 ![Milliseconds to save all records 1,000 at a time, and for the first sync of another device, at 3,000 to 100,000 records on log scales, for the plain store and PenLog on SQLite and RocksDB](../../assets/blog/penlog-writes.png)
 
