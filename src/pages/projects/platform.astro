@@ -6,9 +6,11 @@ import Card from '@/components/Card.astro';
 import FAQ from '@/components/FAQ.astro';
 import CTA from '@/components/CTA.astro';
 import Comparison from '@/components/Comparison.astro';
+import ProjectStory from '@/components/ProjectStory.astro';
+import { platform as project } from '@/data/projects/platform';
 import { SITE, CONTACT, PRODUCTS } from '@/data/site';
 
-const product = PRODUCTS.find((p) => p.slug === '/platform')!;
+const product = PRODUCTS.find((p) => p.slug === '/projects/platform')!;
 const accent = 'text-primary';
 const chip = 'border-primary/30 bg-primary-tint text-ink';
 
@@ -156,6 +158,8 @@ const structuredData = {
       </p>
     </div>
   </Section>
+
+  <ProjectStory project={project} />
 
   <!-- Layers -->
   <Section>

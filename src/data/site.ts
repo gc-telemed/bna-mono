@@ -203,7 +203,7 @@ export const PAPERS = {
   ],
   whitepaper: {
     title: 'The SoMA white paper',
-    href: '/soma#white-paper',
+    href: '/projects/soma#white-paper',
     rest: 'sets out the ideas behind SoMA.',
   },
 } as const;
@@ -299,7 +299,7 @@ export type Product = {
 
 export const PRODUCTS: Product[] = [
   {
-    slug: '/diabetes-app',
+    slug: '/projects/diabetes-app',
     name: 'The Diabetes App',
     shortName: 'Diabetes App',
     audience: 'For people living with diabetes',
@@ -310,7 +310,7 @@ export const PRODUCTS: Product[] = [
     emoji: '🩸',
   },
   {
-    slug: '/clinic-app',
+    slug: '/projects/clinic-app',
     name: 'CoSys Care',
     shortName: 'CoSys Care',
     audience: 'For clinicians and care teams',
@@ -321,7 +321,7 @@ export const PRODUCTS: Product[] = [
     emoji: '🩺',
   },
   {
-    slug: '/soma',
+    slug: '/projects/soma',
     name: 'SoMA',
     shortName: 'SoMA',
     audience: 'For people who post in public',
@@ -332,7 +332,7 @@ export const PRODUCTS: Product[] = [
     emoji: '✍️',
   },
   {
-    slug: '/platform',
+    slug: '/projects/platform',
     name: 'nep.work, the P2P network',
     shortName: 'nep.work',
     audience: 'The network underneath our apps',
@@ -345,10 +345,9 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const NAV = [
-  { label: 'Diabetes App', href: '/diabetes-app' },
-  { label: 'CoSys Care', href: '/clinic-app' },
-  { label: 'SoMA', href: '/soma' },
-  { label: 'Platform', href: '/platform' },
+  // The product pages live under it, and keep it marked.
+  { label: 'Projects', href: '/projects' },
+  { label: 'Papers', href: '/papers' },
   { label: 'Blog', href: '/blog' },
   { label: 'About us', href: '/company' },
   { label: 'Contact', href: '/contact' },

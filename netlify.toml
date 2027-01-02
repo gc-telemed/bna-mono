@@ -26,6 +26,34 @@
   status = 200
   force = true
 
+# /projects is projects.html beside a projects/ folder, the same case as /papers.
+[[redirects]]
+  from = "/projects"
+  to = "/projects.html"
+  status = 200
+  force = true
+
+# The product pages moved under /projects. Links to the old addresses keep working.
+[[redirects]]
+  from = "/diabetes-app"
+  to = "/projects/diabetes-app"
+  status = 301
+
+[[redirects]]
+  from = "/clinic-app"
+  to = "/projects/clinic-app"
+  status = 301
+
+[[redirects]]
+  from = "/soma"
+  to = "/projects/soma"
+  status = 301
+
+[[redirects]]
+  from = "/platform"
+  to = "/projects/platform"
+  status = 301
+
 # Astro emits content-hashed filenames under /_astro, so they can be cached forever.
 [[headers]]
   for = "/_astro/*"

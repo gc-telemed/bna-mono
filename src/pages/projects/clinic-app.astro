@@ -5,9 +5,11 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import Card from '@/components/Card.astro';
 import FAQ from '@/components/FAQ.astro';
 import CTA from '@/components/CTA.astro';
+import ProjectStory from '@/components/ProjectStory.astro';
+import { clinicApp as project } from '@/data/projects/clinic-app';
 import { SITE, PRODUCTS, FORMS } from '@/data/site';
 
-const product = PRODUCTS.find((p) => p.slug === '/clinic-app')!;
+const product = PRODUCTS.find((p) => p.slug === '/projects/clinic-app')!;
 
 const accent = 'text-primary';
 const chip = 'border-primary/30 bg-primary-tint text-ink';
@@ -340,6 +342,8 @@ const th = 'text-primary px-5 py-4 text-xs font-semibold tracking-wider uppercas
     </div>
   </Section>
 
+  <ProjectStory project={project} />
+
   <!-- The day -->
   <Section id="day" class="scroll-mt-20">
     <SectionHeading
@@ -567,7 +571,7 @@ const th = 'text-primary px-5 py-4 text-xs font-semibold tracking-wider uppercas
       ctaLabel="Bring your clinic"
       href={FORMS.clinic}
       secondaryLabel="See the patient side"
-      secondaryHref="/diabetes-app"
+      secondaryHref="/projects/diabetes-app"
     />
   </Section>
 </Base>

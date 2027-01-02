@@ -7,9 +7,11 @@ import CTA from '@/components/CTA.astro';
 import FAQ from '@/components/FAQ.astro';
 import AppPreview from '@/components/AppPreview.astro';
 import Comparison from '@/components/Comparison.astro';
+import ProjectStory from '@/components/ProjectStory.astro';
+import { diabetesApp as project } from '@/data/projects/diabetes-app';
 import { SITE, PRODUCTS, FORMS } from '@/data/site';
 
-const product = PRODUCTS.find((p) => p.slug === '/diabetes-app')!;
+const product = PRODUCTS.find((p) => p.slug === '/projects/diabetes-app')!;
 const accent = 'text-primary';
 const chip = 'border-primary/30 bg-primary-tint text-ink';
 
@@ -289,6 +291,8 @@ const block = 'border-line bg-surface rounded-2xl border p-7';
     </div>
   </Section>
 
+  <ProjectStory project={project} />
+
   <!-- How it works -->
   <Section id="how-it-works" class="!pb-0">
     <div class="bg-surface-muted rounded-3xl px-6 py-14 sm:px-10 lg:px-16 lg:py-20">
@@ -523,7 +527,7 @@ const block = 'border-line bg-surface rounded-2xl border p-7';
       ctaLabel="Join the waitlist"
       href={FORMS.waitlist}
       secondaryLabel="See the clinic side"
-      secondaryHref="/clinic-app"
+      secondaryHref="/projects/clinic-app"
     />
   </Section>
 </Base>

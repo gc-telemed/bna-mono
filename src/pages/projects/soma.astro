@@ -7,6 +7,8 @@ import CTA from '@/components/CTA.astro';
 import SomaPreview from '@/components/SomaPreview.astro';
 import DoiBadge from '@/components/DoiBadge.astro';
 import Citation from '@/components/Citation.astro';
+import ProjectStory from '@/components/ProjectStory.astro';
+import { soma as project } from '@/data/projects/soma';
 import { SITE, PRODUCTS, FORMS, PAPER_SERIES, PUBLICATIONS } from '@/data/site';
 import { scholarlyData } from '@/data/publications';
 
@@ -15,7 +17,7 @@ import { scholarlyData } from '@/data/publications';
 // Left out until the founder decides: the price, the status line, and the link to the
 // operator's vetting standard. Never publish a placeholder for them.
 
-const product = PRODUCTS.find((p) => p.slug === '/soma')!;
+const product = PRODUCTS.find((p) => p.slug === '/projects/soma')!;
 const accent = 'text-primary';
 const chip = 'border-primary/30 bg-primary-tint text-ink';
 
@@ -268,6 +270,8 @@ const block = 'border-line bg-surface rounded-2xl border p-7';
       <SomaPreview screen="composer" />
     </div>
   </Section>
+
+  <ProjectStory project={project} />
 
   <!-- How it works -->
   <Section id="how-it-works" class="scroll-mt-20 !py-0">
