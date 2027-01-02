@@ -13,4 +13,16 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { blog };
+/** One white paper per project, each written so that it gets more technical further down. */
+const whitepapers = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/whitepapers' }),
+  schema: z.object({
+    title: z.string(),
+    /** The project's page, as `slug` in PRODUCTS. */
+    project: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(),
+  }),
+});
+
+export const collections = { blog, whitepapers };

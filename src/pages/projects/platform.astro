@@ -6,9 +6,11 @@ import Card from '@/components/Card.astro';
 import FAQ from '@/components/FAQ.astro';
 import CTA from '@/components/CTA.astro';
 import Comparison from '@/components/Comparison.astro';
+import ProjectStory from '@/components/ProjectStory.astro';
+import { platform as project } from '@/data/projects/platform';
 import { SITE, CONTACT, PRODUCTS } from '@/data/site';
 
-const product = PRODUCTS.find((p) => p.slug === '/platform')!;
+const product = PRODUCTS.find((p) => p.slug === '/projects/platform')!;
 const accent = 'text-primary';
 const chip = 'border-primary/30 bg-primary-tint text-ink';
 
@@ -67,8 +69,8 @@ const layers = [
 const sovereignty = [
   {
     emoji: '🗑️',
-    title: 'Erasure that actually erases',
-    body: 'Ending a share can also ask the other side to erase what it received, and a clinic answers with a receipt. No operator archive keeps a readable copy.',
+    title: 'Ask for erasure, and get a signed answer',
+    body: 'Ending a share can also ask the other side to erase what it received, and it answers with a signed receipt. A receipt is a statement by the other side, and it cannot reach a screenshot or an export.',
   },
   {
     emoji: '📚',
@@ -91,17 +93,17 @@ const faqs = [
   {
     question: 'What does peer-to-peer mean in practice here?',
     answer:
-      'Records move directly between the devices that need them, over encrypted connections the owner has authorised, using iroh, an open-source peer-to-peer library. A relay helps two phones find each other when they cannot connect directly. It passes on sealed traffic and cannot read it.',
+      'Records move directly between the devices that need them, over encrypted connections the owner has authorised, using iroh, an open-source peer-to-peer library. A prelay helps two phones find each other when they cannot connect directly. It passes on sealed traffic and cannot read it.',
   },
   {
     question: 'Is there a server at all?',
     answer:
-      'Yes, three small ones, and none of them can read a record. A relay helps phones connect. A mailbox holds sealed envelopes for a phone that is offline, until it collects them. And a wake-up service tells a phone that something is waiting, with a message that leaves out the reading, any name and even who sent it.',
+      'The design has three small ones, and none of them can read a record. They are not running for the public yet. A prelay helps phones connect. A mailbox holds sealed envelopes for a phone that is offline, until it collects them. And a wake-up service tells a phone that something is waiting, with a message that leaves out the reading, any name and even who sent it.',
   },
   {
     question: 'How will a clinic get my history?',
     answer:
-      'With CoSys Care: you scan your clinic’s QR code and choose to share. Your history travels over the encrypted connection, and the clinic keeps what you shared, sealed under its own key.',
+      'When pairing with clinics opens, you will scan your clinic’s QR code and choose to share. Your history will travel over the encrypted connection, and the clinic will keep what you shared, sealed under its own key.',
   },
   {
     question: 'What happens if I lose my phone?',
@@ -149,13 +151,16 @@ const structuredData = {
         <span class={accent}>read your record</span>
       </h1>
       <p class="text-ink-muted mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty">
-        Both apps run on nep.work, our peer-to-peer network. Records move directly between the
-        devices that need them, over connections their owner granted. When a device is offline, the
-        update waits in a mailbox as a sealed envelope. We could not hand over a database of patient
-        histories if we wanted to, because we do not have one.
+        We are building our apps on a peer-to-peer network. Records will move directly between the
+        devices that need them, over connections their owner granted, and wait in a mailbox as a
+        sealed envelope when a device is offline. The libraries are published and open source. The
+        network opens together with sharing in our apps. We could not hand over a database of
+        patient histories if we wanted to, because we do not have one.
       </p>
     </div>
   </Section>
+
+  <ProjectStory project={project} />
 
   <!-- Layers -->
   <Section>
@@ -190,7 +195,7 @@ const structuredData = {
             <a
               href="https://github.com/n0-computer/iroh"
               class="text-primary font-medium underline-offset-2 hover:underline">iroh</a
-            >, an open-source peer-to-peer library, with a relay for when they can&rsquo;t reach
+            >, an open-source peer-to-peer library, with a prelay for when they can&rsquo;t reach
             each other.
           </p>
           <p>
@@ -226,7 +231,7 @@ const structuredData = {
             },
             {
               emoji: '🔁',
-              title: 'Relay',
+              title: 'Prelay',
               body: 'Helps two phones connect. Passes on traffic it cannot read.',
             },
           ].map((item) => <Card {...item} />)

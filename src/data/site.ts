@@ -96,18 +96,19 @@ export const PUBLICATIONS = {
     title: 'What Absence Costs',
     authors: [{ family: 'Karna', given: 'Risav', orcid: '0009-0005-6682-9473' }],
     year: 2026,
-    date: '2026-11-26',
+    date: '2026-12-08',
     kind: 'Preprint',
+    version: '2',
     publisher: 'Zenodo',
-    doi: '10.5281/zenodo.24566902',
+    doi: '10.5281/zenodo.24978085',
     license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
     bibtex: `@misc{karna2026absence,
   author       = {Karna, Risav},
   title        = {{What Absence Costs}},
   year         = {2026},
-  howpublished = {Preprint, Zenodo},
-  doi          = {10.5281/zenodo.24566902},
-  url          = {https://doi.org/10.5281/zenodo.24566902}
+  howpublished = {Preprint, Zenodo, version 2},
+  doi          = {10.5281/zenodo.24978085},
+  url          = {https://doi.org/10.5281/zenodo.24978085}
 }`,
   },
   absenceProofs: {
@@ -168,10 +169,10 @@ export const PAPER_SERIES = [
     shortTitle: 'What Absence Costs',
     subtitle: null,
     affiliation: 'CoSys Work Pvt. Ltd.',
-    pdf: { pages: 19, size: '162 KB' },
+    pdf: { pages: 21, size: '169 KB' },
     // The line under each heading in How to cite.
     citeNotes: {
-      paper: 'Preprint. Free to share and adapt under CC BY 4.0.',
+      paper: 'Preprint, version 2. Free to share and adapt under CC BY 4.0.',
       proofs: 'Release proofs-v1.1.0 of our open-source libraries, under Apache 2.0.',
     },
     summary:
@@ -203,13 +204,13 @@ export const PAPERS = {
   ],
   whitepaper: {
     title: 'The SoMA white paper',
-    href: '/soma#white-paper',
+    href: '/projects/soma#white-paper',
     rest: 'sets out the ideas behind SoMA.',
   },
 } as const;
 
 /**
- * The company's three names. The homepage band introduces them, each linking down to its
+ * The company's two names. The homepage band introduces them, each linking down to its
  * own section, and the About us page and footer repeat them.
  */
 export const NAMES = [
@@ -222,20 +223,11 @@ export const NAMES = [
     href: '/#collaborative-systems',
   },
   {
-    name: 'nep.work',
-    line: 'The peer-to-peer network, also called nepwork',
-    intro:
-      'The network our systems run on. Phones, laptops, office boxes and community servers pass sealed records directly to each other. Relays carry what they cannot read, and anyone can run one.',
-    example:
-      'A patient’s phone reaches a clinic’s computer across Nepal with nothing in the middle that can read the record.',
-    href: '/#peer-to-peer',
-  },
-  {
     name: 'coplanetary.work',
     line: 'Systems for many places at once',
     intro:
       'Systems built for distance and delay. Every copy is signed, can wait, and catches up with the others within known sync times: across town, across a country when the power goes out, and one day across planets. Eventually consistent social media is the first.',
-    example: 'SoMA: write once on your phone, publish to every network, keep proof it’s yours.',
+    example: 'SoMA: write once on your own device, publish from there, keep proof it’s yours.',
     href: '/#beyond-earth',
   },
 ] as const;
@@ -299,56 +291,55 @@ export type Product = {
 
 export const PRODUCTS: Product[] = [
   {
-    slug: '/diabetes-app',
+    slug: '/projects/diabetes-app',
     name: 'The Diabetes App',
     shortName: 'Diabetes App',
     audience: 'For people living with diabetes',
     blurb:
-      'Photograph your glucometer and lab reports, follow the plan your doctor gave you, and choose who in your family sees what. It works with no signal.',
+      'Keep your readings with a photo of the meter, follow the plan your doctor gave you, and take a summary to your next visit. It works with no signal.',
     summary:
-      'An offline-first diabetes companion, in closed pilot, free forever. Photograph your glucometer and lab reports; the number is read on your phone and you confirm it. Also called tda by cosys.',
+      'An offline-first diabetes companion, in closed pilot, free forever. Keep readings with a photo of the meter, check values from a lab report, and follow your doctor’s plan. Also called tda by cosys.',
     emoji: '🩸',
   },
   {
-    slug: '/clinic-app',
+    slug: '/projects/clinic-app',
     name: 'CoSys Care',
     shortName: 'CoSys Care',
     audience: 'For clinicians and care teams',
     blurb:
-      'The desk app for your clinic. A patient’s last month is on your screen before they sit down, and the plan you sign goes home on their phone and on paper.',
+      'The desk app for your clinic. Built so that a patient’s last month is on your screen before they sit down, and the plan you sign goes home with them.',
     summary:
-      'CoSys Care, the desk app for clinics: the history a patient chooses to share is on screen before the consultation, and plans, prescriptions and lab results the clinician signs reach the patient’s phone and print for the desk.',
+      'CoSys Care, the desk app for clinics, in testing: signed plans, prescriptions and lab results that print at the desk, and a link to the patient’s own phone that opens after a trial in a clinic.',
     emoji: '🩺',
   },
   {
-    slug: '/soma',
+    slug: '/projects/soma',
     name: 'SoMA',
     shortName: 'SoMA',
     audience: 'For people who post in public',
     blurb:
-      'Write once on your phone, post to every network, and keep proof that the words are yours. Anonymous by default, and joined by invitation.',
+      'Write on your own device, publish from there, and keep proof that the words are yours. Anonymous by default, and vouched for by people.',
     summary:
-      'SoMA: write a post on your own phone and publish it to Nostr, the Fediverse, Bluesky and the apps you already use. Every version is signed and timestamped. Anonymous by default, and joined by invitation.',
+      'SoMA: write a post on your own device and publish it to Nostr and the apps you already use, with bridges to the Fediverse and Bluesky in testing. Every version is signed. Anonymous by default, and vouched for by people.',
     emoji: '✍️',
   },
   {
-    slug: '/platform',
-    name: 'nep.work, the P2P network',
-    shortName: 'nep.work',
-    audience: 'The network underneath our apps',
+    slug: '/projects/platform',
+    name: 'The peer-to-peer platform',
+    shortName: 'Platform',
+    audience: 'For developers and the curious',
     blurb:
-      'nep.work, a peer-to-peer network that moves records directly between the devices that need them. Anything it stores on the way is sealed, and we cannot read it.',
+      'A peer-to-peer network that moves records directly between the devices that need them. Anything it stores on the way is sealed, and we cannot read it.',
     summary:
-      'nep.work, the peer-to-peer network underneath our apps: device-to-device sync over iroh, a mailbox that holds only sealed envelopes, and verified clinic nodes.',
+      'The peer-to-peer network we are building our apps on: device-to-device sync over iroh, a mailbox that holds only sealed envelopes, and verified clinic nodes.',
     emoji: '🕸️',
   },
 ];
 
 export const NAV = [
-  { label: 'Diabetes App', href: '/diabetes-app' },
-  { label: 'CoSys Care', href: '/clinic-app' },
-  { label: 'SoMA', href: '/soma' },
-  { label: 'Platform', href: '/platform' },
+  // The product pages live under it, and keep it marked.
+  { label: 'Projects', href: '/projects' },
+  { label: 'Papers', href: '/papers' },
   { label: 'Blog', href: '/blog' },
   { label: 'About us', href: '/company' },
   { label: 'Contact', href: '/contact' },

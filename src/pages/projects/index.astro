@@ -1,0 +1,101 @@
+---
+/** Every project in one grid. Each card leads to the project's page, its tour and its white paper. */
+import Base from '@/layouts/Base.astro';
+import Section from '@/components/Section.astro';
+import { PROJECTS } from '@/data/projects';
+import { PRODUCTS, SITE } from '@/data/site';
+
+// needs_review: Nepali version of this page, reviewed by a native speaker.
+const page = {
+  description:
+    'What we build: an app for people with diabetes, a desk for their clinics, a place to post under your own key, and the peer-to-peer platform under them.',
+  eyebrow: 'Projects',
+  title: 'What we build,',
+  accentTitle: 'and how to try it',
+  lede: 'Start with the plain words, play a story, and read the white paper if you want to know how it works.',
+  open: 'See what it does',
+  tour: 'Play the tour',
+  paper: 'White paper',
+};
+
+const cards = PRODUCTS.map((product) => ({
+  ...product,
+  project: PROJECTS.find((p) => p.slug === product.slug)!,
+}));
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: PRODUCTS.map(({ name, slug }, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    url: `${SITE.url}${slug}`,
+  })),
+};
+const small = 'text-ink hover:text-primary text-sm font-semibold underline underline-offset-4';
+---
+
+<Base
+  title="Projects"
+  description={page.description}
+  path="/projects"
+  structuredData={structuredData}
+>
+  <Section class="!pt-14 lg:!pt-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="text-ink-muted inline-block text-xs font-semibold tracking-[0.22em] uppercase">
+        {page.eyebrow}
+      </span>
+      <h1
+        class="text-ink mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:leading-tight"
+      >
+        {page.title}{' '}<br class="hidden sm:block" />
+        <span class="text-primary">{page.accentTitle}</span>
+      </h1>
+      <p class="text-ink-muted mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty">
+        {page.lede}
+      </p>
+    </div>
+    <ul class="mt-12 grid gap-6 md:grid-cols-2">
+      {
+        cards.map(({ name, slug, emoji, audience, summary, project }) => (
+          <li class="lift border-line bg-surface flex flex-col rounded-3xl border p-7 sm:p-9">
+            <p class="flex items-center gap-3">
+              <span class="text-3xl" aria-hidden="true">
+                {emoji}
+              </span>
+              <span class="text-ink-muted text-xs font-semibold tracking-wider uppercase">
+                {audience}
+              </span>
+            </p>
+            <h2 class="text-ink mt-4 text-2xl font-bold text-balance">{name}</h2>
+            <p class="text-ink-muted mt-3 leading-relaxed text-pretty">{summary}</p>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {project.scenarios.map((story) => (
+                <li class="border-line text-ink-muted rounded-full border px-3 py-1 text-xs">
+                  {story.title}
+                </li>
+              ))}
+            </ul>
+            <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-7">
+              <a
+                href={slug}
+                aria-label={`${page.open}: ${name}`}
+                class="bg-primary text-on-fill hover:bg-primary-pressed rounded-lg px-5 py-2.5 text-sm font-semibold transition"
+              >
+                {page.open}
+              </a>
+              <a href={`${slug}#tour`} aria-label={`${page.tour}: ${name}`} class={small}>
+                {page.tour}
+              </a>
+              <a href={project.paper} aria-label={`${page.paper}: ${name}`} class={small}>
+                {page.paper}
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+</Base>

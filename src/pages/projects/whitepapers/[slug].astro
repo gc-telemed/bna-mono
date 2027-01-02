@@ -1,0 +1,130 @@
+---
+/**
+ * A project's white paper. It is written in levels, from plain words down to the formal model, so
+ * a reader can stop wherever it gets deeper than they need. The levels are its `##` headings.
+ */
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Section from '@/components/Section.astro';
+import { SITE, PRODUCTS } from '@/data/site';
+import '@/styles/essay.css';
+
+export async function getStaticPaths() {
+  return (await getCollection('whitepapers')).map((paper) => ({
+    params: { slug: paper.id },
+    props: { paper },
+  }));
+}
+
+const { paper } = Astro.props;
+const { title, summary, project, date } = paper.data;
+const { Content, headings } = await render(paper);
+const product = PRODUCTS.find((p) => p.slug === project)!;
+const levels = headings.filter((h) => h.depth === 2);
+
+// needs_review: Nepali version, reviewed by a native speaker.
+const words = {
+  eyebrow: 'White paper',
+  contents: 'It gets deeper as you go',
+  hint: 'Stop wherever you have what you came for.',
+  back: 'Back to',
+  updated: 'Last updated',
+};
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description: summary,
+  dateModified: date.toISOString(),
+  url: `${SITE.url}/projects/whitepapers/${paper.id}`,
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+
+<Base
+  title={title}
+  description={summary}
+  path={`/projects/whitepapers/${paper.id}`}
+  structuredData={structuredData}
+>
+  <Section class="!pt-14 lg:!pt-20">
+    <div class="mx-auto max-w-3xl lg:mx-0 lg:ml-[19rem]">
+      <p class="text-ink-muted text-xs font-semibold tracking-[0.22em] uppercase">
+        <a href={project} class="hover:text-primary transition">{product.name}</a>
+        <span aria-hidden="true"> / </span>{words.eyebrow}
+      </p>
+      <h1
+        class="text-ink mt-5 text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl lg:leading-tight"
+      >
+        {title}
+      </h1>
+      <p class="text-ink-muted mt-5 text-lg leading-relaxed text-pretty">{summary}</p>
+      <p class="text-ink-muted mt-3 text-sm">
+        {words.updated}{' '}
+        <time datetime={date.toISOString()}>
+          {date.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}
+        </time>
+      </p>
+    </div>
+    <div class="mt-10 lg:grid lg:grid-cols-[16rem_minmax(0,48rem)] lg:gap-12">
+      <nav
+        aria-label={words.contents}
+        class="border-line bg-surface mx-auto mb-10 max-w-3xl self-start rounded-2xl border p-5 lg:sticky lg:top-24 lg:mx-0 lg:mb-0"
+      >
+        <p class="text-ink text-sm font-bold">{words.contents}</p>
+        <p class="text-ink-muted mt-1 text-xs">{words.hint}</p>
+        <ol class="mt-4 grid gap-1 text-sm">
+          {
+            levels.map(({ slug, text }, i) => (
+              <li>
+                <a
+                  href={`#${slug}`}
+                  class="paper-level text-ink hover:bg-surface-muted flex items-center gap-3 rounded-lg px-2 py-1.5 transition"
+                >
+                  <span
+                    class="bg-primary w-1 flex-none rounded-full"
+                    style={`height: ${0.5 + i * 0.28}rem`}
+                    aria-hidden="true"
+                  />
+                  {text}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <article class="essay paper mx-auto w-full max-w-3xl min-w-0 lg:mx-0">
+        <Content />
+        <p class="border-line border-t pt-6 text-base">
+          <a href={project}>{words.back} {product.name}</a>
+        </p>
+      </article>
+    </div>
+  </Section>
+</Base>
+
+<style is:global>
+  .paper > h2:not(:first-child) {
+    border-top: 1px solid var(--p-border);
+    padding-top: 1.75em;
+  }
+  .paper-level[aria-current] {
+    background: var(--p-surface-muted);
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  // Marks the level being read, as the last heading above the upper third of the screen.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.paper-level')];
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  const mark = () => {
+    const here = heads.findLastIndex((h) => h && h.getBoundingClientRect().top < innerHeight / 3);
+    links.forEach((a, i) => {
+      if (i === here) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>

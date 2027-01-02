@@ -7,6 +7,8 @@ import CTA from '@/components/CTA.astro';
 import SomaPreview from '@/components/SomaPreview.astro';
 import DoiBadge from '@/components/DoiBadge.astro';
 import Citation from '@/components/Citation.astro';
+import ProjectStory from '@/components/ProjectStory.astro';
+import { soma as project } from '@/data/projects/soma';
 import { SITE, PRODUCTS, FORMS, PAPER_SERIES, PUBLICATIONS } from '@/data/site';
 import { scholarlyData } from '@/data/publications';
 
@@ -15,43 +17,44 @@ import { scholarlyData } from '@/data/publications';
 // Left out until the founder decides: the price, the status line, and the link to the
 // operator's vetting standard. Never publish a placeholder for them.
 
-const product = PRODUCTS.find((p) => p.slug === '/soma')!;
+const product = PRODUCTS.find((p) => p.slug === '/projects/soma')!;
 const accent = 'text-primary';
 const chip = 'border-primary/30 bg-primary-tint text-ink';
 
 const hero = {
   title: 'Write once. Post everywhere.',
   accentTitle: 'Keep the proof.',
-  body: 'SoMA lets you write a post on your own phone and publish it to Nostr, Mastodon and the rest of the Fediverse, Bluesky, and the apps you already use. Every version is signed and timestamped, so you can always show the words are yours. You post under a name you choose, and your posts stay with you.',
+  body: 'SoMA lets you write a post on your own device and publish it to Nostr and the apps you already use. Bridges to Mastodon and Bluesky are in testing. Every version is signed, so you can always show the words are yours. You post under a name you choose, and your posts stay with you.',
   primary: 'Ask for an invitation',
   secondary: 'How it works',
-  smallPrint: 'By invitation. Anonymous by default. Separate from our health apps.',
+  smallPrint: 'By invitation. Anonymous and vouched for. Separate from our health apps.',
 };
 
 const steps = [
   {
     step: '01',
     title: 'Write once',
-    body: 'Write on your phone and add photos, sound, PDFs or video clips of up to two minutes. The post is signed on your phone before it goes anywhere, and drafts follow you to your other devices.',
+    body: 'Write on your phone and add photos, sound, PDFs or video clips of up to two minutes. The post is signed on your phone before it goes anywhere.',
   },
   {
     step: '02',
     title: 'Post everywhere',
-    body: 'SoMA shapes the post for each network. Nostr gets it straight from your phone, and Mastodon and Bluesky get it through bridges. For apps like Instagram, X or LinkedIn, your phone’s share sheet opens them with the post ready to go.',
+    body: 'Nostr gets the post straight from your phone. For apps like Instagram, X or LinkedIn, your phone’s share sheet opens them with your words ready. Mastodon and Bluesky will get it through bridges, which are in testing.',
   },
   {
     step: '03',
     title: 'Keep the proof',
-    body: 'Every edit is a new signed version of the same post. The final version is timestamped with OpenTimestamps, which anchors it in Bitcoin within a few hours. You don’t need a wallet or any coins. Share the post back from another app and SoMA keeps the link to that copy, private unless you choose to publish it.',
+    body: 'Every edit is a new signed version of the same post. The latest version is timestamped with OpenTimestamps, which usually anchors it in Bitcoin within a few hours. You don’t need a wallet or any coins. Share the post back from another app and SoMA keeps the link to that copy, private unless you choose to publish it.',
   },
 ];
 
 const safety = {
-  eyebrow: 'Anonymous and safe',
+  eyebrow: 'Anonymous and vouched for',
   title: 'Anonymous by default,',
   accentTitle: 'safe by design',
   body: [
     'Your account starts as a fresh key with a generated name. We never ask for a phone number, an email or your legal name. You can keep separate personas that nobody can link unless you do, and photos lose their location and camera details before they leave your phone.',
+    'Anonymous and vouched for can go together. People vouch for the keys they know, and SoMA is designed around zero-knowledge proofs, which let you show that someone trusted vouched for you without saying who it was. That part is not in the app yet. We have a prototype, and it needs an outside review first.',
     'Anonymous doesn’t mean anything goes. You join by invitation from an operator who vets new members, so your pseudonym answers to a community without being tied to your identity. Every post has report, block and mute, and reports go to the operator’s moderators. Private messages reach only people who follow you back, or people in your circles. There is no random chat.',
   ],
 };
@@ -60,28 +63,28 @@ const networks = {
   eyebrow: 'Where your posts go',
   title: 'One post,',
   accentTitle: 'every network',
-  lede: 'Nostr is an open network where your identity is a key you hold. The Fediverse is thousands of independent servers that talk to each other, Mastodon being the best known. Bluesky is an open network built on the AT Protocol. SoMA reaches all of them, and the apps you already use.',
-  caption: 'How a SoMA post reaches each network, and where the replies go',
+  lede: 'Nostr is an open network where your identity is a key you hold. The Fediverse is thousands of independent servers that talk to each other, Mastodon being the best known. Bluesky is an open network built on the AT Protocol. SoMA reaches Nostr today. The bridges to the other two are in testing.',
+  caption: 'How a SoMA post reaches each network, and what comes back',
   columns: { network: 'Network', how: 'How your post gets there', replies: 'Replies' },
   rows: [
     {
       network: 'Nostr',
       how: 'Straight from your phone to your relays',
-      replies: 'Come back to SoMA',
+      replies: 'From people you follow',
     },
     {
       network: 'Mastodon and the Fediverse',
-      how: 'Through a bridge your operator runs; videos through PeerTube',
-      replies: 'Come back to SoMA',
+      how: 'In testing: through a bridge your operator runs',
+      replies: 'Comments on your articles, when the bridge opens',
     },
     {
       network: 'Bluesky',
-      how: 'Through a bridge your operator runs',
-      replies: 'Come back to SoMA',
+      how: 'In testing: through a bridge your operator runs',
+      replies: 'Comments on your articles, when the bridge opens',
     },
     {
       network: 'Instagram, X, LinkedIn and others',
-      how: 'Your phone’s share sheet opens the app with the post ready',
+      how: 'Your phone’s share sheet opens the app with your words ready',
       replies: 'Share the link back to SoMA; it stays private unless you publish it',
     },
   ],
@@ -90,23 +93,23 @@ const networks = {
 const yours = [
   {
     title: 'Your circles',
-    body: 'Share with a family, a club or a team as a circle. Circle posts are sealed so only members can read them, and they pass from phone to phone with no server in the middle. When someone leaves, the circle gets a new key, so they can’t read what comes next.',
+    body: 'Share with a family, a club or a team as a circle. Circle posts are sealed so only members can read them, and they travel through a prelay that cannot read them. When someone leaves, the circle gets a new key, so they can’t read what comes next.',
   },
   {
     title: 'Works with no signal',
-    body: 'Write, read and edit offline. SoMA catches up as soon as you’re connected, and shows when each post last synced.',
+    body: 'Write, read and edit offline. SoMA catches up as soon as you’re connected, and shows when your feed last synced.',
   },
   {
     title: 'Photos, sound, PDFs and video',
-    body: 'Post photos, sound, PDFs, maps and data files, and video clips of up to two minutes in playlists. Only open, safe file types are allowed, and nothing plays until you tap it.',
+    body: 'Post photos, sound, PDFs, and video clips of up to two minutes. Only open, safe file types are allowed, and nothing plays until you tap it.',
   },
   {
     title: 'Your posts stay yours',
-    body: 'Your posts live on your phone and your own relays first, and every network’s copy links back to the signed original. Take everything with you whenever you like, or delete your account from inside the app. The app tells you plainly that copies other people kept may remain.',
+    body: 'Your posts live on your phone and your own relays first, and they carry your signature wherever they go. Back up your keys whenever you like, or delete your account from inside the app. The app tells you plainly that copies other people kept may remain.',
   },
   {
     title: 'Plugins in plain sight',
-    body: 'Extras, such as viewers for new file types, come built into the app and are listed in Settings with what each can read and write. Nothing is downloaded behind your back.',
+    body: 'Extras, such as viewers for new file types, come built into the app and are listed in Settings with what each can read and write. A post can also carry a small program, such as a calculator or a quiz, which runs only when you open it, in a sandbox with no access to your files or the network.',
   },
 ];
 
@@ -166,17 +169,21 @@ const paper = {
 
 // No price row until the founder sets a price.
 const facts = [
-  { term: 'Where it runs', detail: 'iPhone, Android, desktop and the web' },
+  {
+    term: 'Where it runs',
+    detail:
+      'Test builds on computers and Android. iPhone is in progress, and the web version is for reading.',
+  },
   {
     term: 'Joining',
     detail:
-      'By invitation from an operator. The first operator runs on nep.work, and any community can run its own.',
+      'By invitation from an operator, when it opens. Any community will be able to run its own.',
   },
   { term: 'Languages', detail: 'English and Nepali' },
   { term: 'Internet', detail: 'Not needed to write or read. Posts go out when you’re connected.' },
   {
     term: 'Your keys',
-    detail: 'Kept in your phone’s secure keychain, or in a signer app you choose',
+    detail: 'Kept in your device’s secure keychain',
   },
   { term: 'Open source', detail: 'The libraries it runs on are open under Apache-2.0' },
 ];
@@ -202,7 +209,7 @@ const structuredData = {
       '@type': 'SoftwareApplication',
       name: product.name,
       applicationCategory: 'SocialNetworkingApplication',
-      operatingSystem: 'iOS, Android, desktop, web',
+      operatingSystem: 'Android, desktop',
       description: product.summary,
       url: `${SITE.url}${product.slug}`,
       publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
@@ -268,6 +275,8 @@ const block = 'border-line bg-surface rounded-2xl border p-7';
       <SomaPreview screen="composer" />
     </div>
   </Section>
+
+  <ProjectStory project={project} />
 
   <!-- How it works -->
   <Section id="how-it-works" class="scroll-mt-20 !py-0">

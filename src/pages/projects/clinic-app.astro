@@ -5,9 +5,11 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import Card from '@/components/Card.astro';
 import FAQ from '@/components/FAQ.astro';
 import CTA from '@/components/CTA.astro';
+import ProjectStory from '@/components/ProjectStory.astro';
+import { clinicApp as project } from '@/data/projects/clinic-app';
 import { SITE, PRODUCTS, FORMS } from '@/data/site';
 
-const product = PRODUCTS.find((p) => p.slug === '/clinic-app')!;
+const product = PRODUCTS.find((p) => p.slug === '/projects/clinic-app')!;
 
 const accent = 'text-primary';
 const chip = 'border-primary/30 bg-primary-tint text-ink';
@@ -223,7 +225,7 @@ const runs = [
   {
     emoji: '🏠',
     title: 'On your own network',
-    body: 'A clinic’s desks find each other and sync among themselves, with no server and no internet needed.',
+    body: 'A clinic’s desks are designed to find each other and sync among themselves, with no server and no internet needed.',
   },
   {
     emoji: '🖥️',
@@ -312,9 +314,9 @@ const th = 'text-primary px-5 py-4 text-xs font-semibold tracking-wider uppercas
         <span class={accent}>on the patient</span>
       </h1>
       <p class="text-ink-muted mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty">
-        {product.name} is your clinic&rsquo;s desk app. Your patient&rsquo;s phone and your desk share
-        one record, which the patient holds. Their last month is on your screen before they sit down,
-        and a plan you sign goes home on their phone and on paper.
+        {product.name} is your clinic&rsquo;s desk app. It is built so that a patient&rsquo;s last month
+        is on your screen before they sit down, and a plan you sign goes home with them on paper and on
+        their phone.
       </p>
       <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
         <a href={FORMS.clinic} class={primary}>
@@ -335,10 +337,13 @@ const th = 'text-primary px-5 py-4 text-xs font-semibold tracking-wider uppercas
         <a href="#follow" class={secondary}>Follow a day at the clinic</a>
       </div>
       <p class="text-ink-muted mt-5 text-sm">
-        Runs on Windows computers at the clinic, and works over the clinic&rsquo;s own network.
+        In testing on Windows computers. Not released yet, and pairing with patients&rsquo; phones
+        opens after a supervised trial in a clinic.
       </p>
     </div>
   </Section>
+
+  <ProjectStory project={project} />
 
   <!-- The day -->
   <Section id="day" class="scroll-mt-20">
@@ -567,7 +572,7 @@ const th = 'text-primary px-5 py-4 text-xs font-semibold tracking-wider uppercas
       ctaLabel="Bring your clinic"
       href={FORMS.clinic}
       secondaryLabel="See the patient side"
-      secondaryHref="/diabetes-app"
+      secondaryHref="/projects/diabetes-app"
     />
   </Section>
 </Base>

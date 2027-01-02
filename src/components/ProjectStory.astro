@@ -1,0 +1,165 @@
+---
+/** The start every project page shares: the project in plain words, its use cases, and the tour. */
+import Section from '@/components/Section.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Tour from '@/components/Tour.astro';
+import type { Project } from '@/data/projects/types';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { intro, scenarios } = project;
+
+// needs_review: Nepali version of these lines, reviewed by a native speaker.
+const words = {
+  stands: 'Where it stands',
+  open: 'In our test builds',
+  built: 'Built, not open yet',
+  nav: 'On this page',
+  links: [
+    { label: 'In plain words', href: '#in-plain-words' },
+    { label: 'Use cases', href: '#use-cases' },
+    { label: 'Tour', href: '#tour' },
+  ],
+  paper: 'White paper',
+  is: 'What it does',
+  isNot: 'What it does not do',
+  useCases: { eyebrow: 'Use cases', title: 'What it looks like', accent: 'in someone’s day' },
+  invented: 'The people in these stories are invented.',
+  before: 'Before',
+  happens: 'What happens',
+  after: 'What changes',
+  play: 'Play this story',
+  tour: {
+    eyebrow: 'Interactive tour',
+    title: 'Try it yourself,',
+    accent: 'one tap at a time',
+    lede: 'Pick a story and tap the outlined part of each screen to go on.',
+  },
+};
+---
+
+<nav aria-label={words.nav} class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <ul class="border-line flex flex-wrap justify-center gap-x-6 gap-y-2 border-y py-3 text-sm">
+    {
+      [...words.links, { label: words.paper, href: project.paper }].map(({ label, href }) => (
+        <li>
+          <a href={href} class="text-ink hover:text-primary font-semibold transition">
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<Section id="in-plain-words" class="scroll-mt-20">
+  <SectionHeading eyebrow="In plain words" title={intro.title} accentTitle={intro.accent} />
+  <div class="text-ink-muted mx-auto mt-8 max-w-3xl space-y-4 text-lg leading-relaxed text-pretty">
+    {intro.body.map((line) => <p>{line}</p>)}
+  </div>
+  <p
+    class="border-primary/30 bg-primary-tint text-ink mx-auto mt-8 max-w-3xl rounded-2xl border px-5 py-4 text-sm leading-relaxed"
+  >
+    <span class="font-semibold">{words.stands}.</span>{' '}
+    {project.stands}
+  </p>
+  <div class="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
+    {
+      [
+        { title: words.is, lines: intro.is, mark: 'm5 13 4 4L19 7' },
+        { title: words.isNot, lines: intro.isNot, mark: 'M7 12h10' },
+      ].map(({ title, lines, mark }) => (
+        <div class="border-line bg-surface rounded-2xl border p-6">
+          <h3 class="text-ink font-bold">{title}</h3>
+          <ul class="mt-4 grid gap-3 text-sm leading-relaxed">
+            {lines.map((line) => (
+              <li class="flex items-start gap-3">
+                <svg
+                  class="text-primary mt-0.5 h-5 w-5 flex-shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={mark} />
+                </svg>
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<Section id="use-cases" class="scroll-mt-20 !pt-0">
+  <SectionHeading
+    eyebrow={words.useCases.eyebrow}
+    title={words.useCases.title}
+    accentTitle={words.useCases.accent}
+    lede={words.invented}
+  />
+  <div class="mt-12 grid gap-5 lg:grid-cols-3">
+    {
+      scenarios.map((story) => (
+        <article class="reveal border-line bg-surface flex flex-col rounded-2xl border p-6">
+          <p class="text-ink-muted text-xs font-semibold tracking-wider uppercase">{story.who}</p>
+          <h3 class="text-ink mt-2 text-xl font-bold text-balance">{story.title}</h3>
+          <p class="mt-3">
+            <span
+              class:list={[
+                'text-ink inline-block rounded-full border px-3 py-1 text-xs font-semibold',
+                story.status.open
+                  ? 'border-primary bg-primary-tint'
+                  : 'border-line-strong border-dashed',
+              ]}
+            >
+              {story.status.open ? words.open : words.built}
+            </span>
+          </p>
+          <p class="text-ink-muted mt-2 text-sm">{story.status.line}</p>
+          <div class="mt-4 space-y-4 text-sm leading-relaxed">
+            <p>
+              <span class="text-ink font-semibold">{words.before}.</span> {story.before}
+            </p>
+            <div>
+              <p class="text-ink font-semibold">{words.happens}.</p>
+              <ol class="mt-2 list-decimal space-y-1.5 pl-5">
+                {story.happens.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ol>
+            </div>
+            <p>
+              <span class="text-ink font-semibold">{words.after}.</span> {story.after}
+            </p>
+          </div>
+          <a
+            href={`#story-${story.id}`}
+            class="text-primary mt-auto pt-5 text-sm font-semibold underline-offset-2 hover:underline"
+          >
+            {words.play} <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</Section>
+
+<Section id="tour" class="scroll-mt-20 !pt-0">
+  <SectionHeading
+    eyebrow={words.tour.eyebrow}
+    title={words.tour.title}
+    accentTitle={words.tour.accent}
+    lede={words.tour.lede}
+  />
+  <div class="mt-10">
+    <Tour scenarios={scenarios} note={project.tourNote} />
+  </div>
+</Section>

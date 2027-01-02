@@ -2,13 +2,15 @@
 
 Marketing site for **cosys.work** — offline-first, peer-to-peer health software.
 
-Three flagship products are presented here:
+`/projects` lists the projects. Each has a page with use cases and a tour (`src/data/projects/`, played by
+`Tour.astro`), and a white paper at `/projects/whitepapers/<name>` (`src/content/whitepapers/`):
 
-| Page            | Product          | Audience                    |
-| --------------- | ---------------- | --------------------------- |
-| `/diabetes-app` | The Diabetes App | People living with diabetes |
-| `/clinic-app`   | The Clinic App   | Clinicians and care teams   |
-| `/platform`     | The P2P Platform | The fabric under both apps  |
+| Page                     | Product          | Audience                    |
+| ------------------------ | ---------------- | --------------------------- |
+| `/projects/diabetes-app` | The Diabetes App | People living with diabetes |
+| `/projects/clinic-app`   | The Clinic App   | Clinicians and care teams   |
+| `/projects/soma`         | SoMA             | People who post in public   |
+| `/projects/platform`     | The P2P Platform | The fabric under both apps  |
 
 ## Stack
 
@@ -19,7 +21,7 @@ Three flagship products are presented here:
 
 ## The app preview
 
-`/diabetes-app` embeds a working replica of the diabetes app's interface — `AppPreview.astro`
+`/projects/diabetes-app` embeds a working replica of the diabetes app's interface — `AppPreview.astro`
 plus `src/scripts/app-preview.ts`. Ten screens, the app's own icons and four of its feed
 illustrations redrawn as inline SVG, its type scale at the line height each script needs, its
 English and Nepali strings, and the fifty-three values its lab reader pulls from one
@@ -45,7 +47,7 @@ axes; the web has no such limit, so the variable file is used and `--font-weight
 pinned to 600 so the site never renders a weight the product does not have.
 
 The app pairs Nunito with **Mukta** for Devanagari. The site's own copy is English, but the
-app preview on `/diabetes-app` switches between English and Nepali, so the three Devanagari
+app preview on `/projects/diabetes-app` switches between English and Nepali, so the three Devanagari
 cuts ship with that component (`@fontsource/mukta`) rather than falling back to whatever the
 visitor's device happens to have. They are imported by `AppPreview.astro`, so no other page
 carries them.
@@ -67,7 +69,7 @@ draw its own furniture.
 
 Products are **not** distinguished by colour — everything uses the theme primary, and the
 current page is marked by an underline in the nav. Note that `build.format` is `'file'`, so
-at build time `Astro.url.pathname` is `/clinic-app.html` and the home page is `/index.html`;
+at build time `Astro.url.pathname` is `/projects/clinic-app.html` and the home page is `/index.html`;
 `Header.astro` normalises both before comparing against `NAV`.
 
 Every pairing clears WCAG AA (4.5:1 for text, 3:1 for control outlines) in all four themes.
@@ -113,8 +115,8 @@ Risav's earlier [orgwasm blog](https://github.com/orgwasm-dev/blog).
 
 ## URLs
 
-`build.format` is `'file'`, so `src/pages/clinic-app.astro` builds to `dist/clinic-app.html` and
-Netlify serves it at `/clinic-app` with no trailing-slash redirect. That matches
+`build.format` is `'file'`, so `src/pages/projects/clinic-app.astro` builds to `dist/projects/clinic-app.html` and
+Netlify serves it at `/projects/clinic-app` with no trailing-slash redirect. That matches
 `trailingSlash: 'never'` and the canonical URLs emitted in `<head>`.
 
 ## Deployment

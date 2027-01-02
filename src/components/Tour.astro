@@ -1,0 +1,455 @@
+---
+/**
+ * A tour the visitor plays: pick a story, then tap the marked part of each replica screen to go on.
+ *
+ * Every step is in the page's HTML, so with no script the whole tour reads from top to bottom. The
+ * script below only hides what is not the current step. It paints with the site's `--p-*` tokens,
+ * and nothing in it is saved.
+ */
+import type { Project } from '@/data/projects/types';
+
+interface Props {
+  scenarios: Project['scenarios'];
+  note: string;
+}
+const { scenarios, note } = Astro.props;
+
+const words = {
+  choose: 'Choose a story',
+  step: 'Step',
+  of: 'of',
+  back: 'Back',
+  next: 'Next',
+  again: 'Start again',
+  nextStory: 'Next story',
+  screen: 'A replica of the screen',
+  built: 'Built, not open yet',
+};
+const box = 'border-line bg-surface rounded-xl border p-3';
+// The chart's points in a 300 by 110 box, on a scale from 40 to 260 mg/dL.
+const y = (value: number) => 105 - ((value - 40) / 220) * 100;
+const ROUTES = {
+  direct: 'M70 78 H230',
+  prelay: 'M70 70 C90 24 120 24 150 24 C180 24 210 24 230 70',
+  mailbox: 'M70 88 C90 134 120 134 150 134 C180 134 210 134 230 88',
+  none: '',
+} as const;
+---
+
+<div class="tour" data-tour>
+  <div
+    class="flex flex-wrap justify-center gap-2"
+    role="tablist"
+    aria-label={words.choose}
+    data-tour-tabs
+  >
+    {
+      scenarios.map((story, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${story.id}`}
+          aria-controls={`story-${story.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          class="tour-tab border-line bg-surface text-ink hover:border-primary rounded-full border px-4 py-2 text-sm font-semibold transition"
+        >
+          {story.title}
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    scenarios.map((story) => (
+      <div
+        id={`story-${story.id}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${story.id}`}
+        data-story
+        class="mt-8 scroll-mt-44"
+      >
+        {story.steps.map((step, i) => (
+          <div
+            data-step
+            class="border-line bg-surface-muted mb-6 grid items-center gap-8 rounded-3xl border p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:p-10"
+          >
+            <div>
+              <p class="text-ink-muted text-xs font-semibold tracking-wider uppercase">
+                {words.step} {i + 1} {words.of} {story.steps.length} · {step.who}
+                {!story.status.open && ` · ${words.built}`}
+              </p>
+              <h3 tabindex="-1" class="text-ink mt-3 text-2xl font-bold text-balance outline-none">
+                {step.title}
+              </h3>
+              <p class="text-ink-muted mt-3 leading-relaxed text-pretty">{step.body}</p>
+              {step.ask && (
+                <p class="text-ink mt-5 flex items-start gap-2 text-sm font-semibold">
+                  <span class="tour-dot mt-1" aria-hidden="true" />
+                  {step.ask}
+                </p>
+              )}
+              <div class="tour-controls mt-6 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-go="back"
+                  disabled={i === 0}
+                  class="border-line-strong text-ink hover:bg-surface rounded-lg border px-4 py-2 text-sm font-semibold transition disabled:opacity-40"
+                >
+                  {words.back}
+                </button>
+                {i < story.steps.length - 1 ? (
+                  <button
+                    type="button"
+                    data-go="next"
+                    class="border-line-strong text-ink hover:bg-surface rounded-lg border px-4 py-2 text-sm font-semibold transition"
+                  >
+                    {words.next}
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      data-go="again"
+                      class="border-line-strong text-ink hover:bg-surface rounded-lg border px-4 py-2 text-sm font-semibold transition"
+                    >
+                      {words.again}
+                    </button>
+                    <button
+                      type="button"
+                      data-go="story"
+                      class="bg-primary text-on-fill hover:bg-primary-pressed rounded-lg px-4 py-2 text-sm font-semibold transition"
+                    >
+                      {words.nextStory}
+                    </button>
+                  </>
+                )}
+              </div>
+              <div class="tour-progress mt-5 flex gap-1.5" aria-hidden="true">
+                {story.steps.map((_, n) => (
+                  <span
+                    class:list={['h-1.5 flex-1 rounded-full', n <= i ? 'bg-primary' : 'bg-line']}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div
+              role="group"
+              aria-label={`${words.screen}: ${step.who}`}
+              class:list={[
+                'border-line-strong bg-ground text-ink mx-auto grid w-full content-start gap-2.5 border text-sm shadow-lg',
+                step.device === 'phone' && 'min-h-[30rem] max-w-[19rem] rounded-[2rem] p-4 pt-6',
+                step.device === 'desk' && 'min-h-[22rem] rounded-xl p-4',
+                step.device === 'network' && 'rounded-xl p-4',
+              ]}
+            >
+              {step.device === 'desk' && (
+                <p
+                  class="border-line text-ink-muted -mx-4 -mt-4 mb-1 flex gap-1.5 border-b px-4 py-2.5"
+                  aria-hidden="true"
+                >
+                  <span class="bg-line-strong h-2 w-2 rounded-full opacity-50" />
+                  <span class="bg-line-strong h-2 w-2 rounded-full opacity-50" />
+                  <span class="bg-line-strong h-2 w-2 rounded-full opacity-50" />
+                </p>
+              )}
+              {step.blocks.map((block) => {
+                const Tag = block.hot ? 'button' : 'div';
+                const hot = block.hot ? { type: 'button' as const, 'data-go': 'next' } : {};
+                const mark = block.hot && 'tour-hot w-full text-left';
+                switch (block.kind) {
+                  case 'heading':
+                    return <p class="text-ink text-lg font-bold">{block.text}</p>;
+                  case 'text':
+                    return (
+                      <p class={block.quiet ? 'text-ink-muted text-xs' : 'text-ink'}>
+                        {block.text}
+                      </p>
+                    );
+                  case 'card':
+                    return (
+                      <Tag
+                        {...hot}
+                        class:list={[
+                          block.tint
+                            ? 'border-primary/30 bg-primary-tint rounded-xl border p-3'
+                            : box,
+                          mark,
+                        ]}
+                      >
+                        {block.title && <span class="text-ink block font-bold">{block.title}</span>}
+                        {block.lines.map((line) => (
+                          <span class="text-ink mt-0.5 block text-[0.8125rem]">{line}</span>
+                        ))}
+                      </Tag>
+                    );
+                  case 'rows':
+                    return (
+                      <dl class={`${box} divide-line grid divide-y`}>
+                        {block.rows.map(([label, value]) => (
+                          <div class="flex justify-between gap-4 py-1.5 first:pt-0 last:pb-0">
+                            <dt class="text-ink-muted">{label}</dt>
+                            <dd class="text-ink text-right font-semibold">{value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    );
+                  case 'field':
+                    return (
+                      <div>
+                        <p class="text-ink text-xs font-semibold">{block.label}</p>
+                        <p class="border-line-strong bg-surface text-ink mt-1 rounded-lg border px-3 py-2">
+                          {block.value}
+                        </p>
+                      </div>
+                    );
+                  case 'chips':
+                    return (
+                      <Tag
+                        {...hot}
+                        class:list={['flex flex-wrap gap-1.5 rounded-xl', mark, block.hot && 'p-2']}
+                      >
+                        {block.items.map((item) => (
+                          <span
+                            class:list={[
+                              'rounded-full border px-2.5 py-1 text-xs',
+                              item === block.on
+                                ? 'border-primary bg-primary text-on-fill font-semibold'
+                                : 'border-line bg-surface text-ink',
+                            ]}
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </Tag>
+                    );
+                  case 'button':
+                    return (
+                      <Tag
+                        {...hot}
+                        class:list={[
+                          'rounded-lg px-4 py-2.5 text-center font-semibold',
+                          block.plain
+                            ? 'border-line-strong bg-surface text-ink border'
+                            : 'bg-primary text-on-fill',
+                          block.hot && 'tour-hot w-full',
+                        ]}
+                      >
+                        {block.text}
+                      </Tag>
+                    );
+                  case 'meter':
+                    return (
+                      <div class="bg-surface-muted border-line rounded-2xl border p-5 text-center">
+                        <p class="text-ink font-mono text-5xl font-bold tabular-nums">
+                          {block.value}
+                        </p>
+                        <p class="text-ink-muted mt-1 text-xs">{block.unit}</p>
+                      </div>
+                    );
+                  case 'chart':
+                    return (
+                      <figure class={box}>
+                        <svg
+                          viewBox="0 0 300 110"
+                          class="w-full"
+                          role="img"
+                          aria-label={block.label}
+                        >
+                          <rect
+                            x="0"
+                            width="300"
+                            y={y(block.high)}
+                            height={y(block.low) - y(block.high)}
+                            fill="var(--p-primary-tint)"
+                          />
+                          {block.points.map((value, n) => (
+                            <circle
+                              cx={12 + (n * 276) / (block.points.length - 1)}
+                              cy={y(value)}
+                              r="3.6"
+                              fill="var(--p-primary)"
+                            />
+                          ))}
+                        </svg>
+                        <figcaption class="text-ink-muted mt-1 text-xs">{block.label}</figcaption>
+                      </figure>
+                    );
+                  case 'net':
+                    return (
+                      <svg
+                        viewBox="0 0 300 160"
+                        class="w-full"
+                        role="img"
+                        aria-label={block.label}
+                        font-size="9"
+                        text-anchor="middle"
+                      >
+                        {Object.values(ROUTES).map((d) => (
+                          <path d={d} fill="none" stroke="var(--p-border)" stroke-width="1.5" />
+                        ))}
+                        {block.path !== 'none' && (
+                          <path
+                            class="tour-flow"
+                            d={ROUTES[block.path]}
+                            fill="none"
+                            stroke="var(--p-primary)"
+                            stroke-width="3"
+                            stroke-dasharray="7 6"
+                          />
+                        )}
+                        {(
+                          [
+                            [40, 78, block.from, 'on'],
+                            [260, 78, block.to, block.toOff ? 'off' : 'on'],
+                            [150, 24, 'Prelay', block.path === 'prelay' ? 'on' : 'idle'],
+                            [150, 134, 'Mailbox', block.path === 'mailbox' ? 'on' : 'idle'],
+                          ] as const
+                        ).map(([cx, cy, name, state]) => (
+                          <g>
+                            <rect
+                              x={cx - 36}
+                              y={cy - 15}
+                              width="72"
+                              height="30"
+                              rx="9"
+                              fill={state === 'on' ? 'var(--p-primary-tint)' : 'var(--p-surface)'}
+                              stroke={
+                                state === 'on' ? 'var(--p-primary)' : 'var(--p-border-strong)'
+                              }
+                              stroke-dasharray={state === 'off' ? '4 3' : undefined}
+                            />
+                            <text
+                              x={cx}
+                              y={state === 'off' ? cy - 1 : cy + 3}
+                              fill="var(--p-text)"
+                              font-weight="700"
+                            >
+                              {name}
+                            </text>
+                            {state === 'off' && (
+                              <text x={cx} y={cy + 9} fill="var(--p-text-muted)" font-size="8">
+                                switched off
+                              </text>
+                            )}
+                          </g>
+                        ))}
+                      </svg>
+                    );
+                }
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    ))
+  }
+  <p class="text-ink-muted mt-2 text-center text-sm text-pretty">{note}</p>
+</div>
+
+<style is:global>
+  /* With no script there is nothing to control, so the steps simply follow each other. */
+  .tour:not([data-on]) :is([data-tour-tabs], .tour-controls) {
+    display: none;
+  }
+  .tour[data-on] [data-step] {
+    margin-bottom: 0;
+  }
+  .tour-tab[aria-selected='true'] {
+    background: var(--p-primary);
+    border-color: var(--p-primary);
+    color: var(--p-text-on-fill);
+  }
+  .tour-hot {
+    cursor: pointer;
+    outline: 2px solid var(--p-primary);
+    outline-offset: 3px;
+  }
+  .tour-dot {
+    background: var(--p-primary);
+    border-radius: 999px;
+    flex: none;
+    height: 0.625rem;
+    width: 0.625rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tour[data-on] .tour-hot,
+    .tour[data-on] .tour-dot {
+      animation: tour-pulse 1.8s ease-in-out infinite;
+    }
+    .tour-flow {
+      animation: tour-flow 1s linear infinite;
+    }
+  }
+  @keyframes tour-pulse {
+    50% {
+      box-shadow: 0 0 0 7px color-mix(in srgb, var(--p-primary) 25%, transparent);
+    }
+  }
+  @keyframes tour-flow {
+    to {
+      stroke-dashoffset: -13;
+    }
+  }
+</style>
+
+<script>
+  for (const tour of document.querySelectorAll<HTMLElement>('[data-tour]')) {
+    const tabs = [...tour.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const stories = [...tour.querySelectorAll<HTMLElement>('[data-story]')];
+    let story = 0;
+    let step = 0;
+
+    /** Shows one step. `move` puts the reader at its heading, for a change they asked for. */
+    const show = (nextStory: number, nextStep: number, move: boolean) => {
+      story = nextStory;
+      step = nextStep;
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === story));
+        tab.tabIndex = i === story ? 0 : -1;
+      });
+      stories.forEach((panel, i) => {
+        panel.hidden = i !== story;
+        panel.querySelectorAll<HTMLElement>('[data-step]').forEach((part, n) => {
+          part.hidden = n !== step;
+          if (i === story && n === step && move) {
+            part.querySelector<HTMLElement>('h3')?.focus({ preventScroll: true });
+            // On a phone the next screen starts above what was tapped.
+            if (part.getBoundingClientRect().top < 80) part.scrollIntoView({ block: 'start' });
+          }
+        });
+      });
+    };
+
+    tour.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      const tab = target.closest<HTMLButtonElement>('[role="tab"]');
+      if (tab) return show(tabs.indexOf(tab), 0, false);
+      const go = target.closest<HTMLElement>('[data-go]')?.dataset.go;
+      if (go === 'next') show(story, step + 1, true);
+      if (go === 'back') show(story, step - 1, true);
+      if (go === 'again') show(story, 0, true);
+      if (go === 'story') show((story + 1) % stories.length, 0, true);
+    });
+
+    tour.querySelector('[role="tablist"]')?.addEventListener('keydown', (event) => {
+      const by = { ArrowRight: 1, ArrowLeft: -1 }[(event as KeyboardEvent).key];
+      if (!by) return;
+      event.preventDefault();
+      show((story + by + tabs.length) % tabs.length, 0, false);
+      tabs[story]?.focus();
+    });
+
+    // A use case's "Play this story" link names its story in the address.
+    const fromAddress = () => {
+      const named = stories.findIndex((panel) => `#${panel.id}` === location.hash);
+      if (named < 0) return false;
+      show(named, 0, false);
+      tour.scrollIntoView({ block: 'start' });
+      return true;
+    };
+    tour.dataset.on = '';
+    if (!fromAddress()) show(0, 0, false);
+    addEventListener('hashchange', fromAddress);
+  }
+</script>
