@@ -96,18 +96,19 @@ export const PUBLICATIONS = {
     title: 'What Absence Costs',
     authors: [{ family: 'Karna', given: 'Risav', orcid: '0009-0005-6682-9473' }],
     year: 2026,
-    date: '2026-11-26',
+    date: '2026-12-08',
     kind: 'Preprint',
+    version: '2',
     publisher: 'Zenodo',
-    doi: '10.5281/zenodo.24566902',
+    doi: '10.5281/zenodo.24978085',
     license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
     bibtex: `@misc{karna2026absence,
   author       = {Karna, Risav},
   title        = {{What Absence Costs}},
   year         = {2026},
-  howpublished = {Preprint, Zenodo},
-  doi          = {10.5281/zenodo.24566902},
-  url          = {https://doi.org/10.5281/zenodo.24566902}
+  howpublished = {Preprint, Zenodo, version 2},
+  doi          = {10.5281/zenodo.24978085},
+  url          = {https://doi.org/10.5281/zenodo.24978085}
 }`,
   },
   absenceProofs: {
@@ -168,10 +169,10 @@ export const PAPER_SERIES = [
     shortTitle: 'What Absence Costs',
     subtitle: null,
     affiliation: 'CoSys Work Pvt. Ltd.',
-    pdf: { pages: 19, size: '162 KB' },
+    pdf: { pages: 21, size: '169 KB' },
     // The line under each heading in How to cite.
     citeNotes: {
-      paper: 'Preprint. Free to share and adapt under CC BY 4.0.',
+      paper: 'Preprint, version 2. Free to share and adapt under CC BY 4.0.',
       proofs: 'Release proofs-v1.1.0 of our open-source libraries, under Apache 2.0.',
     },
     summary:

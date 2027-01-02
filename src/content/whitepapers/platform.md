@@ -117,7 +117,7 @@ A live session has it: session keys come from fresh ephemeral keys, so someone w
 
 ### Collaboration as composition
 
-Our paper [Collaboration Is Composition](/papers/collaboration-is-composition) models each party as a machine that reads and appends to its own log of signed records. Wiring machines through mailboxes gives another machine, so what is proved about one holds for the whole. Its main results are checked in Lean 4, and the proofs are [published](https://doi.org/10.5281/zenodo.24026645). They are about the model. They do not verify the code our apps run.
+Our paper [Collaboration Is Composition](/papers/collaboration-is-composition) models each party as a machine that reads and appends to its own log of signed records. Wiring machines through mailboxes gives another machine, so what is proved about one holds for the whole. Its main results are checked in Lean 4, and the proofs are [published](https://doi.org/10.5281/zenodo.24026063). They are about the model. They do not verify the code our apps run.
 
 ## Limits and open questions
 

@@ -646,13 +646,13 @@ Author line: **Risav Karna**, CoSys Work Pvt. Ltd. · ORCID 0009-0005-6682-9473
 
 **Abstract.** The paper's abstract, word for word, in full. Don't edit it here: it changes only with a new version of the paper.
 
-Buttons: **[Download the PDF]** (`/papers/what-absence-costs.pdf`) **[The record on Zenodo]** (`https://doi.org/10.5281/zenodo.24566902`) · *PDF, 19 pages, 162 KB. Free to share and adapt under CC BY 4.0.*
+Buttons: **[Download the PDF]** (`/papers/what-absence-costs.pdf`) **[The record on Zenodo]** (`https://doi.org/10.5281/zenodo.24978085`) · *PDF, 21 pages, 169 KB. Free to share and adapt under CC BY 4.0.*
 
-DOI badges: *The paper* · 10.5281/zenodo.24566902; *The Lean 4 proofs* · 10.5281/zenodo.24566342.
+DOI badges: *The paper* · 10.5281/zenodo.24978085; *The Lean 4 proofs* · 10.5281/zenodo.24566342.
 
 **How to cite it.** Each version has its own DOI, so cite the one you read or ran. Two cards:
 
-- **The paper.** *Preprint. Free to share and adapt under CC BY 4.0.* Reference: Karna, R. (2026). *What Absence Costs* [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.24566902. Then its BibTeX entry (`karna2026absence`) and a **[Copy BibTeX]** button.
+- **The paper.** *Preprint, version 2. Free to share and adapt under CC BY 4.0.* Reference: Karna, R. (2026). *What Absence Costs* (Version 2) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.24978085. Then its BibTeX entry (`karna2026absence`) and a **[Copy BibTeX]** button.
 - **The Lean 4 proofs.** *Release proofs-v1.1.0 of our open-source libraries, under Apache 2.0.* Reference: Karna, R. (2026). *cosys: packages and Lean 4 proofs for Collaboration Is Composition and What Absence Costs* (Version proofs-v1.1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24566342. Then its BibTeX entry (`karna2026social`, the same entry the paper cites it by) and a **[Copy BibTeX]** button.
 
 Last line: **← All papers**
