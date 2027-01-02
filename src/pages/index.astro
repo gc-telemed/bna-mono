@@ -67,7 +67,7 @@ const ideas = {
       'Shared editing works offline and merges when people reconnect. Every entry is signed by whoever wrote it, and edits keep their history. You decide who sees what, and you can take it back.',
     ],
     example:
-      'In the Diabetes App, a patient chooses whether family sees the numbers, a colour, or only an alert.',
+      'In the Diabetes App, when sharing opens, a patient will choose whether family sees the numbers, a colour, or only an alert.',
   },
   dna: {
     eyebrow: 'Peer-to-peer DNA',
@@ -78,7 +78,7 @@ const ideas = {
       'Your keys stay on your devices, and every entry is signed with them. Your copy of the record is the record, and it syncs with the people you chose whenever there is a connection. Relays carry sealed mail they cannot read. Everything works offline and catches up later. The code is open under Apache-2.0, so anyone can check that all of this is true.',
     ],
     example:
-      'The Diabetes App logs readings, reads photos and shows trends in airplane mode. Its mailbox carries sealed deposits it cannot open.',
+      'The Diabetes App logs readings, keeps photos and shows trends in airplane mode. Its mailbox carries sealed deposits it cannot open.',
     libraries: 'Our libraries are published on npm, JSR and crates.io.',
     librariesLink: 'See the source on GitHub',
   },
@@ -191,15 +191,15 @@ const health = {
   roles: [
     {
       title: 'The patient holds the record',
-      body: 'Readings from a photo of the meter, medicines taken and lab reports, on their own phone, with no signal needed. They decide which clinic and which family members see it, and can stop at any time.',
+      body: 'Readings with a photo of the meter, medicines taken and lab reports, on their own phone, with no signal needed. They decide who sees it. Sharing with family and clinics is built, and opens once we have tested pairing with people.',
     },
     {
       title: 'Family follow along',
-      body: 'A son or daughter can read a parent’s record on their own phone and cannot change it. A reading past a published line notifies only the caregivers the patient marked as emergency contacts.',
+      body: 'When sharing opens, a son or daughter will read a parent’s record on their own phone, at the level the parent chose, and will not be able to change it.',
     },
     {
       title: 'The clinic signs what it sends',
-      body: 'The patient’s last month is on the doctor’s screen before the visit. Plans, prescriptions and lab results come back signed by the clinician, on the phone and on paper.',
+      body: 'Plans, prescriptions and lab results are signed by the clinician and print at the desk. Sending them to the phone, and seeing the patient’s last month before the visit, open after a trial in a clinic.',
       href: '/projects/clinic-app#day',
       link: 'Follow a day at the clinic',
     },
@@ -211,7 +211,7 @@ const health = {
 const conditions = [
   {
     title: 'Diabetes',
-    body: 'The Diabetes App, the first of them. Photo logging, your doctor’s plan, and family who help.',
+    body: 'The Diabetes App, the first of them. Photo logging, your doctor’s plan and reminders.',
     href: '/projects/diabetes-app',
     status: 'In closed pilot',
   },

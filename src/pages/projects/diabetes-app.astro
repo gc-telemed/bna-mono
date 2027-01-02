@@ -20,17 +20,17 @@ const steps = [
   {
     step: '01',
     title: 'Snap',
-    body: 'Photograph your glucometer or a lab report. The number is read on your phone, and you check it before it’s saved. This works in airplane mode.',
+    body: 'Photograph your glucometer and type the number, and the photo stays with it. For a lab report, the phone suggests the values and you check each one. This works in airplane mode.',
   },
   {
     step: '02',
     title: 'Share',
-    body: 'Choose family members who help you, and choose what each one sees. Before a visit, make a one-page summary of your last month as a PDF to show or send your doctor. When your clinic uses CoSys Care, you scan its QR code and choose what reaches your doctor directly.',
+    body: 'Before a visit, make a summary of your last month as a PDF to show or send your doctor. Coming next: sharing with family members, each at a level you choose, and with a clinic that uses CoSys Care.',
   },
   {
     step: '03',
     title: 'Follow',
-    body: 'Your targets, medicines and your doctor’s instructions sit on a plan card on your phone, with reminders for your medicines. When your clinic uses CoSys Care, your doctor can sign the plan and send a checklist of next tests.',
+    body: 'Your targets, medicines and your doctor’s instructions sit on a plan card on your phone, with reminders for your medicines. Coming next: a plan your doctor signs at a clinic that uses CoSys Care.',
   },
 ];
 
@@ -54,7 +54,7 @@ const comparison = [
   {
     dimension: 'Share with family',
     typical: 'The full numbers',
-    ours: 'Your choice for each person: the numbers, the range only, or alerts only',
+    ours: 'Coming next, at a level you choose for each person: the numbers, the range only, or alerts only',
   },
   {
     dimension: 'Your doctor’s targets',
@@ -67,17 +67,17 @@ const capture = [
   {
     emoji: '🩸',
     title: 'Glucometer',
-    body: 'Take a photo of the display. The number is read on your phone, and you confirm it before it’s saved. It works with the meters sold in Nepal and does not need Bluetooth.',
+    body: 'Take a photo of the display and type the number. The photo is kept with the reading, and no Bluetooth is needed. Reading the number from the photo is still being measured.',
   },
   {
     emoji: '📄',
     title: 'Lab reports',
-    body: 'Snap or pick your HbA1c, lipid or kidney report. The values are read on your phone and saved with the report’s date once you’ve checked them.',
+    body: 'Snap or pick your HbA1c, lipid or kidney report. The phone suggests the values, with nothing ticked in advance, and saves the ones you tick. It works best with PDF reports.',
   },
   {
     emoji: '🍛',
     title: 'Meals',
-    body: 'Add a photo and your own note of how the meal felt: light, usual or heavy. Coming soon: a colour cue from the photo, trained on Nepali food, once its fine-tuning is done and it has regulatory approval. Until then your own note is the record.',
+    body: 'Add a photo and your own note of how the meal felt: light, usual or heavy.  Your own note is the record.',
   },
   {
     emoji: '💊',
@@ -144,23 +144,21 @@ const facts = [
   },
   {
     term: 'Phones',
-    detail:
-      'Android phones, including low-cost ones. Minimum Android version to be confirmed before launch.',
+    detail: 'Android 12 or newer, 64-bit, with about 4 GB of memory.',
   },
   {
     term: 'Internet',
     detail:
-      'Not needed for daily use. Updates to your family travel when you’re connected, sealed so that only their phones can read them. Your clinic’s desk syncs with your phone directly when you are in the same room.',
+      'Not needed for daily use. Until sharing opens, nothing leaves your phone unless you send a file yourself.',
   },
   {
     term: 'The assistant',
     detail:
-      'Ask about my log answers questions about your own entries, on phones with about 6 GB of memory. It never answers medical questions and never suggests a dose. Everything else works on every supported phone.',
+      'Ask about my log answers questions about your own entries, on phones with about 6 GB of memory. It is experimental, needs a one-time download of about 3.4 GB, and can take 10 to 20 seconds to answer. It never answers medical questions and never suggests a dose.',
   },
   {
     term: 'Your data',
-    detail:
-      'Stays on your phone and on the phones you choose. Export it or back it up at any time.',
+    detail: 'Stays on your phone, encrypted, with no account. Export it or back it up at any time.',
   },
   { term: 'Languages', detail: 'English and Nepali. Maithili is planned.' },
 ];
@@ -174,7 +172,7 @@ const faqs = [
   {
     question: 'Does it really work with no internet?',
     answer:
-      'Yes. Logging, reading a photo, your summary, your plan and your reminders all run on the phone. The internet is used only to send updates to the family members you chose, and it waits until you are connected.',
+      'Yes. Logging, photos, your summary, your plan and your reminders all run on the phone.',
   },
   {
     question: 'Does the app calculate my insulin dose?',
@@ -184,7 +182,7 @@ const faqs = [
   {
     question: 'What happens to my photos?',
     answer:
-      'They are read on your phone and never sent to a server. A number read from a photo is only a suggestion until you confirm it, and you can always type the value instead.',
+      'They stay on your phone and are never sent to a server. You type the number from a meter photo yourself. Values read from a lab report are only suggestions until you tick them.',
   },
   {
     question: 'Where do the target ranges come from?',
@@ -194,12 +192,12 @@ const faqs = [
   {
     question: 'Who sees my readings?',
     answer:
-      'Only the people you add, at the level you choose for each: the numbers, the range only, or alerts only. Updates are sealed so only their phones can read them. You can change or remove anyone at any time.',
+      'Nobody but you, unless you send them a file. Sharing with family is built and will open once we have tested pairing with people. You will choose a level for each person: the numbers, the range only, or alerts only.',
   },
   {
     question: 'Is an alert an emergency service?',
     answer:
-      'No. An alert reaches your emergency contacts when your phone next has a signal, so it is not real time. In an emergency, call for help directly. The If I feel low card puts your contact’s call button first after a reading under 54 mg/dL.',
+      'No. When alerts open, they will travel only when your phone has a signal, so they are not real time. In an emergency, call for help directly. The If I feel unwell card puts your contact’s call button first after a reading under 54 mg/dL.',
   },
   {
     question: 'What if I lose my phone?',
@@ -214,7 +212,7 @@ const faqs = [
   {
     question: 'How does this work with my doctor?',
     answer:
-      'Show or send them the one-page summary as a PDF. When your clinic uses CoSys Care, you can scan its QR code and share your history directly, and your doctor can sign your plan.',
+      'Show or send them the summary as a PDF. Later, when your clinic uses CoSys Care, you will be able to share your history directly and get a plan your doctor has signed.',
   },
   {
     question: 'How much does it cost?',
@@ -340,7 +338,7 @@ const block = 'border-line bg-surface rounded-2xl border p-7';
       accentTitle="Try it right here."
       accentClass={accent}
       chipClass={chip}
-      lede="A working replica of the real interface, with its screens, colours and wording in English and Nepali. Nothing you do in it is saved."
+      lede="A working replica of the real interface, with its screens, colours and wording in English and Nepali. Nothing you do in it is saved. The replica also shows sharing and reading a number from a meter photo, which are not open in the app yet."
     />
     <div class="mt-12">
       <AppPreview />
@@ -371,22 +369,21 @@ const block = 'border-line bg-surface rounded-2xl border p-7';
             Every earlier version of your plan is kept.
           </p>
           <p class="text-ink-muted mt-3 text-sm leading-relaxed">
-            When your clinic uses CoSys Care, your doctor can sign the plan directly. It shows who
-            signed it and when.
+            Coming next: a plan your doctor signs directly at a clinic that uses CoSys Care, showing
+            who signed it and when.
           </p>
         </div>
         <div class={block}>
-          <h2 class="text-ink text-xl font-bold">If you feel low</h2>
+          <h2 class="text-ink text-xl font-bold">If you feel unwell</h2>
           <p class="text-ink-muted mt-4 text-sm leading-relaxed">
-            The <em>If I feel low</em> card on your home screen shows the steps you wrote down from your
-            doctor and a button to call your emergency contact. After a reading under 54 mg/dL, the call
-            button comes first. It works with no signal.
+            The <em>If I feel unwell</em> card on your home screen shows the steps you wrote down from
+            your doctor and a button to call your emergency contact. After a reading under 54 mg/dL, the
+            call button comes first. It works with no signal.
           </p>
           <p class="text-ink-muted mt-3 text-sm leading-relaxed">
-            If you choose, the family members you mark as emergency contacts get a notification when
-            a reading goes under 70 or under 54 mg/dL, or reaches 325 mg/dL. The notification names
-            the line it crossed, never the number. It arrives when your phone next has a signal, so
-            it is not real time, and it is not an emergency service.
+            Coming next, with sharing: if you choose, the family members you mark as emergency
+            contacts will get a notification when a reading crosses a line, without the number. It
+            will not be real time, and it is not an emergency service.
           </p>
         </div>
         <div class={block}>
@@ -417,7 +414,7 @@ const block = 'border-line bg-surface rounded-2xl border p-7';
       accentTitle="in your family sees"
       accentClass={accent}
       chipClass={chip}
-      lede="Add family members who help with your diabetes and choose a level for each one. You can change or remove anyone at any time."
+      lede="Built, and opening once we have tested pairing with people. You will add family members who help with your diabetes and choose a level for each one."
     />
     <div class="mt-12 grid gap-5 md:grid-cols-3">
       {shareLevels.map((item) => <Card {...item} />)}

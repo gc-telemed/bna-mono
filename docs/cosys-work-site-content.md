@@ -1,8 +1,8 @@
-# cosys.work site content (v5.2, 2026-12-13)
+# cosys.work site content (v5.3, 2027-01-02)
 
 This is the English source copy. Nepali (`ne`) versions are needed for every block before launch and must be reviewed by a native speaker. English stays the default language. Keep the current visual design. `[Screenshot: …]` marks where an image goes. No em dashes anywhere in the copy, in either language.
 
-**Status and pricing (founder, 2026-09-26).** Say **Nepal**, never Kathmandu or Janakpur (the 22% figure is described as "the capital's screening", source kept). **The Diabetes App is in closed pilot**, free forever, with optional paid services from third parties in its peer-to-peer marketplace, coming soon: lab tests, home sample collection, clinic and physiotherapy appointments, dietitians, gym coaches' at-home exercise video packages, CGM and glucometer plugins, and telemedicine and online appointments as third-party offerings. **The clinic app is CoSys Care** (renamed from the Clinic App on 2026-12-13; the URL stays `/clinic-app`). Its page describes it as built. **Pricing is to be decided (founder, 2026-12-13), except that clinics joining now, as early adopters and testers, stay free for ten years**; the site says pricing for clinics that join later will be announced. The earlier figures (free for up to 10 active patients, then Rs 5,000–10,000 a month) are retired. The live site at cosys.work is the current copy; sections below that still say otherwise are superseded by these lines.
+**Status and pricing (founder, 2026-09-26).** Say **Nepal**, never Kathmandu or Janakpur (the 22% figure is described as "the capital's screening", source kept). **The Diabetes App is in closed pilot**, free forever, with optional paid services from third parties in its peer-to-peer marketplace, coming soon: lab tests, home sample collection, clinic and physiotherapy appointments, dietitians, gym coaches' at-home exercise video packages, CGM and glucometer plugins, and telemedicine and online appointments as third-party offerings. **The clinic app is CoSys Care** (renamed from the Clinic App on 2026-12-13; the URL stays `/projects/clinic-app`). Its page describes it as built. **Pricing is to be decided (founder, 2026-12-13), except that clinics joining now, as early adopters and testers, stay free for ten years**; the site says pricing for clinics that join later will be announced. The earlier figures (free for up to 10 active patients, then Rs 5,000–10,000 a month) are retired. The live site at cosys.work is the current copy; sections below that still say otherwise are superseded by these lines.
 
 **Positioning.** cosys.work is collaborative systems for the care people do themselves between clinic visits, across chronic and comorbid conditions (diabetes, blood pressure, menopause, arthritis and more), with a specialised app for each, starting with diabetes. Peer-to-peer, private and sovereign.
 
@@ -10,15 +10,17 @@ This is the English source copy. Nepali (`ne`) versions are needed for every blo
 
 **Positioning (v5).** The homepage now introduces the company before the health apps: collaborative systems that people own, that work offline and sync peer to peer, with chronic care in Nepal as the first proof. The health positioning above still holds for the health apps and their pages.
 
+**What changed from v5.2 (2027-01-02).** The header has one **Projects** item, which leads to a grid at `/projects`. The product pages move under it (`/projects/diabetes-app`, `/projects/clinic-app`, `/projects/soma`, `/projects/platform`), and the old addresses (`/diabetes-app` and so on) redirect. Each page opens with the project in plain words, where it stands today, three use cases and a tour the visitor plays. Each use case is marked _In our test builds_ or _Built, not open yet_. Each project has a white paper at `/projects/whitepapers/<name>` that gets more technical as it goes. The stories live in `src/data/projects/` and the papers in `src/content/whitepapers/`; they are the source, and are not repeated here. Product copy was also checked against the code: reading a number from a meter photo, sharing with family and clinics, the Mastodon and Bluesky bridges, and replies coming back are no longer described as working. Where a section below still says so, the page is right. When one of them opens, change its `status` and `stands` in `src/data/projects/` and its _Where it stands_ note in the white paper. We call our relays **prelays**.
+
 **What changed from v5.1 (2026-12-13, founder).** cosys.work is positioned as collaborative systems across fields and the distributed systems underneath, with health care the first field and public posts the next; the company is not described as a medical software company. The site description, the hero body and *Who we are* say so, and *Who we are* drops the legal name (the copyright line keeps it). *What we build* becomes three fields: care between visits, SoMA, and the distributed systems underneath with the papers. *Health in Nepal* becomes *Health care: care between visits*, with three cards for the patient, the family and the clinic above the condition apps. The Clinic App is renamed **CoSys Care** in the header, the products list and every page, and its page is rewritten from the doctors' deck: a doctor's day as a table, Dr Gita's day screen by screen with screenshots of the desk app and the phone (every person on them invented), printouts, what the clinic signs, and the clinical decisions the apps leave to the licensed clinician, who makes them on CoSys Care and signs them. The clinic form asks to set up a desk rather than a preview. Every new block needs its Nepali version, reviewed by a native speaker.
 
 **What changed from v5.** A humanizer pass ran over every page's copy: contrasts, clipped lists, closers and inflated words are rewritten, with the facts, figures, legal and safety notices unchanged; the copy below follows the site. The Company page is now called **About us** in the header and footer (the URL stays `/company`, and `/about` redirects there). Its hero lede is rewritten, and it gains *Technology in Nepal*: data at home, local AI first with large models abroad only through one guarded line, work through outages, business intelligence from an organisation's own record, and lower running costs, with a drawing of the guarded line. *Work with us* says everything in Technology in Nepal comes with both offers. The homepage gains a band, *What stays with you*, under the Work with us cards, linking to each thread. nep.work's introduction now ends "and anyone can run one". The homepage headline now rotates through five lines drawn from the About us threads, the drawings and Who we are. No savings figure and no prices anywhere. Every new block needs its Nepali version, reviewed by a native speaker.
 
-**What changed from v4.3.** The homepage leads with the company: a new hero and *Who we are*, a band explaining cosys.work, nep.work and coplanetary.work, three sections with drawings (collaborative systems, peer-to-peer DNA, beyond Earth), *What we build* with SoMA and the open `@cosys` framework, and *Work with us* with the two consulting offers. Health keeps its own band with the condition apps, the Nepal figures and both buttons; the Snap, Share, Follow steps and the comparison with typical diabetes apps moved to the Diabetes App page. SoMA gets its own page at `/soma` with an invitation form that asks for no name and no phone number. The header gains SoMA; the footer gains the three names, "Built in Nepal" and a link to the open libraries (the app repositories stay private). The Platform page names the network nep.work, and the Company page gains *Work with us* and the three names. The EGU and NASA ADS line, SoMA's price and status line, and the language switch all still wait (see the checks at the end). Every new block needs its Nepali version, reviewed by a native speaker, before launch.
+**What changed from v4.3.** The homepage leads with the company: a new hero and *Who we are*, a band explaining cosys.work, nep.work and coplanetary.work, three sections with drawings (collaborative systems, peer-to-peer DNA, beyond Earth), *What we build* with SoMA and the open `@cosys` framework, and *Work with us* with the two consulting offers. Health keeps its own band with the condition apps, the Nepal figures and both buttons; the Snap, Share, Follow steps and the comparison with typical diabetes apps moved to the Diabetes App page. SoMA gets its own page at `/projects/soma` with an invitation form that asks for no name and no phone number. The header gains SoMA; the footer gains the three names, "Built in Nepal" and a link to the open libraries (the app repositories stay private). The Platform page names the network nep.work, and the Company page gains *Work with us* and the three names. The EGU and NASA ADS line, SoMA's price and status line, and the language switch all still wait (see the checks at the end). Every new block needs its Nepali version, reviewed by a native speaker, before launch.
 
 **What changed from v3.** Brought in line with the app as built through Milestone 11 and with the Clinic App as proposed (ADR-20). The patient app's features are stated as they work. Clinic features are marked as coming with the Clinic App, because none of it is built yet. The Platform section now describes the network the app actually uses. See *Check before publishing* at the end for four points that need a decision.
 
-Global header: **Diabetes App · CoSys Care · SoMA · Platform · About us · Contact**. The language switch **English | नेपाली** waits until reviewed Nepali pages exist; don't ship a switch that leads nowhere.
+Global header: **Projects · Papers · Blog · About us · Contact**. The language switch **English | नेपाली** waits until reviewed Nepali pages exist; don't ship a switch that leads nowhere.
 
 Global footer: "cosys.work · nep.work · coplanetary.work" (plain text until those domains serve pages) · "Built in Nepal" · **Open libraries on GitHub** (`github.com/cosys-work/cosys`; the libraries are open, the apps are not) · hello@cosys.work · Privacy
 
@@ -52,7 +54,7 @@ Small print: *Built in Nepal. Open-source libraries under Apache-2.0.*
 ### Who we are
 cosys.work is a software company in Nepal. CoSys stands for collaborative systems: software for people who work together across distance, in any field, without handing their records to a platform. Each family, clinic, office or community keeps its own signed copy and syncs directly with the others, and the work carries on when the line drops. We build our own products on it, starting with health care for patients, their families and their clinics, and public posts after that. We also help companies, organisations and ministries move their systems onto machines they own. The framework is open source, and the network it runs on, nep.work, has no centre to fail.
 
-Under it, smaller (new 2026-11-07, the same line as under the About us introduction): We also publish the mathematics our systems rest on. ***Collaboration Is Composition*** (`/papers/collaboration-is-composition`) shows how people and software work together with no server in the middle, and we proved its main results in Lean 4. ***What Absence Costs*** (`/papers/what-absence-costs`, added 2026-11-27) asks which social facts need an authority, and who may hold it. **The SoMA white paper** (`/soma#white-paper`) sets out the ideas behind SoMA.
+Under it, smaller (new 2026-11-07, the same line as under the About us introduction): We also publish the mathematics our systems rest on. ***Collaboration Is Composition*** (`/papers/collaboration-is-composition`) shows how people and software work together with no server in the middle, and we proved its main results in Lean 4. ***What Absence Costs*** (`/papers/what-absence-costs`, added 2026-11-27) asks which social facts need an authority, and who may hold it. **The SoMA white paper** (`/projects/soma#white-paper`) sets out the ideas behind SoMA.
 
 ### cosys.work, nep.work and coplanetary.work
 Three columns, each linking down to its own section.
@@ -133,7 +135,7 @@ A person with diabetes sees a doctor every few months and lives with it every da
 
 - **The patient holds the record.** Readings from a photo of the meter, medicines taken and lab reports, on their own phone, with no signal needed. They decide which clinic and which family members see it, and can stop at any time.
 - **Family follow along.** A son or daughter can read a parent's record on their own phone and cannot change it. A reading past a published line notifies only the caregivers the patient marked as emergency contacts.
-- **The clinic signs what it sends.** The patient's last month is on the doctor's screen before the visit. Plans, prescriptions and lab results come back signed by the clinician, on the phone and on paper. Link: **Follow a day at the clinic** (`/clinic-app#day`)
+- **The clinic signs what it sends.** The patient's last month is on the doctor's screen before the visit. Plans, prescriptions and lab results come back signed by the clinician, on the phone and on paper. Link: **Follow a day at the clinic** (`/projects/clinic-app#day`)
 
 **A specialised app for each condition, one record on the phone**
 
@@ -164,7 +166,7 @@ Buttons: **[Join the patient waitlist]** **[Bring your clinic]**
 
 ---
 
-## The Diabetes App (`/diabetes-app`)
+## The Diabetes App (`/projects/diabetes-app`)
 
 ### Hero
 **A diabetes companion that works with no signal.**
@@ -266,7 +268,7 @@ Your doctor sets the plan, and the app helps you keep to it.
 
 ---
 
-## CoSys Care (`/clinic-app`)
+## CoSys Care (`/projects/clinic-app`)
 
 Renamed from the Clinic App on 2026-12-13 and rewritten from the doctors' deck. Every person on the screenshots is invented. The screenshots are `public/clinic/*.webp`, taken from the desk app's design review and the phone app.
 
@@ -352,7 +354,7 @@ Closing: **Bring your clinic.** Start at your own desk, with the patients you al
 
 ---
 
-## SoMA (`/soma`)
+## SoMA (`/projects/soma`)
 
 The name is **SoMA**, spelled that way everywhere. It is a separate app from the health apps, for people who post in public. Status line and price wait for the founder (see the checks at the end); the page carries neither until then.
 
@@ -467,9 +469,9 @@ Buttons: **[Ask for an invitation]** **[Run an operator]**
 
 ---
 
-## Platform (`/platform`)
+## Platform (`/projects/platform`)
 
-*v5:* the page names the network **nep.work** in its hero and metadata; the URL stays `/platform` and the nav label stays "Platform". Hero eyebrow: "nep.work, the network underneath our apps". Under the headline: "Both apps run on nep.work, our peer-to-peer network." followed by the existing paragraph.
+*v5:* the page names the network **nep.work** in its hero and metadata; the URL stays `/projects/platform` and the nav label stays "Platform". Hero eyebrow: "nep.work, the network underneath our apps". Under the headline: "Both apps run on nep.work, our peer-to-peer network." followed by the existing paragraph.
 
 Keep the current architecture copy (device layer, trust fabric, institutional nodes, plugin fabric) and replace the open-infrastructure section with this:
 
@@ -510,7 +512,7 @@ Badge: *About cosys.work* · Title: **We build the tools we wanted to exist**
 
 cosys.work builds collaborative systems that people own. They run on the devices people already have, keep working offline, and sync directly between the people who share them. We started with chronic care, because the tools available asked for a permanent internet connection, a monthly fee, and an unconditional copy of the most private thing a person has.
 
-Under it (new 2026-11-07): We also publish the mathematics our systems rest on. ***Collaboration Is Composition*** (`/papers/collaboration-is-composition`) shows how people and software work together with no server in the middle, and we proved its main results in Lean 4. ***What Absence Costs*** (`/papers/what-absence-costs`, added 2026-11-27) asks which social facts need an authority, and who may hold it. **The SoMA white paper** (`/soma#white-paper`) sets out the ideas behind SoMA.
+Under it (new 2026-11-07): We also publish the mathematics our systems rest on. ***Collaboration Is Composition*** (`/papers/collaboration-is-composition`) shows how people and software work together with no server in the middle, and we proved its main results in Lean 4. ***What Absence Costs*** (`/papers/what-absence-costs`, added 2026-11-27) asks which social facts need an authority, and who may hold it. **The SoMA white paper** (`/projects/soma#white-paper`) sets out the ideas behind SoMA.
 
 Status line: "Built in Nepal. The Diabetes App is in closed pilot and free forever."
 
@@ -615,7 +617,7 @@ Newest first, with no line under the heading (removed 2026-11-27).
 - **Paper 1 · Preprint · 2026** (new 2026-11-27). *What Absence Costs.* Risav Karna. Which social facts anyone holding the records can settle, which need a seal declaring a set of records complete, and who may hold that seal, with the main results proved in Lean 4. Link: **Abstract, PDF and citation**
 - **Paper 0 · Preprint · 2026.** *Collaboration Is Composition: Mealy Machines over Signed Records in Poly and Org.* Risav Karna. People and software that keep their own records and work together with no server in the middle, modelled as machines over signed records and wired together, with the main results proved in Lean 4. Link: **Abstract, PDF and citation**
 
-Under the list: Not in the series: **The SoMA white paper** (`/soma#white-paper`), Signed Posts as Hyperedges, which sets out the ideas behind SoMA.
+Under the list: Not in the series: **The SoMA white paper** (`/projects/soma#white-paper`), Signed Posts as Hyperedges, which sets out the ideas behind SoMA.
 
 ### Paper 0 (`/papers/collaboration-is-composition`)
 Top line: *Papers / Paper 0 · Preprint · 7 November 2026*

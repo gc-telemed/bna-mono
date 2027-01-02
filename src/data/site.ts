@@ -304,9 +304,9 @@ export const PRODUCTS: Product[] = [
     shortName: 'Diabetes App',
     audience: 'For people living with diabetes',
     blurb:
-      'Photograph your glucometer and lab reports, follow the plan your doctor gave you, and choose who in your family sees what. It works with no signal.',
+      'Keep your readings with a photo of the meter, follow the plan your doctor gave you, and take a summary to your next visit. It works with no signal.',
     summary:
-      'An offline-first diabetes companion, in closed pilot, free forever. Photograph your glucometer and lab reports; the number is read on your phone and you confirm it. Also called tda by cosys.',
+      'An offline-first diabetes companion, in closed pilot, free forever. Keep readings with a photo of the meter, check values from a lab report, and follow your doctor’s plan. Also called tda by cosys.',
     emoji: '🩸',
   },
   {
@@ -315,9 +315,9 @@ export const PRODUCTS: Product[] = [
     shortName: 'CoSys Care',
     audience: 'For clinicians and care teams',
     blurb:
-      'The desk app for your clinic. A patient’s last month is on your screen before they sit down, and the plan you sign goes home on their phone and on paper.',
+      'The desk app for your clinic. Built so that a patient’s last month is on your screen before they sit down, and the plan you sign goes home with them.',
     summary:
-      'CoSys Care, the desk app for clinics: the history a patient chooses to share is on screen before the consultation, and plans, prescriptions and lab results the clinician signs reach the patient’s phone and print for the desk.',
+      'CoSys Care, the desk app for clinics, in testing: signed plans, prescriptions and lab results that print at the desk, and a link to the patient’s own phone that opens after a trial in a clinic.',
     emoji: '🩺',
   },
   {
@@ -326,9 +326,9 @@ export const PRODUCTS: Product[] = [
     shortName: 'SoMA',
     audience: 'For people who post in public',
     blurb:
-      'Write once on your phone, post to every network, and keep proof that the words are yours. Anonymous by default, and joined by invitation.',
+      'Write on your own device, publish from there, and keep proof that the words are yours. Anonymous by default, and joined by invitation.',
     summary:
-      'SoMA: write a post on your own phone and publish it to Nostr, the Fediverse, Bluesky and the apps you already use. Every version is signed and timestamped. Anonymous by default, and joined by invitation.',
+      'SoMA: write a post on your own device and publish it to Nostr and the apps you already use, with bridges to the Fediverse and Bluesky in testing. Every version is signed. Anonymous by default, and joined by invitation.',
     emoji: '✍️',
   },
   {

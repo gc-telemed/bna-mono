@@ -22,11 +22,11 @@ const persona = 'quiet-heron-41';
 const composer = {
   title: 'New post',
   postingAs: 'Posting as',
-  body: 'The river path is open again after the rains. Photos from this morning, and a map of the dry route.',
-  attachments: ['2 photos', '1 map'],
+  body: 'The river path is open again after the rains. Photos from this morning.',
+  attachments: ['2 photos'],
   networksLabel: 'Post to',
-  networks: ['Nostr', 'Mastodon', 'Bluesky', 'Share sheet'],
-  action: 'Post everywhere',
+  networks: ['Nostr', 'Share sheet'],
+  action: 'Post',
   note: 'Signed on this phone before it goes anywhere.',
   caption: 'The composer',
 };
@@ -35,11 +35,11 @@ const journey = {
   title: 'Where this post went',
   rows: [
     { network: 'Nostr', how: 'Straight to your 3 relays', state: 'Posted' },
-    { network: 'Mastodon', how: 'Through your operator’s bridge', state: 'Posted' },
-    { network: 'Bluesky', how: 'Through your operator’s bridge', state: 'Posted' },
+    { network: 'Mastodon', how: 'Through a bridge', state: 'In testing' },
+    { network: 'Bluesky', how: 'Through a bridge', state: 'In testing' },
     { network: 'Instagram', how: 'Share sheet, link kept private', state: 'Shared' },
   ],
-  note: 'Replies from each network come back here.',
+  note: 'Copies can be traced back to this post.',
   caption: 'One post’s journey',
 };
 
