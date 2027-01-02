@@ -1,6 +1,6 @@
 ---
 /**
- * The company's three names, one column each: cosys.work, nep.work and coplanetary.work.
+ * The company's two names, one column each: cosys.work and coplanetary.work.
  *
  * The homepage shows it straight after the introduction, so the names are explained before a
  * visitor meets them anywhere else, and each column links down to its own section. The copy
@@ -18,7 +18,7 @@ interface Props {
 
 const {
   names,
-  title = 'cosys.work, nep.work and coplanetary.work',
+  title = 'cosys.work and coplanetary.work',
   compact = false,
   more = 'Read more',
   exampleLabel = 'For example',
@@ -29,7 +29,7 @@ const {
   <h2 class="text-ink text-center text-2xl font-bold tracking-tight text-balance md:text-3xl">
     {title}
   </h2>
-  <ul class="mt-8 grid gap-5 md:grid-cols-3">
+  <ul class="mt-8 grid gap-5 md:grid-cols-2">
     {
       names.map(({ name, line, intro, example, href }, i) => (
         <li

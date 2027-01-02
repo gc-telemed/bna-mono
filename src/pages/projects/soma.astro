@@ -27,7 +27,7 @@ const hero = {
   body: 'SoMA lets you write a post on your own device and publish it to Nostr and the apps you already use. Bridges to Mastodon and Bluesky are in testing. Every version is signed, so you can always show the words are yours. You post under a name you choose, and your posts stay with you.',
   primary: 'Ask for an invitation',
   secondary: 'How it works',
-  smallPrint: 'By invitation. Anonymous by default. Separate from our health apps.',
+  smallPrint: 'By invitation. Anonymous and vouched for. Separate from our health apps.',
 };
 
 const steps = [
@@ -49,11 +49,12 @@ const steps = [
 ];
 
 const safety = {
-  eyebrow: 'Anonymous and safe',
+  eyebrow: 'Anonymous and vouched for',
   title: 'Anonymous by default,',
   accentTitle: 'safe by design',
   body: [
     'Your account starts as a fresh key with a generated name. We never ask for a phone number, an email or your legal name. You can keep separate personas that nobody can link unless you do, and photos lose their location and camera details before they leave your phone.',
+    'Anonymous and vouched for can go together. People vouch for the keys they know, and SoMA is designed around zero-knowledge proofs, which let you show that someone trusted vouched for you without saying who it was. That part is not in the app yet. We have a prototype, and it needs an outside review first.',
     'Anonymous doesn’t mean anything goes. You join by invitation from an operator who vets new members, so your pseudonym answers to a community without being tied to your identity. Every post has report, block and mute, and reports go to the operator’s moderators. Private messages reach only people who follow you back, or people in your circles. There is no random chat.',
   ],
 };

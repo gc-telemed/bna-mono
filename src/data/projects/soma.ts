@@ -26,7 +26,7 @@ export const soma: Project = {
     ],
   },
   stands:
-    'SoMA is not open to the public yet. It works in our test builds on computers and Android, and an iPhone version is in progress. Posts go to Nostr. Bridges to Mastodon and Bluesky are built and still being tested.',
+    'SoMA is not open to the public yet. It works in our test builds on computers and Android, and an iPhone version is in progress. Posts go to Nostr. Bridges to Mastodon and Bluesky are built and still being tested. Vouching for people works, and today a vouch is public. Proving that you are vouched for without showing by whom works in our prototype, and is not in the app yet.',
   tourNote:
     'These screens are replicas made for this page, with invented people. Nothing is posted, and nothing you tap is saved.',
   scenarios: [

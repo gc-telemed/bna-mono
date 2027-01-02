@@ -29,6 +29,8 @@ A signature is a modest thing. It shows that the holder of a key wrote these exa
 
 **The order of your feed is yours.** People vouch for each other, and your app puts people nearer to you first. Nobody has a score, and your order is not published.
 
+**Anonymous and vouched for.** You can be both. A zero-knowledge proof can show that someone trusted vouched for you without showing who. This is not in the app yet. We have a working prototype.
+
 ## Protocols and data
 
 ### A post is a record with references
@@ -104,6 +106,20 @@ $$
 
 The feed is ordered by distance, then by time. Each reader computes $d$ on their own device. Since no global number exists, there is none to buy.
 
+### Vouched for, without saying by whom
+
+A public vouch tells everyone who knows whom. SoMA is designed so that a person can show the fact and keep the names. Write $v(a, b)$ for a signed vouch of $a$ for $b$, and $F$ for a community's founding members. The prover shows that they hold a short chain of valid vouches
+
+$$
+f \to k_1 \to \cdots \to k_n, \qquad f \in F, \quad n \le 3,
+$$
+
+whose last key is theirs. The verifier learns that such a chain exists, and learns neither who is in it nor its length.
+
+Anonymity of this kind invites one person to act as many. So each proof also carries a **nullifier**, a number worked out from the person's secret and the thing they are acting on. Acting twice on one thing gives the same number under any name, and acting on two things gives two numbers that cannot be connected.
+
+**This is not in SoMA yet.** It is a prototype, and no app uses it. Nobody outside our team has reviewed it, and we will not rely on it until someone has.
+
 ### Removed members
 
 Someone removed at the start of epoch $j+1$ holds keys of epochs up to $j$ and no later one, so they cannot open later posts. Posts sealed under an old key are accepted only if dated before that epoch ended.
@@ -113,6 +129,7 @@ Someone removed at the start of epoch $j+1$ holds keys of epochs up to $j$ and n
 - **Copies stay out there.** Deleting asks other networks to delete. Some will not.
 - **A removed member keeps what they had.** They can also back-date a post into an epoch they were part of. Without a trusted clock, no scheme prevents that.
 - **Activity is visible.** Someone who still receives a circle's sealed records can see when posts are made and by which keys.
+- **Vouches are public today.** The private form above is a prototype. Until it ships, anyone can see who vouched for a key.
 - **A pseudonym can be broken by its owner.** Writing style, a photo or a careless detail can identify you.
 - **A timestamp gives an upper bound.** It shows that a post existed by a time. It does not show that the post is new, or that its signer wrote it first.
 - **Edits travel badly.** SoMA knows that two versions are one post. Nostr and the bridges do not, so an edited note goes out as a new one there. The law above is about a single version going out and coming back.
